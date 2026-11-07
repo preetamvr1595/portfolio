@@ -2519,3 +2519,5 @@ html.negative-mode {
   background: #1a8cff !important;
   box-shadow: 0 0 25px rgba(0, 140, 255, 0.7) !important;
 }
+
+.neural-showcase-card { margin-top: 60px; background: #02050b; display: grid; }
