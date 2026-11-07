@@ -269,6 +269,7 @@ body::after {
    SITE HEADER & STICKY NAVIGATION
    ========================================================================== */
 .site-header {
+  background-color: rgba(6, 18, 36, 0.92);
   position: sticky;
   top: 0;
   z-index: 100;
