@@ -2523,3 +2523,4 @@ html.negative-mode {
 .neural-showcase-card { margin-top: 60px; background: #02050b; display: grid; }
 .neural-specs-grid { display: grid; gap: 16px; padding: 20px 0; }
 .pillar-row { border: 1px solid var(--line); background: var(--ink); }
+.ploppy-section { padding: 90px 24px 100px; max-width: 1600px; margin: 0 auto; }
