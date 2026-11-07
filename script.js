@@ -1041,7 +1041,7 @@ document.addEventListener('DOMContentLoaded', () => {
     background: "Preetham V R is a final-year MCA student specializing in AI & Data Analytics at GM University, Davangere, Karnataka. With a strong mathematical grounding, he focuses on machine learning, deep learning, computer vision, and autonomous agent workflows.",
     projects: "Preetham has built 10 state-of-the-art projects: 1) F1 Race Predictor (Live API & ML pipeline on Render), 2) NexusDesk (LangGraph Multi-Agent IT Service Desk), 3) AI-Detection & Humanizer, 4) Mental Health Chatbot, 5) Diabetic Retinopathy Vision CNN (AUC 0.94), 6) InsightAI Analytics, 7) Bengaluru Real Estate ML, 8) Luxury Jewellery E-Commerce (Live on Render), 9) WhatsApp CRM (Next.js 16 & Meta Cloud API), and 10) SANJEEVANI-X AI Emergency Grid.",
     skills: "His core tech stack includes Python, PyTorch, Scikit-learn, LangGraph, LangChain, Multi-Agent Systems, OpenCV, FastF1, Pandas, NumPy, FastAPI, Next.js, TypeScript, SQL, Docker, and foundational Mathematics (Linear Algebra, Multivariable Calculus, Statistics).",
-    contact: "You can reach Preetham directly via email at preetham.vr.ai@gmail.com, on LinkedIn (https://www.linkedin.com/in/preetham-v-r-865770378/), or explore his repositories on GitHub (https://github.com/preetamvr1595). He is actively open to AI/ML engineering roles, research collaborations, and internships.",
+    contact: "You can reach Preetham directly via email at preetamvr962002@gmail.com, on LinkedIn (https://www.linkedin.com/in/preetham-v-r-865770378/), or explore his repositories on GitHub (https://github.com/preetamvr1595). He is actively open to AI/ML engineering roles, research collaborations, and internships.",
     live: "Preetham has two live cloud deployments: 1) F1 Race Predictor (https://f1-race-predictor-live-api-data-pipeline.onrender.com) and 2) Luxury Jewellery Platform (https://jewellers-q3kn.onrender.com)."
   };
 
@@ -1123,7 +1123,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
       const body = encodeURIComponent(`Hi Preetham,\n\n${message}\n\nFrom: ${name} (${email})`);
-      window.location.href = `mailto:preetham.vr.ai@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:preetamvr962002@gmail.com?subject=${subject}&body=${body}`;
 
       showToast('Opening your email client...');
       terminalForm.reset();
