@@ -1269,3 +1269,4 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 // Neural Topology module scaffolded
 // Cubic bezier synapse curves and forward quantum pulses integrated
+// Cursor proximity fan-out pathway excitation enabled
