@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (shellCount) shellCount.textContent = '100';
       if (shellBar) shellBar.style.transform = 'scaleX(1)';
       setTimeout(() => {
-        if (shell) shell.classList.add('done');
+        if (shell) { shell.classList.add('done'); setTimeout(() => { shell.style.display = 'none'; }, 600); }
       }, 400);
     } else {
       const padded = ('00' + count).slice(-3);
@@ -112,9 +112,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const py = cy + y2 * scale;
 
         if (z2 > -fov) {
-          const alpha = Math.max(0.08, (z2 + radius) / (2 * radius));
-          const size = Math.max(0.8, scale * 1.6);
-          ctx.fillStyle = `rgba(242, 242, 238, ${alpha * 0.85})`;
+          const alpha = Math.max(0.12, (z2 + radius) / (2 * radius));
+          const size = Math.max(0.9, scale * 1.8);
+          const hueAlpha = alpha * 0.92;
+          if (z2 > radius * 0.35) {
+            ctx.fillStyle = `rgba(56, 152, 255, ${hueAlpha})`;
+          } else if (pt.x > 0 && pt.y < 0) {
+            ctx.fillStyle = `rgba(0, 245, 212, ${hueAlpha})`;
+          } else {
+            ctx.fillStyle = `rgba(5, 121, 253, ${hueAlpha})`;
+          }
           ctx.beginPath();
           ctx.arc(px, py, size, 0, Math.PI * 2);
           ctx.fill();
@@ -127,94 +134,281 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 
-  // 4. INTERACTIVE 3D JOURNEY GLOBE CANVAS (Christen Dijoux exact feature)
-  const journeyCanvas = document.getElementById('journeyGlobeCanvas');
-  if (journeyCanvas) {
-    const jCtx = journeyCanvas.getContext('2d');
-    let jW, jH, jCx, jCy;
-    let jRotY = 0;
+      // 4. CLEAN ELEGANT DEEP NEURAL NETWORK & SYNAPTIC FLOW CANVAS
+  const neuralCanvas = document.getElementById('neuralNetworkCanvas');
+  if (neuralCanvas) {
+    const nCtx = neuralCanvas.getContext('2d');
+    let nW, nH;
+    let nMouseX = -1000, nMouseY = -1000;
+    let nBurstTime = 0;
+    let nActiveLayer = -1;
 
-    function resizeJourney() {
-      jW = journeyCanvas.parentElement.offsetWidth;
-      jH = journeyCanvas.parentElement.offsetHeight;
-      journeyCanvas.width = jW * window.devicePixelRatio;
-      journeyCanvas.height = jH * window.devicePixelRatio;
-      jCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
-      jCx = jW / 2;
-      jCy = jH / 2;
+    function resizeNeural() {
+      nW = neuralCanvas.parentElement.offsetWidth;
+      nH = neuralCanvas.parentElement.offsetHeight;
+      neuralCanvas.width = nW * window.devicePixelRatio;
+      neuralCanvas.height = nH * window.devicePixelRatio;
+      nCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
     }
-    resizeJourney();
-    window.addEventListener('resize', resizeJourney);
+    resizeNeural();
+    window.addEventListener('resize', resizeNeural);
 
-    const jPoints = [];
-    const jNum = 650;
-    const jRadius = Math.min(jW, jH) * 0.36;
+    neuralCanvas.addEventListener('mousemove', (e) => {
+      const rect = neuralCanvas.getBoundingClientRect();
+      nMouseX = e.clientX - rect.left;
+      nMouseY = e.clientY - rect.top;
+    });
 
-    for (let i = 0; i < jNum; i++) {
-      const phi = Math.acos(-1 + (2 * i) / jNum);
-      const theta = Math.sqrt(jNum * Math.PI) * phi;
-      jPoints.push({
-        x: jRadius * Math.cos(theta) * Math.sin(phi),
-        y: jRadius * Math.sin(theta) * Math.sin(phi),
-        z: jRadius * Math.cos(phi)
-      });
-    }
+    neuralCanvas.addEventListener('mouseleave', () => {
+      nMouseX = -1000;
+      nMouseY = -1000;
+    });
 
-    function renderJourneyGlobe() {
-      jCtx.clearRect(0, 0, jW, jH);
-      jRotY += 0.005;
+    neuralCanvas.addEventListener('click', () => {
+      nBurstTime = 1.0;
+      playSyntheticClick();
+    });
 
-      const cosY = Math.cos(jRotY), sinY = Math.sin(jRotY);
-      const cosX = Math.cos(0.25), sinX = Math.sin(0.25);
+    // 5 Clean Structured Layers
+    const layers = [
+      { name: 'INPUT', count: 5, color: '#0579fd' },
+      { name: 'DENSE L1', count: 7, color: '#3898ff' },
+      { name: 'ATTN L2', count: 7, color: '#00f5d4' },
+      { name: 'LATENT', count: 5, color: '#3898ff' },
+      { name: 'OUTPUT', count: 3, color: '#00f5d4' }
+    ];
 
-      // Render latitude/orbit lines
-      jCtx.strokeStyle = 'rgba(242, 242, 238, 0.1)';
-      jCtx.lineWidth = 1;
-      jCtx.beginPath();
-      jCtx.ellipse(jCx, jCy, jRadius * 1.05, jRadius * 0.35, -0.2, 0, Math.PI * 2);
-      jCtx.stroke();
+    const nodes = [];
+    const connections = [];
+    const pulses = [];
 
-      jPoints.forEach(pt => {
-        let x1 = pt.x * cosY + pt.z * sinY;
-        let z1 = -pt.x * sinY + pt.z * cosY;
+    function initNetwork() {
+      nodes.length = 0;
+      connections.length = 0;
+      pulses.length = 0;
 
-        let y2 = pt.y * cosX - z1 * sinX;
-        let z2 = pt.y * sinX + z1 * cosX;
+      const padX = nW < 520 ? 40 : 65;
+      const padY = 55;
+      const availableW = nW - padX * 2;
+      const availableH = nH - padY * 2 - 20;
 
-        const fov = 380;
-        const scale = fov / (fov + z2);
-        const px = jCx + x1 * scale;
-        const py = jCy + y2 * scale;
+      layers.forEach((layer, lIdx) => {
+        const x = padX + (lIdx / (layers.length - 1)) * availableW;
+        const totalNodes = layer.count;
+        const stepY = availableH / (totalNodes - 1 || 1);
 
-        if (z2 > -fov) {
-          const alpha = Math.max(0.1, (z2 + jRadius) / (2 * jRadius));
-          jCtx.fillStyle = `rgba(242, 242, 238, ${alpha * 0.9})`;
-          jCtx.beginPath();
-          jCtx.arc(px, py, scale * 1.4, 0, Math.PI * 2);
-          jCtx.fill();
+        for (let i = 0; i < totalNodes; i++) {
+          const y = padY + 25 + i * stepY;
+          nodes.push({
+            id: `${lIdx}_${i}`,
+            layer: lIdx,
+            index: i,
+            x: x,
+            y: y,
+            radius: 5,
+            glow: 0,
+            color: layer.color
+          });
         }
       });
 
-      // Target pin for Davangere / India
-      const pinX = jRadius * 0.6 * Math.cos(jRotY);
-      const pinZ = jRadius * 0.6 * Math.sin(jRotY);
-      if (pinZ > 0) {
-        const pinPx = jCx + pinX;
-        const pinPy = jCy - jRadius * 0.25;
-        jCtx.fillStyle = '#22c55e';
-        jCtx.beginPath();
-        jCtx.arc(pinPx, pinPy, 4, 0, Math.PI * 2);
-        jCtx.fill();
+      // Connections between adjacent layers
+      for (let l = 0; l < layers.length - 1; l++) {
+        const curr = nodes.filter(n => n.layer === l);
+        const next = nodes.filter(n => n.layer === l + 1);
 
-        jCtx.strokeStyle = 'rgba(34, 197, 94, 0.5)';
-        jCtx.beginPath();
-        jCtx.arc(pinPx, pinPy, 8 + Math.sin(Date.now() * 0.005) * 3, 0, Math.PI * 2);
-        jCtx.stroke();
+        curr.forEach(src => {
+          next.forEach(dst => {
+            // Semi-dense connections for clean look without clutter
+            const distRank = Math.abs(src.index - dst.index);
+            const prob = distRank <= 2 ? 0.95 : (distRank <= 4 ? 0.55 : 0.25);
+            if (Math.random() < prob || src.index === dst.index) {
+              connections.push({
+                source: src,
+                target: dst,
+                weight: 0.2 + Math.random() * 0.8,
+                active: false
+              });
+            }
+          });
+        });
       }
 
-      requestAnimationFrame(renderJourneyGlobe);
+      // Stream of smooth forward signal pulses
+      for (let p = 0; p < 36; p++) {
+        const randConn = connections[Math.floor(Math.random() * connections.length)];
+        pulses.push({
+          conn: randConn,
+          progress: Math.random(),
+          speed: 0.008 + Math.random() * 0.012,
+          isCyan: Math.random() > 0.4
+        });
+      }
     }
-    requestAnimationFrame(renderJourneyGlobe);
+
+    initNetwork();
+    window.addEventListener('resize', initNetwork);
+
+    let nTime = 0;
+    function renderCleanNeural() {
+      nCtx.clearRect(0, 0, nW, nH);
+      nTime += 0.02;
+
+      if (nBurstTime > 0) {
+        nBurstTime -= 0.015;
+      }
+
+      // Check hover on nodes
+      let nearestNode = null;
+      let minDist = 38;
+      nodes.forEach(n => {
+        const d = Math.hypot(n.x - nMouseX, n.y - nMouseY);
+        if (d < minDist) {
+          minDist = d;
+          nearestNode = n;
+        }
+      });
+
+      // Reset active state
+      connections.forEach(c => { c.active = false; });
+      nodes.forEach(n => {
+        if (nearestNode && n === nearestNode) {
+          n.glow = Math.min(1.0, n.glow + 0.15);
+        } else if (nearestNode && n.layer === nearestNode.layer + 1) {
+          // Downstream connected nodes
+          const isConnected = connections.some(c => c.source === nearestNode && c.target === n);
+          if (isConnected) {
+            n.glow = Math.max(n.glow, 0.6);
+          } else {
+            n.glow *= 0.92;
+          }
+        } else {
+          n.glow *= 0.92;
+        }
+
+        if (nBurstTime > 0) {
+          n.glow = Math.max(n.glow, nBurstTime * 0.9);
+        }
+      });
+
+      // Mark active connections
+      if (nearestNode) {
+        connections.forEach(c => {
+          if (c.source === nearestNode || c.target === nearestNode) {
+            c.active = true;
+          }
+        });
+      }
+
+      // 1. Draw Synapses (Smooth Elegant Curves)
+      connections.forEach(conn => {
+        const src = conn.source;
+        const dst = conn.target;
+        const isHovered = conn.active;
+        const isBurst = nBurstTime > 0.1;
+
+        nCtx.beginPath();
+        nCtx.moveTo(src.x, src.y);
+        // Clean horizontal bezier curve
+        const cpX1 = src.x + (dst.x - src.x) * 0.45;
+        const cpX2 = src.x + (dst.x - src.x) * 0.55;
+        nCtx.bezierCurveTo(cpX1, src.y, cpX2, dst.y, dst.x, dst.y);
+
+        if (isHovered || isBurst) {
+          nCtx.strokeStyle = 'rgba(0, 245, 212, 0.75)';
+          nCtx.lineWidth = 1.8;
+          nCtx.shadowColor = '#00f5d4';
+          nCtx.shadowBlur = 8;
+        } else {
+          const alpha = 0.08 + conn.weight * 0.18;
+          nCtx.strokeStyle = `rgba(5, 121, 253, ${alpha})`;
+          nCtx.lineWidth = 0.9 + conn.weight * 0.8;
+          nCtx.shadowBlur = 0;
+        }
+        nCtx.stroke();
+        nCtx.shadowBlur = 0;
+      });
+
+      // 2. Draw Synaptic Signal Pulses with Tails
+      pulses.forEach(p => {
+        p.progress += p.speed * (1 + nBurstTime * 2.5);
+        if (p.progress >= 1.0) {
+          p.progress = 0;
+          p.conn = connections[Math.floor(Math.random() * connections.length)];
+          p.isCyan = Math.random() > 0.4;
+        }
+
+        const src = p.conn.source;
+        const dst = p.conn.target;
+        const t = p.progress;
+        const cpX1 = src.x + (dst.x - src.x) * 0.45;
+        const cpX2 = src.x + (dst.x - src.x) * 0.55;
+
+        // Cubic bezier point calculation
+        const cx = Math.pow(1 - t, 3) * src.x + 3 * Math.pow(1 - t, 2) * t * cpX1 + 3 * (1 - t) * Math.pow(t, 2) * cpX2 + Math.pow(t, 3) * dst.x;
+        const cy = Math.pow(1 - t, 3) * src.y + 3 * Math.pow(1 - t, 2) * t * src.y + 3 * (1 - t) * Math.pow(t, 2) * dst.y + Math.pow(t, 3) * dst.y;
+
+        const pulseColor = p.isCyan ? '#00f5d4' : '#3898ff';
+        nCtx.fillStyle = pulseColor;
+        nCtx.shadowColor = pulseColor;
+        nCtx.shadowBlur = 8;
+        nCtx.beginPath();
+        nCtx.arc(cx, cy, 2.2 * (1 + nBurstTime * 0.5), 0, Math.PI * 2);
+        nCtx.fill();
+        nCtx.shadowBlur = 0;
+      });
+
+      // 3. Draw Nodes (Clean Neon Geometry)
+      nodes.forEach(n => {
+        const breathe = Math.sin(nTime * 2.5 + n.index * 0.8) * 0.6;
+        const r = n.radius + breathe + n.glow * 2.5;
+
+        // Glowing Halo
+        if (n.glow > 0.08 || nBurstTime > 0.1) {
+          const halo = r + 8 + n.glow * 10;
+          const hGrad = nCtx.createRadialGradient(n.x, n.y, r, n.x, n.y, halo);
+          hGrad.addColorStop(0, n.glow > 0.4 ? 'rgba(0, 245, 212, 0.5)' : 'rgba(5, 121, 253, 0.4)');
+          hGrad.addColorStop(1, 'transparent');
+          nCtx.fillStyle = hGrad;
+          nCtx.beginPath();
+          nCtx.arc(n.x, n.y, halo, 0, Math.PI * 2);
+          nCtx.fill();
+        }
+
+        // Dark Body
+        nCtx.fillStyle = '#020612';
+        nCtx.beginPath();
+        nCtx.arc(n.x, n.y, r, 0, Math.PI * 2);
+        nCtx.fill();
+
+        // Glowing Outer Ring
+        nCtx.strokeStyle = n.glow > 0.3 ? '#00f5d4' : n.color;
+        nCtx.lineWidth = 1.8;
+        nCtx.stroke();
+
+        // Inner Core Dot
+        nCtx.fillStyle = n.glow > 0.3 ? '#00f5d4' : '#ffffff';
+        nCtx.beginPath();
+        nCtx.arc(n.x, n.y, 2.2, 0, Math.PI * 2);
+        nCtx.fill();
+      });
+
+      // 4. Clean Column Headers
+      layers.forEach((layer, idx) => {
+        const colNodes = nodes.filter(n => n.layer === idx);
+        if (colNodes.length > 0) {
+          const colX = colNodes[0].x;
+          nCtx.fillStyle = idx === 2 ? '#00f5d4' : 'rgba(220, 235, 252, 0.6)';
+          nCtx.font = '10px var(--font-mono, monospace)';
+          nCtx.textAlign = 'center';
+          nCtx.letterSpacing = '0.12em';
+          nCtx.fillText(layer.name, colX, 36);
+        }
+      });
+
+      requestAnimationFrame(renderCleanNeural);
+    }
+    requestAnimationFrame(renderCleanNeural);
   }
 
 
@@ -248,7 +442,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const len = Math.max(rW, rH) * 0.65 + Math.sin(theta * 8 + rAngle * 5) * 20;
         const alpha = 0.08 + Math.abs(Math.sin(theta * 4)) * 0.45;
 
-        rCtx.strokeStyle = `rgba(242, 242, 238, ${alpha})`;
+        rCtx.strokeStyle = `rgba(5, 121, 253, ${alpha * 0.95})`;
         rCtx.lineWidth = 1;
         rCtx.beginPath();
         rCtx.moveTo(cx + Math.cos(theta) * 28, cy + Math.sin(theta) * 28);
@@ -256,12 +450,15 @@ document.addEventListener('DOMContentLoaded', () => {
         rCtx.stroke();
       }
 
-      // Center ring
-      rCtx.strokeStyle = '#f2f2ee';
-      rCtx.lineWidth = 2;
+      // Center ring in glowing electric azure
+      rCtx.strokeStyle = '#0579fd';
+      rCtx.shadowColor = '#0579fd';
+      rCtx.shadowBlur = 12;
+      rCtx.lineWidth = 2.5;
       rCtx.beginPath();
       rCtx.arc(cx, cy, 26, 0, Math.PI * 2);
       rCtx.stroke();
+      rCtx.shadowBlur = 0;
 
       requestAnimationFrame(renderRays);
     }
@@ -295,7 +492,7 @@ document.addEventListener('DOMContentLoaded', () => {
       for (let j = 0; j < lines; j++) {
         const baseY = 40 + j * stepY;
         wCtx.beginPath();
-        wCtx.strokeStyle = `rgba(242, 242, 238, ${0.25 + (j / lines) * 0.65})`;
+        wCtx.strokeStyle = `rgba(5, 121, 253, ${0.3 + (j / lines) * 0.7})`;
 
         for (let x = 0; x <= wW; x += 10) {
           const normX = (x - wW / 2) / (wW * 0.35);
@@ -314,46 +511,136 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(renderWave);
   }
 
-  // Pillar 3: Matrix Map Canvas
+      // Pillar 3: Interactive Natural Language & Signal Wave Spectrogram Canvas (2D)
   const mapCanvas = document.getElementById('matrixMapCanvas');
   if (mapCanvas) {
-    const mCtx = mapCanvas.getContext('2d');
-    let mW, mH, mTime = 0;
+    const sCtx = mapCanvas.getContext('2d');
+    let sW, sH;
+    let sMouseX = -1000, sMouseY = -1000;
 
-    function resizeMap() {
-      mW = mapCanvas.parentElement.offsetWidth;
-      mH = mapCanvas.parentElement.offsetHeight;
-      mapCanvas.width = mW * window.devicePixelRatio;
-      mapCanvas.height = mH * window.devicePixelRatio;
-      mCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    function resizeSpectrogram() {
+      sW = mapCanvas.parentElement.offsetWidth;
+      sH = mapCanvas.parentElement.offsetHeight;
+      mapCanvas.width = sW * window.devicePixelRatio;
+      mapCanvas.height = sH * window.devicePixelRatio;
+      sCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
     }
-    resizeMap();
-    window.addEventListener('resize', resizeMap);
+    resizeSpectrogram();
+    window.addEventListener('resize', resizeSpectrogram);
 
-    function renderMap() {
-      mCtx.clearRect(0, 0, mW, mH);
-      mTime += 0.03;
+    mapCanvas.addEventListener('mousemove', (e) => {
+      const rect = mapCanvas.getBoundingClientRect();
+      sMouseX = e.clientX - rect.left;
+      sMouseY = e.clientY - rect.top;
+    });
 
-      const cols = Math.floor(mW / 16);
-      const rows = Math.floor(mH / 16);
+    mapCanvas.addEventListener('mouseleave', () => {
+      sMouseX = -1000;
+      sMouseY = -1000;
+    });
 
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const x = c * 16 + 8;
-          const y = r * 16 + 8;
-          const d = Math.sin(c * 0.15 + mTime) * Math.cos(r * 0.15 + mTime);
-          const alpha = Math.max(0.04, Math.abs(d) * 0.7);
+    let sTime = 0;
+    function renderSpectrogram() {
+      sCtx.clearRect(0, 0, sW, sH);
+      sTime += 0.022;
 
-          mCtx.fillStyle = `rgba(242, 242, 238, ${alpha})`;
-          mCtx.beginPath();
-          mCtx.arc(x, y, 1.2, 0, Math.PI * 2);
-          mCtx.fill();
+      const numBands = 14;
+      const centerY = sH / 2;
+      const stepY = (sH - 50) / numBands;
+
+      // 1. Draw Multi-Band Signal & Polarity Waveform Ribbons
+      for (let b = 0; b < numBands; b++) {
+        const baseY = 25 + b * stepY;
+        const normBand = (b - numBands / 2) / (numBands / 2);
+        const bandAlpha = 0.2 + (1 - Math.abs(normBand)) * 0.75;
+        const isAccent = b === Math.floor(numBands / 2) || b === Math.floor(numBands / 2) - 1;
+
+        sCtx.beginPath();
+        if (isAccent) {
+          sCtx.strokeStyle = `rgba(0, 245, 212, ${bandAlpha})`;
+          sCtx.lineWidth = 1.6;
+        } else {
+          sCtx.strokeStyle = `rgba(5, 121, 253, ${bandAlpha * 0.85})`;
+          sCtx.lineWidth = 1.0;
+        }
+
+        const stepX = 8;
+        for (let x = 0; x <= sW; x += stepX) {
+          // Signal equation: carrier wave + envelope + token frequency modulation
+          const normX = (x - sW / 2) / (sW * 0.42);
+          const gaussianBell = Math.exp(-normX * normX * 1.5);
+
+          // Harmonic modulation
+          const harmonic1 = Math.sin(normX * 5 + sTime * 1.8 + b * 0.45);
+          const harmonic2 = Math.cos(normX * 9 - sTime * 1.2 + b * 0.3) * 0.4;
+          let waveAmp = (harmonic1 + harmonic2) * 22 * gaussianBell;
+
+          // Mouse resonance interaction (waves respond dynamically to cursor!)
+          if (sMouseX > 0) {
+            const distM = Math.hypot(x - sMouseX, baseY - sMouseY);
+            if (distM < 110) {
+              const mousePush = (1 - distM / 110) * 28;
+              waveAmp += Math.sin(distM * 0.08 - sTime * 4) * mousePush;
+            }
+          }
+
+          const y = baseY + waveAmp;
+
+          if (x === 0) sCtx.moveTo(x, y);
+          else sCtx.lineTo(x, y);
+        }
+        sCtx.stroke();
+
+        // 2. Draw Signal Feature Vector Tokens along the central resonant wave
+        if (isAccent) {
+          for (let k = 0; k < 6; k++) {
+            const tokenX = sW * (0.2 + k * 0.12);
+            const normX = (tokenX - sW / 2) / (sW * 0.42);
+            const gaussianBell = Math.exp(-normX * normX * 1.5);
+            const harmonic = Math.sin(normX * 5 + sTime * 1.8 + b * 0.45) * 22 * gaussianBell;
+            const tokenY = baseY + harmonic;
+
+            sCtx.fillStyle = '#00f5d4';
+            sCtx.shadowColor = '#00f5d4';
+            sCtx.shadowBlur = 8;
+            sCtx.beginPath();
+            sCtx.arc(tokenX, tokenY, 2.5, 0, Math.PI * 2);
+            sCtx.fill();
+            sCtx.shadowBlur = 0;
+          }
         }
       }
 
-      requestAnimationFrame(renderMap);
+      // 3. Vertical Interactive Signal Scanner Beam (following cursor)
+      if (sMouseX > 10 && sMouseX < sW - 10) {
+        sCtx.strokeStyle = 'rgba(0, 245, 212, 0.45)';
+        sCtx.lineWidth = 1;
+        sCtx.setLineDash([4, 4]);
+        sCtx.beginPath();
+        sCtx.moveTo(sMouseX, 10);
+        sCtx.lineTo(sMouseX, sH - 10);
+        sCtx.stroke();
+        sCtx.setLineDash([]);
+
+        // Crosshair Intersection Dot
+        sCtx.fillStyle = '#00f5d4';
+        sCtx.shadowColor = '#00f5d4';
+        sCtx.shadowBlur = 12;
+        sCtx.beginPath();
+        sCtx.arc(sMouseX, sMouseY > 0 && sMouseY < sH ? sMouseY : sH / 2, 4, 0, Math.PI * 2);
+        sCtx.fill();
+        sCtx.shadowBlur = 0;
+
+        // HUD Reading
+        sCtx.fillStyle = 'rgba(0, 245, 212, 0.85)';
+        sCtx.font = '9px var(--font-mono, monospace)';
+        sCtx.textAlign = 'left';
+        sCtx.fillText(`[SIG: ${Math.round(sMouseX * 10 / sW)}kHz · TF-IDF: 0.${Math.round(Math.abs(Math.sin(sTime + sMouseX * 0.01)) * 89 + 10)}]`, sMouseX + 8, Math.min(sH - 15, Math.max(25, sMouseY)));
+      }
+
+      requestAnimationFrame(renderSpectrogram);
     }
-    requestAnimationFrame(renderMap);
+    requestAnimationFrame(renderSpectrogram);
   }
 
 
@@ -384,7 +671,7 @@ document.addEventListener('DOMContentLoaded', () => {
       for (let j = 0; j < lines; j++) {
         const baseY = 20 + j * stepY;
         fCtx.beginPath();
-        fCtx.strokeStyle = `rgba(242, 242, 238, ${0.15 + (j / lines) * 0.5})`;
+        fCtx.strokeStyle = `rgba(5, 121, 253, ${0.25 + (j / lines) * 0.65})`;
 
         for (let x = 0; x <= fW; x += 12) {
           const normX = (x - fW / 2) / (fW * 0.38);
@@ -446,15 +733,16 @@ document.addEventListener('DOMContentLoaded', () => {
       top: 64px;
       right: 24px;
       z-index: 1000;
-      background: #050505;
-      color: #f2f2ee;
-      border: 1px solid rgba(242, 242, 238, 0.4);
+      background: #061224;
+      color: #ffffff;
+      border: 1px solid #0579fd;
       padding: 8px 16px;
       font-family: var(--font-mono);
       font-size: 11px;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+      box-shadow: 0 4px 20px rgba(5, 121, 253, 0.45);
+      border-radius: 4px;
       animation: fadeIn 0.3s ease;
     `;
     toast.textContent = msg;
@@ -814,7 +1102,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const idleHover = Math.sin(animTime) * 6 - ploppyBounce;
       const centerX = rW / 2;
-      const centerY = rH / 2 + 10 + idleHover;
+      const centerY = rH / 2 + 4 + idleHover;
+
+      // Global Robot Scale for a commanding, beautifully fitted presence in the viewport
+      rCtx.save();
+      rCtx.translate(centerX, centerY);
+      const robotScale = 1.28;
+      rCtx.scale(robotScale, robotScale);
+      rCtx.translate(-centerX, -centerY);
 
       // 1. Perspective Wireframe Shadow & Floor Glow
       const shadowGrad = rCtx.createRadialGradient(centerX, centerY + 130, 10, centerX, centerY + 130, 90);
@@ -1013,7 +1308,8 @@ document.addEventListener('DOMContentLoaded', () => {
         rCtx.shadowBlur = 0;
       }
 
-      rCtx.restore();
+      rCtx.restore(); // restore head matrix
+      rCtx.restore(); // restore global robotScale matrix
 
       requestAnimationFrame(renderPloppy);
     }
@@ -1041,7 +1337,7 @@ document.addEventListener('DOMContentLoaded', () => {
     background: "Preetham V R is a final-year MCA student specializing in AI & Data Analytics at GM University, Davangere, Karnataka. With a strong mathematical grounding, he focuses on machine learning, deep learning, computer vision, and autonomous agent workflows.",
     projects: "Preetham has built 10 state-of-the-art projects: 1) F1 Race Predictor (Live API & ML pipeline on Render), 2) NexusDesk (LangGraph Multi-Agent IT Service Desk), 3) AI-Detection & Humanizer, 4) Mental Health Chatbot, 5) Diabetic Retinopathy Vision CNN (AUC 0.94), 6) InsightAI Analytics, 7) Bengaluru Real Estate ML, 8) Luxury Jewellery E-Commerce (Live on Render), 9) WhatsApp CRM (Next.js 16 & Meta Cloud API), and 10) SANJEEVANI-X AI Emergency Grid.",
     skills: "His core tech stack includes Python, PyTorch, Scikit-learn, LangGraph, LangChain, Multi-Agent Systems, OpenCV, FastF1, Pandas, NumPy, FastAPI, Next.js, TypeScript, SQL, Docker, and foundational Mathematics (Linear Algebra, Multivariable Calculus, Statistics).",
-    contact: "You can reach Preetham directly via email at preetham.vr.ai@gmail.com, on LinkedIn (https://www.linkedin.com/in/preetham-v-r-865770378/), or explore his repositories on GitHub (https://github.com/preetamvr1595). He is actively open to AI/ML engineering roles, research collaborations, and internships.",
+    contact: "You can reach Preetham directly via email at preetamvr962002@gmail.com, on LinkedIn (https://www.linkedin.com/in/preetham-v-r-865770378/), view his live portfolio (https://portfolio-lime-eight-d4nwl00cu2.vercel.app/), or explore his repositories on GitHub (https://github.com/preetamvr1595). He is actively open to AI/ML engineering roles, research collaborations, and internships.",
     live: "Preetham has two live cloud deployments: 1) F1 Race Predictor (https://f1-race-predictor-live-api-data-pipeline.onrender.com) and 2) Luxury Jewellery Platform (https://jewellers-q3kn.onrender.com)."
   };
 
@@ -1123,7 +1419,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
       const body = encodeURIComponent(`Hi Preetham,\n\n${message}\n\nFrom: ${name} (${email})`);
-      window.location.href = `mailto:preetham.vr.ai@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:preetamvr962002@gmail.com?subject=${subject}&body=${body}`;
 
       showToast('Opening your email client...');
       terminalForm.reset();
