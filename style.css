@@ -2521,3 +2521,4 @@ html.negative-mode {
 }
 
 .neural-showcase-card { margin-top: 60px; background: #02050b; display: grid; }
+.neural-specs-grid { display: grid; gap: 16px; padding: 20px 0; }
