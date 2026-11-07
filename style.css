@@ -2526,3 +2526,4 @@ html.negative-mode {
 .ploppy-section { padding: 90px 24px 100px; max-width: 1600px; margin: 0 auto; }
 .ploppy-robot-viewport { max-width: 580px; height: 480px; }
 .project-slide { border: 1px solid var(--line); background: var(--ink); }
+.terminal-card { border: 1px solid var(--line); background: #000; }
