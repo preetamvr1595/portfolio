@@ -6,6 +6,9 @@
 
 :root {
   color-scheme: dark;
+  /* Core Cyber Tech Palette */
+  --ink: #040812;
+  --accent: #0579fd;
   --ink: #050505;
   --stage: #0b0b0b;
   --stage-light: #141414;
