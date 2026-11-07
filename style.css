@@ -104,6 +104,8 @@ body::after {
    BRUTALIST INTRO / PRELOADER SHELL
    ========================================================================== */
 .shell {
+  background: #040c18;
+  color: #f0f6fc;
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -119,6 +121,8 @@ body::after {
 
 @media (min-width: 768px) {
   .shell {
+  background: #040c18;
+  color: #f0f6fc;
     padding: 36px 48px;
   }
 }
