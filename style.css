@@ -674,6 +674,7 @@ body::after {
   pointer-events: none;
 }
 .hero-watermark-text {
+  color: rgba(5, 121, 253, 0.06);
   font-family: var(--font-display);
   font-size: clamp(4.5rem, 18vw, 17rem);
   font-weight: 800;
