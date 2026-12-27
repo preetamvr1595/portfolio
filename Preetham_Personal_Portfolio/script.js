@@ -794,3 +794,91 @@ document.addEventListener('DOMContentLoaded', () => {
       const r = sec.getBoundingClientRect();
       if (r.top <= 72 && r.bottom > 72) isDark = true;
     });
+    if (isDark) {
+      nav.classList.add('dark');
+      nav.classList.remove('scrolled');
+    } else {
+      nav.classList.remove('dark');
+      nav.classList.add('scrolled');
+    }
+
+    let current = '';
+    const scrollPos = window.scrollY + 180;
+    trackedSections.forEach(sec => {
+      if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+        current = sec.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('on', link.getAttribute('href') === `#${current}`);
+    });
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // 10. COLLECTIBLE 3 STARS EASTER EGG
+  const starBtns = [
+    document.getElementById('starBtn1'),
+    document.getElementById('starBtn2'),
+    document.getElementById('starBtn3')
+  ];
+  const starCounter = document.getElementById('starCounter');
+  const starsFound = new Set();
+
+  starBtns.forEach((btn, index) => {
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      playSyntheticClick();
+      if (starsFound.has(index)) {
+        starsFound.delete(index);
+        btn.textContent = '☆';
+        btn.classList.remove('starred');
+      } else {
+        starsFound.add(index);
+        btn.textContent = '★';
+        btn.classList.add('starred');
+        showToast(`Found star ${starsFound.size} of 3 ★`);
+        if (starsFound.size === 3) {
+          setTimeout(() => showToast('✦✦✦ All 3 stars collected!'), 500);
+        }
+      }
+      if (starCounter) starCounter.textContent = starsFound.size;
+    });
+  });
+
+  function showToast(msg) {
+    const existing = document.querySelector('.custom-toast');
+    if (existing) existing.remove();
+    const toast = document.createElement('div');
+    toast.className = 'custom-toast';
+    toast.style.cssText = `
+      position: fixed; top: 84px; right: 24px; z-index: 1000;
+      background: #1a1a1a; color: #ffffeb;
+      border: 2px solid #f0d7ff; box-shadow: 4px 4px 0 #1a1a1a;
+      padding: 9px 16px; border-radius: 12px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+      animation: fadeIn 0.25s ease;
+    `;
+    toast.textContent = msg;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transition = 'opacity 0.3s';
+      setTimeout(() => toast.remove(), 300);
+    }, 2400);
+  }
+
+  // 11. LANGUAGE SWITCHER
+  const langFrBtn = document.getElementById('langFrBtn');
+  const langEnBtn = document.getElementById('langEnBtn');
+  if (langFrBtn && langEnBtn) {
+    langFrBtn.addEventListener('click', () => {
+      langFrBtn.classList.add('active'); langEnBtn.classList.remove('active');
+      showToast('Version française sélectionnée');
+    });
+    langEnBtn.addEventListener('click', () => {
+      langEnBtn.classList.add('active'); langFrBtn.classList.remove('active');
+      showToast('English version selected');
+    });
+  }
+
