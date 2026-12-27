@@ -913,3 +913,63 @@ button {
   width: 26px;
   height: 26px;
   border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  border: 1.5px solid var(--ink);
+}
+.av-p { background: var(--lav); color: var(--ink); }
+.av-bot { background: var(--mint-soft); color: var(--ink); font-size: 14px; }
+
+.tag.f {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: var(--lav);
+  color: var(--ink);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(var(--r, 2deg));
+}
+.tag.mint-tag { background: var(--mint-soft); }
+.tag.orange-tag { background: var(--peach); }
+.tag.pink-tag { background: var(--pink-soft); }
+
+.center-head {
+  text-align: center;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+.say {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(32px, 4.4vw, 62px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  max-width: 17em;
+  margin: 0 auto;
+  color: var(--ink);
+}
+.say em {
+  font-family: var(--it);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--blue);
+  letter-spacing: -0.01em;
+}
+.th-sub {
+  max-width: 44em;
+  margin: 14px auto 0;
+  color: var(--ink2);
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   SECTION 01: ABOUT & DEEP NEURAL CORE
+   ========================================================================== */
+.about-grid {
+  display: grid;
