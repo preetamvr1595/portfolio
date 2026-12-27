@@ -1124,3 +1124,105 @@ button { font-family: inherit; background: none; border: 0; color: inherit; curs
 .filter-btn span {
   font-family: var(--font-mono);
   font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--stone);
+  color: var(--ink-mute);
+}
+.filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+.filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.filter-btn.active span { background: var(--vermilion); color: #fff; }
+
+.projects-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+@media (min-width: 820px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 22px;
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.3s;
+}
+.project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); border-color: var(--hairline-strong); }
+.acc-teal { border-top: 4px solid var(--teal); }
+.acc-vermilion { border-top: 4px solid var(--vermilion); }
+.acc-iris { border-top: 4px solid var(--iris); }
+.acc-saffron { border-top: 4px solid var(--saffron); }
+
+.p-screen {
+  background: linear-gradient(155deg, var(--night) 0%, #201B33 100%);
+  color: #fff;
+  padding: 18px 20px;
+  margin: 14px 14px 0;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.p-screen-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.meta-chip { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.85); letter-spacing: 0.08em; }
+.live-chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(45, 212, 191, 0.16); color: var(--teal-bright); border: 1px solid rgba(45, 212, 191, 0.4); }
+.p-screen-title { font-family: var(--font-display); font-size: 21px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 12px; }
+.p-bars { display: flex; align-items: flex-end; gap: 5px; height: 42px; margin-bottom: 10px; }
+.p-bars span { flex: 1; border-radius: 3px 3px 1px 1px; background: rgba(255, 255, 255, 0.25); transition: transform 0.35s var(--ease); }
+.acc-teal .p-bars span:nth-child(odd) { background: var(--teal-bright); }
+.acc-vermilion .p-bars span:nth-child(odd) { background: var(--vermilion); }
+.acc-iris .p-bars span:nth-child(odd) { background: #A78BFA; }
+.acc-saffron .p-bars span:nth-child(odd) { background: var(--saffron); }
+.project-card:hover .p-bars span:nth-child(odd) { transform: scaleY(1.08); transform-origin: bottom; }
+.project-card:hover .p-bars span:nth-child(even) { transform: scaleY(0.84); transform-origin: bottom; }
+.p-screen-foot { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.5); }
+
+.p-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+.p-body h3 { font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 8px; }
+.p-body p { font-size: 14px; line-height: 1.58; color: var(--ink-body); flex: 1; margin-bottom: 14px; }
+.p-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+/* ==========================================================================
+   SECTION 05: TOOLKIT, TIMELINE, EDUCATION & IMPACT STRIP
+   ========================================================================== */
+.skills-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 640px) { .skills-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 980px) { .skills-grid { grid-template-columns: repeat(3, 1fr); } }
+.skill-card {
+  padding: 22px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--hairline);
+  box-shadow: 0 12px 28px -22px rgba(23, 20, 34, 0.22);
+}
+.skill-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--hairline); }
+.skill-head h3 { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+.mono-num { font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+.mono-num.v { background: var(--vermilion-soft); color: #C24323; }
+.mono-num.t { background: var(--sage); color: #0B6E64; }
+.mono-num.s { background: var(--sand); color: #A66509; }
+.mono-num.i { background: var(--iris-soft); color: #4E3FC7; }
+
+.timeline-list { margin-top: 34px; border-top: 1px solid var(--hairline-strong); }
+.timeline-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--hairline-strong);
+}
+@media (min-width: 820px) { .timeline-item { grid-template-columns: 230px 1fr; gap: 36px; } }
+.tl-date small { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-mute); font-weight: 600; }
+.tl-content h3 { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+.tl-content p { font-size: 14.5px; line-height: 1.62; color: var(--ink-body); margin-bottom: 14px; }
+
+.edu-row { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 30px; }
+@media (min-width: 820px) { .edu-row { grid-template-columns: repeat(3, 1fr); } }
+.edu-tile { padding: 22px; border-radius: 18px; background: #fff; border: 1px solid var(--hairline); }
+.edu-tile.featured { border-color: var(--vermilion); background: var(--vermilion-soft); }
+.edu-tile h4 { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin: 10px 0 6px; }
+.edu-tile p { font-size: 13.5px; color: var(--ink-body); }
+
+.impact-strip {
+  margin-top: 26px;
+  padding: 28px;
+  border-radius: 22px;
+  background: var(--night);
+  color: #fff;
