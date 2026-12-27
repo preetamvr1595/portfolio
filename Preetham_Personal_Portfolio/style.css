@@ -1093,3 +1093,63 @@ button {
 .neural-left {
   padding: clamp(28px, 3.2vw, 44px);
   display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-bottom: 1.5px solid rgba(255, 255, 235, 0.12);
+}
+@media (min-width: 960px) {
+  .neural-left {
+    border-bottom: none;
+    border-right: 1.5px solid rgba(255, 255, 235, 0.12);
+  }
+}
+.neural-top-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.mini-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 235, 0.65);
+}
+.neural-stat-val {
+  font-family: var(--serif);
+  font-size: clamp(56px, 7.5vw, 96px);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--cream);
+}
+.neural-stat-val .unit {
+  color: var(--lav);
+  font-family: var(--it);
+  font-style: italic;
+  font-weight: 400;
+  margin-left: 4px;
+}
+.neural-stat-sub {
+  margin-top: 8px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 235, 0.6);
+  font-weight: 600;
+}
+.neural-specs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 20px 0;
+  margin: 20px 0;
+  border-top: 1px solid rgba(255, 255, 235, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 235, 0.12);
+}
+.neural-spec-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.spec-label {
