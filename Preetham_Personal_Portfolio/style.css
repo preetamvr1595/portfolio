@@ -1328,3 +1328,105 @@ button { font-family: inherit; background: none; border: 0; color: inherit; curs
 .contact-grid { display: grid; grid-template-columns: 1fr; gap: 46px; align-items: center; }
 @media (min-width: 960px) { .contact-grid { grid-template-columns: 1.08fr 0.92fr; gap: 56px; } }
 
+.cf-title { font-family: var(--font-display); font-size: clamp(38px, 5vw, 66px); font-weight: 600; line-height: 0.98; letter-spacing: -0.04em; margin-bottom: 14px; }
+.cf-title em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--saffron); }
+.cf-sub { font-size: 15.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.7); max-width: 34em; }
+
+.cf-form { display: grid; gap: 14px; margin-top: 28px; max-width: 560px; }
+.cf-row { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 540px) { .cf-row { grid-template-columns: 1fr 1fr; } }
+.cf-field { display: grid; gap: 6px; }
+.cf-field span { font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.56); }
+.cf-field input, .cf-field textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 13px 15px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14.5px;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.25s, background 0.25s;
+}
+.cf-field input:focus, .cf-field textarea:focus { border-color: var(--teal-bright); background: rgba(255, 255, 255, 0.09); }
+.cf-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+
+.cf-links { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 26px; max-width: 560px; }
+@media (min-width: 540px) { .cf-links { grid-template-columns: 1fr 1fr; } }
+.cf-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.cf-links a:hover { border-color: var(--vermilion); background: rgba(232, 93, 58, 0.12); }
+.cf-links span { color: rgba(255, 255, 255, 0.52); }
+.cf-links b { color: #fff; }
+
+/* Original 3D Tilt Horizontal Holographic Business Card */
+.contact-right { display: flex; flex-direction: column; align-items: center; }
+.holo-card-wrap {
+  width: 100%;
+  max-width: 440px;
+  perspective: 1200px;
+}
+.holo-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.62 / 1;
+  transform-style: preserve-3d;
+  transition: transform 0.65s var(--ease);
+  cursor: pointer;
+}
+.holo-card.flip { transform: rotateY(180deg); }
+.holo-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 30px 64px -20px rgba(0, 0, 0, 0.72);
+}
+.holo-front {
+  background:
+    radial-gradient(circle at 82% 20%, rgba(232, 93, 58, 0.42), transparent 55%),
+    radial-gradient(circle at 18% 85%, rgba(45, 212, 191, 0.34), transparent 55%),
+    linear-gradient(135deg, #211C34 0%, #12101C 100%);
+}
+.holo-back {
+  background: linear-gradient(135deg, #173036 0%, #151222 100%);
+  transform: rotateY(180deg);
+}
+.holo-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.16), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.holo-card-wrap:hover .holo-sheen { opacity: 1; }
+.hc-top, .hb-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.72); position: relative; z-index: 2; }
+.hc-brand { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: #fff; }
+.hc-brand i { width: 8px; height: 8px; border-radius: 50%; background: var(--vermilion); }
+.hc-chip { padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); }
+.hc-mid { position: relative; z-index: 2; }
+.hc-label { display: block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.14em; color: var(--teal-bright); margin-bottom: 4px; }
+.hc-name { font-family: var(--font-display); font-size: clamp(26px, 3vw, 34px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; word-break: break-word; }
+.hc-role { font-family: var(--font-serif); font-style: italic; font-size: 19px; color: var(--saffron); margin-top: 2px; }
+.hc-bot { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.62); position: relative; z-index: 2; }
+.hc-stamp { padding: 3px 9px; border-radius: 6px; border: 1.5px solid var(--teal-bright); color: var(--teal-bright); font-weight: 700; opacity: 0; transform: scale(1.3); transition: all 0.35s var(--ease); }
+.holo-card.stamped .hc-stamp { opacity: 1; transform: scale(1); }
