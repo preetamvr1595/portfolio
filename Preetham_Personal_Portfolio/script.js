@@ -240,3 +240,245 @@ document.addEventListener('DOMContentLoaded', () => {
   if (rayCanvas) {
     let { w: rW, h: rH, ctx: rCtx } = fitCanvas(rayCanvas);
     let rAngle = 0;
+    window.addEventListener('resize', () => { const res = fitCanvas(rayCanvas); rW = res.w; rH = res.h; rCtx = res.ctx; });
+    function renderRays() {
+      if (!rCtx) return;
+      rCtx.clearRect(0, 0, rW, rH);
+      const cx = rW / 2, cy = rH / 2; rAngle += 0.003;
+      for (let i = 0; i < 160; i++) {
+        const theta = (i / 160) * Math.PI * 2 + rAngle;
+        const len = Math.max(rW, rH) * 0.65 + Math.sin(theta * 8 + rAngle * 5) * 18;
+        const a = 0.12 + Math.abs(Math.sin(theta * 4)) * 0.55;
+        rCtx.strokeStyle = i % 4 === 0 ? `rgba(244, 169, 56, ${a})` : `rgba(232, 93, 58, ${a * 0.85})`;
+        rCtx.lineWidth = 1.05;
+        rCtx.beginPath(); rCtx.moveTo(cx + Math.cos(theta) * 26, cy + Math.sin(theta) * 26); rCtx.lineTo(cx + Math.cos(theta) * len, cy + Math.sin(theta) * len); rCtx.stroke();
+      }
+      rCtx.strokeStyle = '#2DD4BF'; rCtx.shadowColor = '#2DD4BF'; rCtx.shadowBlur = 14; rCtx.lineWidth = 2.6;
+      rCtx.beginPath(); rCtx.arc(cx, cy, 24, 0, Math.PI * 2); rCtx.stroke(); rCtx.shadowBlur = 0;
+      requestAnimationFrame(renderRays);
+    }
+    requestAnimationFrame(renderRays);
+  }
+
+  const waveCanvas = document.getElementById('topoWaveCanvas');
+  if (waveCanvas) {
+    let { w: wW, h: wH, ctx: wCtx } = fitCanvas(waveCanvas);
+    let wTime = 0;
+    window.addEventListener('resize', () => { const res = fitCanvas(waveCanvas); wW = res.w; wH = res.h; wCtx = res.ctx; });
+    function renderWave() {
+      if (!wCtx) return;
+      wCtx.clearRect(0, 0, wW, wH); wTime += 0.022;
+      const lines = 18, stepY = (wH - 56) / lines;
+      wCtx.lineWidth = 1.35;
+      for (let j = 0; j < lines; j++) {
+        const baseY = 40 + j * stepY, a = 0.28 + (j / lines) * 0.72;
+        wCtx.beginPath();
+        wCtx.strokeStyle = j % 3 === 0 ? `rgba(255, 138, 101, ${a * 0.9})` : `rgba(167, 139, 250, ${a})`;
+        for (let x = 0; x <= wW; x += 10) {
+          const nx = (x - wW / 2) / (wW * 0.34), bell = Math.exp(-nx * nx * 2);
+          const y = baseY - Math.sin(nx * 6 + wTime + j * 0.4) * 26 * bell;
+          if (x === 0) wCtx.moveTo(x, y); else wCtx.lineTo(x, y);
+        }
+        wCtx.stroke();
+      }
+      requestAnimationFrame(renderWave);
+    }
+    requestAnimationFrame(renderWave);
+  }
+
+  const mapCanvas = document.getElementById('matrixMapCanvas');
+  if (mapCanvas) {
+    let { w: sW, h: sH, ctx: sCtx } = fitCanvas(mapCanvas);
+    let sMouseX = -1000, sMouseY = -1000, sTime = 0;
+    window.addEventListener('resize', () => { const res = fitCanvas(mapCanvas); sW = res.w; sH = res.h; sCtx = res.ctx; });
+    mapCanvas.addEventListener('mousemove', (e) => { const r = mapCanvas.getBoundingClientRect(); sMouseX = e.clientX - r.left; sMouseY = e.clientY - r.top; });
+    mapCanvas.addEventListener('mouseleave', () => { sMouseX = -1000; sMouseY = -1000; });
+
+    function renderSpectrogram() {
+      if (!sCtx) return;
+      sCtx.clearRect(0, 0, sW, sH); sTime += 0.022;
+      const numBands = 14, stepY = (sH - 56) / numBands;
+      for (let b = 0; b < numBands; b++) {
+        const baseY = 30 + b * stepY, nb = (b - numBands / 2) / (numBands / 2), a = 0.25 + (1 - Math.abs(nb)) * 0.72;
+        const accent = b === 6 || b === 7;
+        sCtx.beginPath();
+        sCtx.strokeStyle = accent ? `rgba(45, 212, 191, ${a})` : (b % 2 === 0 ? `rgba(244, 169, 56, ${a * 0.65})` : `rgba(232, 93, 58, ${a * 0.55})`);
+        sCtx.lineWidth = accent ? 1.85 : 1.05;
+        for (let x = 0; x <= sW; x += 8) {
+          const nx = (x - sW / 2) / (sW * 0.42), bell = Math.exp(-nx * nx * 1.5);
+          let amp = (Math.sin(nx * 5 + sTime * 1.8 + b * 0.45) + Math.cos(nx * 9 - sTime * 1.2 + b * 0.3) * 0.4) * 20 * bell;
+          if (sMouseX > 0) { const d = Math.hypot(x - sMouseX, baseY - sMouseY); if (d < 110) amp += Math.sin(d * 0.08 - sTime * 4) * (1 - d / 110) * 26; }
+          if (x === 0) sCtx.moveTo(x, baseY + amp); else sCtx.lineTo(x, baseY + amp);
+        }
+        sCtx.stroke();
+        if (accent) {
+          for (let k = 0; k < 6; k++) {
+            const tx = sW * (0.18 + k * 0.13), nx = (tx - sW / 2) / (sW * 0.42), bell = Math.exp(-nx * nx * 1.5);
+            const ty = baseY + Math.sin(nx * 5 + sTime * 1.8 + b * 0.45) * 20 * bell;
+            sCtx.fillStyle = '#2DD4BF'; sCtx.shadowColor = '#2DD4BF'; sCtx.shadowBlur = 8;
+            sCtx.beginPath(); sCtx.arc(tx, ty, 2.7, 0, Math.PI * 2); sCtx.fill(); sCtx.shadowBlur = 0;
+          }
+        }
+      }
+      if (sMouseX > 10 && sMouseX < sW - 10) {
+        sCtx.strokeStyle = 'rgba(244, 169, 56, 0.58)'; sCtx.lineWidth = 1; sCtx.setLineDash([4, 4]);
+        sCtx.beginPath(); sCtx.moveTo(sMouseX, 12); sCtx.lineTo(sMouseX, sH - 12); sCtx.stroke(); sCtx.setLineDash([]);
+        const dy = sMouseY > 0 && sMouseY < sH ? sMouseY : sH / 2;
+        sCtx.fillStyle = '#E85D3A'; sCtx.beginPath(); sCtx.arc(sMouseX, dy, 4.5, 0, Math.PI * 2); sCtx.fill();
+        sCtx.fillStyle = '#FFFFFF'; sCtx.font = '600 10px "JetBrains Mono", monospace';
+        sCtx.textAlign = sMouseX > sW - 180 ? 'right' : 'left';
+        sCtx.fillText(`SIG ${Math.round((sMouseX * 10) / sW)}kHz · 0.${Math.round(Math.abs(Math.sin(sTime + sMouseX * 0.01)) * 89 + 10)}`, sMouseX > sW - 180 ? sMouseX - 10 : sMouseX + 10, Math.min(sH - 14, Math.max(26, dy)));
+      }
+      requestAnimationFrame(renderSpectrogram);
+    }
+    requestAnimationFrame(renderSpectrogram);
+  }
+
+  // 6. FOOTER WAVE CANVAS
+  const footerWaveCanvas = document.getElementById('footerWaveCanvas');
+  if (footerWaveCanvas) {
+    let { w: fW, h: fH, ctx: fCtx } = fitCanvas(footerWaveCanvas);
+    let fTime = 0;
+    window.addEventListener('resize', () => { const res = fitCanvas(footerWaveCanvas); fW = res.w; fH = res.h; fCtx = res.ctx; });
+    function renderFooterWave() {
+      if (!fCtx) return;
+      fCtx.clearRect(0, 0, fW, fH); fTime += 0.016;
+      const lines = 12, stepY = (fH - 20) / lines; fCtx.lineWidth = 1.15;
+      for (let j = 0; j < lines; j++) {
+        const baseY = 20 + j * stepY, a = 0.2 + (j / lines) * 0.62;
+        fCtx.beginPath();
+        fCtx.strokeStyle = j % 3 === 0 ? `rgba(45, 212, 191, ${a})` : (j % 3 === 1 ? `rgba(232, 93, 58, ${a * 0.85})` : `rgba(244, 169, 56, ${a * 0.7})`);
+        for (let x = 0; x <= fW; x += 12) {
+          const nx = (x - fW / 2) / (fW * 0.38), bell = Math.exp(-nx * nx * 1.8);
+          const y = baseY - Math.sin(nx * 8 + fTime + j * 0.35) * 20 * bell;
+          if (x === 0) fCtx.moveTo(x, y); else fCtx.lineTo(x, y);
+        }
+        fCtx.stroke();
+      }
+      requestAnimationFrame(renderFooterWave);
+    }
+    requestAnimationFrame(renderFooterWave);
+  }
+
+  // 7. 3D PLOPPY ROBOT AGENT (Warm Vermilion Ear Dials + Teal-Jade Visor Eyes)
+  const robotCanvas = document.getElementById('ploppyRobotCanvas');
+  const speechBubble = document.getElementById('ploppySpeechBubble');
+  let ploppyBlink = false, ploppyBounce = 0, ploppySpeechIndex = 0;
+  const ploppyPhrases = [
+    "Tracking cursor coordinates... Neural pipelines running at 100%!",
+    "F1 Race Predictor API is streaming live telemetry. Inference: 14ms.",
+    "NexusDesk multi-agent graph loaded: LangGraph & LangChain active.",
+    "Retinal fundus computer vision model ready. ROC-AUC: 0.94.",
+    "Preetham's AI engineering stack verified. Ready to collaborate!",
+    "Click me again to run another neural diagnostics test!"
+  ];
+
+  if (robotCanvas) {
+    let { w: rW, h: rH, ctx: rCtx } = fitCanvas(robotCanvas);
+    let rMouseX = 0, rMouseY = 0, rotY = 0, rotX = 0, eyeX = 0, eyeY = 0, animTime = 0;
+    window.addEventListener('resize', () => { const res = fitCanvas(robotCanvas); rW = res.w; rH = res.h; rCtx = res.ctx; });
+    window.addEventListener('mousemove', (e) => {
+      const r = robotCanvas.getBoundingClientRect();
+      rMouseX = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2)));
+      rMouseY = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2)));
+    });
+    setInterval(() => { ploppyBlink = true; setTimeout(() => { ploppyBlink = false; }, 160); }, 3600);
+    robotCanvas.parentElement.addEventListener('click', () => {
+      playSyntheticClick(); ploppyBounce = 18;
+      ploppySpeechIndex = (ploppySpeechIndex + 1) % ploppyPhrases.length;
+      if (speechBubble) {
+        speechBubble.innerHTML = `✦ <span class="b-hl">Ploppy:</span> &ldquo;${ploppyPhrases[ploppySpeechIndex]}&rdquo;`;
+        speechBubble.style.transform = 'scale(1.03)';
+        setTimeout(() => { speechBubble.style.transform = 'scale(1)'; }, 200);
+      }
+    });
+
+    function renderPloppy() {
+      if (!rCtx) return;
+      rCtx.clearRect(0, 0, rW, rH); animTime += 0.03;
+      if (ploppyBounce > 0) ploppyBounce *= 0.88;
+      rotY += (rMouseX * 0.45 - rotY) * 0.08;
+      rotX += (rMouseY * 0.35 - rotX) * 0.08;
+      eyeX += (rMouseX * 12 - eyeX) * 0.12;
+      eyeY += (rMouseY * 9 - eyeY) * 0.12;
+
+      const cx = rW / 2, cy = rH / 2 - 4 + Math.sin(animTime) * 6 - ploppyBounce;
+      rCtx.save();
+      rCtx.translate(cx, cy);
+      const sc = Math.min(1.22, Math.max(0.88, rW / 410));
+      rCtx.scale(sc, sc);
+      rCtx.translate(-cx, -cy);
+
+      const sg = rCtx.createRadialGradient(cx, cy + 126, 10, cx, cy + 126, 86);
+      sg.addColorStop(0, 'rgba(45, 212, 191, 0.28)'); sg.addColorStop(0.55, 'rgba(0,0,0,0.65)'); sg.addColorStop(1, 'transparent');
+      rCtx.fillStyle = sg; rCtx.beginPath(); rCtx.ellipse(cx, cy + 126, 84, 18, 0, 0, Math.PI * 2); rCtx.fill();
+
+      rCtx.save();
+      rCtx.translate(cx, cy + 52); rCtx.rotate(rotY * 0.22);
+      rCtx.fillStyle = '#1E1A2E'; rCtx.strokeStyle = 'rgba(232, 93, 58, 0.65)'; rCtx.lineWidth = 2;
+      rCtx.beginPath(); rCtx.roundRect(-42, -10, 84, 68, 16); rCtx.fill(); rCtx.stroke();
+      const pulse = (Math.sin(animTime * 3) + 1) * 0.5;
+      rCtx.fillStyle = `rgba(244, 169, 56, ${0.45 + pulse * 0.55})`; rCtx.shadowColor = '#F4A938'; rCtx.shadowBlur = 12;
+      rCtx.beginPath(); rCtx.roundRect(-16, 12, 32, 6, 3); rCtx.fill(); rCtx.shadowBlur = 0;
+      rCtx.fillStyle = '#241F36'; rCtx.strokeStyle = 'rgba(255, 148, 120, 0.4)';
+      rCtx.beginPath(); rCtx.roundRect(-54, -4, 12, 44, 6); rCtx.fill(); rCtx.stroke();
+      rCtx.beginPath(); rCtx.roundRect(42, -4, 12, 44, 6); rCtx.fill(); rCtx.stroke();
+      rCtx.fillStyle = '#151221';
+      rCtx.beginPath(); rCtx.roundRect(-26, 58, 20, 34, 6); rCtx.fill(); rCtx.stroke();
+      rCtx.beginPath(); rCtx.roundRect(6, 58, 20, 34, 6); rCtx.fill(); rCtx.stroke();
+      rCtx.restore();
+
+      rCtx.save();
+      rCtx.translate(cx + rotY * 18, cy - 36 + rotX * 12); rCtx.rotate(rotY * 0.38);
+      rCtx.fillStyle = '#1E1A2E'; rCtx.strokeStyle = '#E85D3A'; rCtx.lineWidth = 2.5;
+      rCtx.shadowColor = '#E85D3A'; rCtx.shadowBlur = 12;
+      rCtx.beginPath(); rCtx.arc(-82, 0, 14, 0, Math.PI * 2); rCtx.fill(); rCtx.stroke();
+      rCtx.beginPath(); rCtx.arc(82, 0, 14, 0, Math.PI * 2); rCtx.fill(); rCtx.stroke();
+      rCtx.shadowBlur = 0;
+
+      rCtx.strokeStyle = 'rgba(244, 169, 56, 0.72)'; rCtx.lineWidth = 3;
+      rCtx.beginPath(); rCtx.moveTo(-74, -4); rCtx.lineTo(-84, -42); rCtx.moveTo(74, -4); rCtx.lineTo(84, -42); rCtx.stroke();
+      rCtx.fillStyle = '#2DD4BF'; rCtx.shadowColor = '#2DD4BF'; rCtx.shadowBlur = 10;
+      rCtx.beginPath(); rCtx.arc(-84, -44, 4.5, 0, Math.PI * 2); rCtx.arc(84, -44, 4.5, 0, Math.PI * 2); rCtx.fill(); rCtx.shadowBlur = 0;
+
+      rCtx.fillStyle = '#1B1728'; rCtx.strokeStyle = 'rgba(232, 93, 58, 0.55)'; rCtx.lineWidth = 2;
+      rCtx.beginPath(); rCtx.roundRect(-75, -60, 150, 120, 28); rCtx.fill(); rCtx.stroke();
+      rCtx.fillStyle = '#0D0B14'; rCtx.strokeStyle = 'rgba(45, 212, 191, 0.58)'; rCtx.lineWidth = 1.6;
+      rCtx.beginPath(); rCtx.roundRect(-60, -46, 120, 92, 18); rCtx.fill(); rCtx.stroke();
+      rCtx.fillStyle = 'rgba(45, 212, 191, 0.04)';
+      for (let sl = -44; sl < 44; sl += 6) rCtx.fillRect(-58, sl, 116, 2);
+
+      if (!ploppyBlink) {
+        rCtx.shadowColor = '#2DD4BF'; rCtx.shadowBlur = 14; rCtx.fillStyle = '#2DD4BF';
+        const drawEye = (sx, sy) => { for (let row = 0; row < 4; row++) for (let col = 0; col < 3; col++) rCtx.fillRect(sx + col * 7.3, sy + row * 7.3, 5.5, 5.5); };
+        drawEye(-32 + eyeX, -12 + eyeY); drawEye(14 + eyeX, -12 + eyeY);
+        rCtx.shadowBlur = 0;
+      } else {
+        rCtx.strokeStyle = '#2DD4BF'; rCtx.lineWidth = 3;
+        rCtx.beginPath(); rCtx.moveTo(-32 + eyeX, -2 + eyeY); rCtx.lineTo(-12 + eyeX, -2 + eyeY); rCtx.moveTo(14 + eyeX, -2 + eyeY); rCtx.lineTo(34 + eyeX, -2 + eyeY); rCtx.stroke();
+      }
+      rCtx.restore(); rCtx.restore();
+      requestAnimationFrame(renderPloppy);
+    }
+    requestAnimationFrame(renderPloppy);
+  }
+
+  // 8. CAPABILITY BENTO DECK SELECTION
+  const capTiles = document.querySelectorAll('#capabilityDeck .bento-tile');
+  capTiles.forEach(t => t.addEventListener('click', () => {
+    capTiles.forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    playSyntheticClick();
+  }));
+
+  // 9. ADAPTIVE FLOATING GLASS DOCK (dark over [data-dark] sections, frosted light elsewhere)
+  const nav = document.getElementById('nav');
+  const navLinks = document.querySelectorAll('.dock-links .nav-link');
+  const trackedSections = document.querySelectorAll('section[id]');
+
+  function updateNav() {
+    if (!nav) return;
+    let isDark = false;
+    document.querySelectorAll('section[data-dark]').forEach(sec => {
+      const r = sec.getBoundingClientRect();
+      if (r.top <= 96 && r.bottom > 48) isDark = true;
