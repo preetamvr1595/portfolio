@@ -1058,3 +1058,91 @@ document.addEventListener('DOMContentLoaded', () => {
       <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;">
         ${p.stack.map(s => `<span class="chip-pill lav">${s}</span>`).join('')}
       </div>
+      ${p.live ? `<div style="margin-top:20px;"><a class="btn btn-lav sm" href="${p.live}" target="_blank" rel="noreferrer">Launch Live App &nearr;</a></div>` : ''}
+    `;
+    modalGithub.href = p.github;
+    projectModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProjectModal() {
+    if (!projectModal) return;
+    projectModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  if (modalClose) modalClose.addEventListener('click', closeProjectModal);
+  if (projectModal) projectModal.addEventListener('click', (e) => { if (e.target === projectModal) closeProjectModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProjectModal(); });
+  document.querySelectorAll('.open-modal-btn').forEach(btn => {
+    btn.addEventListener('click', () => openProjectModal(parseInt(btn.getAttribute('data-project-index'), 10)));
+  });
+
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('.project-slide');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.getAttribute('data-filter');
+      projectCards.forEach(card => {
+        const cat = card.getAttribute('data-category');
+        const show = filter === 'all' || cat === filter;
+        card.style.display = show ? 'flex' : 'none';
+        if (show) card.style.animation = 'fadeIn 0.28s ease';
+      });
+    });
+  });
+
+  // 13. FAQ ACCORDION & CATEGORY FILTER TABS
+  const faqItems = document.querySelectorAll('#fqList .fq-i');
+  faqItems.forEach(item => {
+    const q = item.querySelector('.fq-q');
+    if (!q) return;
+    q.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      faqItems.forEach(other => {
+        other.classList.remove('open');
+        const btn = other.querySelector('.fq-q');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        q.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  const faqTabs = document.querySelectorAll('.fq-tab');
+  faqTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      faqTabs.forEach(t => t.classList.remove('on'));
+      tab.classList.add('on');
+      const f = tab.getAttribute('data-f');
+      faqItems.forEach(item => {
+        const match = f === 'all' || item.getAttribute('data-cat') === f;
+        item.style.display = match ? 'block' : 'none';
+      });
+    });
+  });
+
+  // 14. INTERACTIVE PLOPPY AI CHATBOT DRAWER (Fixed 'live' keyword support!)
+  const assistantTrigger = document.getElementById('assistantTrigger');
+  const chatDrawer = document.getElementById('chatDrawer');
+  const chatClose = document.getElementById('chatClose');
+  const chatMessages = document.getElementById('chatMessages');
+  const chatInput = document.getElementById('chatInput');
+  const chatSendBtn = document.getElementById('chatSendBtn');
+  const tooltipClose = document.getElementById('tooltipClose');
+  const assistantTooltip = document.getElementById('assistantTooltip');
+
+  if (tooltipClose && assistantTooltip) {
+    tooltipClose.addEventListener('click', (e) => {
+      e.stopPropagation();
+      assistantTooltip.style.display = 'none';
+    });
+  }
+
+  const assistantKnowledge = {
+    background: "Preetham V R is a final-year MCA student specializing in AI & Data Analytics at GM University, Davangere, Karnataka. He focuses on ML, deep learning, computer vision, and autonomous multi-agent systems.",
+    projects: "Preetham has built 10 projects: 1) F1 Race Predictor (Live on Render), 2) NexusDesk (LangGraph Multi-Agent IT Desk), 3) AI Detection & Humanizer, 4) Mental Health AI Companion, 5) Diabetic Retinopathy CNN (AUC 0.94), 6) InsightAI Analytics, 7) Bengaluru Real Estate ML, 8) Luxury Jewellery E-Commerce (Live on Render), 9) WhatsApp CRM (Next.js 16), and 10) SANJEEVANI-X Emergency Grid.",
