@@ -530,3 +530,91 @@ document.addEventListener('DOMContentLoaded', () => {
     let fTime = 0;
     window.addEventListener('resize', () => {
       const res = fitCanvas(footerWaveCanvas);
+      fW = res.w; fH = res.h; fCtx = res.ctx;
+    });
+
+    function renderFooterWave() {
+      if (!fCtx) return;
+      fCtx.clearRect(0, 0, fW, fH);
+      fTime += 0.016;
+      const lines = 12;
+      const stepY = (fH - 20) / lines;
+      fCtx.lineWidth = 1.15;
+      for (let j = 0; j < lines; j++) {
+        const baseY = 20 + j * stepY;
+        fCtx.beginPath();
+        const alpha = 0.22 + (j / lines) * 0.65;
+        fCtx.strokeStyle = j % 3 === 0 ? `rgba(52, 211, 153, ${alpha})` : `rgba(240, 215, 255, ${alpha * 0.85})`;
+        for (let x = 0; x <= fW; x += 12) {
+          const normX = (x - fW / 2) / (fW * 0.38);
+          const bell = Math.exp(-normX * normX * 1.8);
+          const y = baseY - Math.sin(normX * 8 + fTime + j * 0.35) * 20 * bell;
+          if (x === 0) fCtx.moveTo(x, y);
+          else fCtx.lineTo(x, y);
+        }
+        fCtx.stroke();
+      }
+      requestAnimationFrame(renderFooterWave);
+    }
+    requestAnimationFrame(renderFooterWave);
+  }
+
+  // 7. 3D INTERACTIVE PLOPPY ROBOT AGENT (Mouse-tracking head + blinking eyes!)
+  const robotCanvas = document.getElementById('ploppyRobotCanvas');
+  const speechBubble = document.getElementById('ploppySpeechBubble');
+  let ploppyBlink = false;
+  let ploppyBounce = 0;
+  let ploppySpeechIndex = 0;
+  const ploppyPhrases = [
+    "Tracking cursor coordinates... Neural pipelines running at 100%!",
+    "F1 Race Predictor API is streaming live telemetry. Inference: 14ms.",
+    "NexusDesk multi-agent graph loaded: LangGraph & LangChain active.",
+    "Retinal fundus computer vision model ready. ROC-AUC: 0.94.",
+    "Preetham's AI engineering stack verified. Ready to collaborate!",
+    "Click me again to run another neural diagnostics test!"
+  ];
+
+  if (robotCanvas) {
+    let { w: rW, h: rH, ctx: rCtx } = fitCanvas(robotCanvas);
+    let rMouseX = 0, rMouseY = 0;
+    let currentHeadRotY = 0, currentHeadRotX = 0;
+    let eyeOffsetX = 0, eyeOffsetY = 0;
+
+    window.addEventListener('resize', () => {
+      const res = fitCanvas(robotCanvas);
+      rW = res.w; rH = res.h; rCtx = res.ctx;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      const rect = robotCanvas.getBoundingClientRect();
+      const dx = (e.clientX - (rect.left + rect.width / 2)) / (window.innerWidth / 2);
+      const dy = (e.clientY - (rect.top + rect.height / 2)) / (window.innerHeight / 2);
+      rMouseX = Math.max(-1, Math.min(1, dx));
+      rMouseY = Math.max(-1, Math.min(1, dy));
+    });
+
+    setInterval(() => {
+      ploppyBlink = true;
+      setTimeout(() => { ploppyBlink = false; }, 160);
+    }, 3600);
+
+    robotCanvas.parentElement.addEventListener('click', () => {
+      playSyntheticClick();
+      ploppyBounce = 18;
+      ploppySpeechIndex = (ploppySpeechIndex + 1) % ploppyPhrases.length;
+      if (speechBubble) {
+        speechBubble.innerHTML = `✦ <span class="highlight">Ploppy:</span> &ldquo;${ploppyPhrases[ploppySpeechIndex]}&rdquo;`;
+        speechBubble.style.transform = 'scale(1.03)';
+        setTimeout(() => { speechBubble.style.transform = 'scale(1)'; }, 200);
+      }
+    });
+
+    let animTime = 0;
+    function renderPloppy() {
+      if (!rCtx) return;
+      rCtx.clearRect(0, 0, rW, rH);
+      animTime += 0.03;
+      if (ploppyBounce > 0) ploppyBounce *= 0.88;
+
+      currentHeadRotY += (rMouseX * 0.45 - currentHeadRotY) * 0.08;
+      currentHeadRotX += (rMouseY * 0.35 - currentHeadRotX) * 0.08;
