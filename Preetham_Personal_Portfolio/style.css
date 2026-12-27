@@ -1993,3 +1993,63 @@ button {
   flex-direction: column;
   flex: 1;
 }
+.project-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+}
+.project-desc {
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--ink2);
+  margin-bottom: 16px;
+  flex: 1;
+}
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   SECTION 05: SKILLS, EXPERIENCE, EDUCATION & IMPACT (.pr-grid / .pr-all)
+   ========================================================================== */
+.skills-matrix {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+@media (min-width: 640px) {
+  .skills-matrix { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 980px) {
+  .skills-matrix { grid-template-columns: repeat(3, 1fr); }
+}
+.skill-box {
+  padding: 24px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.skill-box:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.skill-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1.5px solid var(--line);
+}
+.skill-box-title {
+  font-family: var(--serif);
