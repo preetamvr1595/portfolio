@@ -1388,3 +1388,80 @@
               <a href="#top" class="ft-top">Back to top <span aria-hidden="true">&uarr;</span></a>
             </nav>
           </div>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       FLOATING PLOPPY AI CHATBOT PILL & DRAWER (EMOJIS PRESERVED!)
+       ========================================================================== -->
+  <div class="assistant-trigger" id="assistantTrigger" role="button" tabindex="0" aria-label="Open Ploppy AI Chatbot">
+    <div class="assistant-tooltip" id="assistantTooltip">
+      <span>✦ Ploppy is online: Ask about 10 projects, live apps, or hiring!</span>
+      <button class="tooltip-close" id="tooltipClose" type="button" aria-label="Close tooltip">✕</button>
+    </div>
+    <span class="assistant-pulse" aria-hidden="true"></span>
+    <span class="assistant-badge">🤖</span>
+    <span>PLOPPY AI</span>
+  </div>
+
+  <div class="chat-drawer" id="chatDrawer" role="dialog" aria-label="Ploppy AI Assistant">
+    <div class="chat-head">
+      <div class="chat-title">
+        <span class="assistant-badge">🤖</span>
+        <span>PLOPPY &mdash; AI CO-PILOT</span>
+      </div>
+      <button class="chat-close" id="chatClose" type="button" aria-label="Close Assistant">✕</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">
+        Hello! I&rsquo;m Ploppy 🤖, Preetham&rsquo;s interactive AI co-pilot. Ask me about his 10 machine learning projects, live Render deployments (F1 Race Predictor &amp; Luxury Jewellery Store), tech stack, or how to get in touch!
+      </div>
+    </div>
+
+    <div class="chat-quick-prompts">
+      <button class="prompt-btn" type="button" data-prompt="Tell me about the F1 Race Predictor live project">F1 Predictor?</button>
+      <button class="prompt-btn" type="button" data-prompt="What projects has Preetham built?">All 10 Projects?</button>
+      <button class="prompt-btn" type="button" data-prompt="What are the live cloud deployments?">Live Deployments?</button>
+      <button class="prompt-btn" type="button" data-prompt="How can I contact or hire Preetham?">Hire Preetham?</button>
+    </div>
+
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Ask Ploppy a question..." autocomplete="off">
+      <button class="chat-send-btn" id="chatSendBtn" type="button" aria-label="Send message">&rarr;</button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       COOKIE BANNER (Compact Cream Neo-Brutalist Card)
+       ========================================================================== -->
+  <div class="cookie-banner" id="cookieBanner">
+    <div class="cookie-title">✦ Local state only</div>
+    <p>Preferences and star progress are stored strictly on your device.</p>
+    <div class="cookie-actions">
+      <button class="cookie-decline" id="cookieDecline" type="button">Hide</button>
+      <button class="cookie-accept" id="cookieAccept" type="button">OK</button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       PROJECT CASE STUDY MODAL
+       ========================================================================== -->
+  <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-window">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close Modal">✕</button>
+      <div class="modal-tag" id="modalTag">PROJECT CASE STUDY</div>
+      <h3 class="modal-title" id="modalTitle">Project Title</h3>
+      <div class="modal-body" id="modalContent"></div>
+      <div class="modal-foot">
+        <a class="btn btn-blue" id="modalGithub" href="#" target="_blank" rel="noreferrer">Open Repository on GitHub &nearr;</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
