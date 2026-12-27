@@ -2953,3 +2953,63 @@ button {
   font-size: 18px;
   line-height: 1;
 }
+.assistant-tooltip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 0;
+  background: var(--cream);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  border-radius: 14px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tooltip-close {
+  font-size: 11px;
+  color: var(--mute);
+  padding: 2px 4px;
+}
+.tooltip-close:hover { color: var(--ink); }
+
+.chat-drawer {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  width: min(410px, calc(100vw - 28px));
+  height: min(520px, 78vh);
+  background: var(--cream);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 8px 8px 0 var(--ink);
+  display: none;
+  flex-direction: column;
+  z-index: 99;
+  overflow: hidden;
+}
+.chat-drawer.open { display: flex; }
+.chat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--night);
+  color: var(--cream);
+  border-bottom: 2px solid var(--ink);
+}
+.chat-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.chat-close {
