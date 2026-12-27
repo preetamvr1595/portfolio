@@ -486,3 +486,64 @@ button {
   height: 40px;
   border-radius: 10px;
   border: 1.5px solid currentColor;
+}
+@media (min-width: 960px) {
+  .nav-burger { display: none; }
+}
+.nav-burger span {
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+.m-menu {
+  padding: 20px var(--pad) 28px;
+  background: var(--cream);
+  color: var(--ink);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+.m-menu[hidden] { display: none; }
+.m-links {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.m-links a {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  padding: 6px 0;
+  border-bottom: 1.5px solid var(--line);
+}
+.m-acts {
+  display: grid;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   HERO SECTION (.wf-night — Dark Emerald/Lavender Rounded Curtain)
+   ========================================================================== */
+.wf-night {
+  color: var(--cream);
+  background:
+    radial-gradient(55% 60% at 78% 32%, #034f46cc, transparent 70%),
+    radial-gradient(35% 42% at 92% 76%, #f0d7ff24, transparent 70%),
+    radial-gradient(40% 50% at 10% 10%, #034f4673, transparent 70%),
+    var(--night);
+  border-radius: 0 0 clamp(44px, 6.5vw, 108px) clamp(44px, 6.5vw, 108px);
+  padding-top: 104px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 2px solid var(--ink);
+}
+
+.wf-hgrid {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: clamp(32px, 4.5vw, 64px);
