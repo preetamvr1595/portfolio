@@ -706,3 +706,91 @@ document.addEventListener('DOMContentLoaded', () => {
       rCtx.shadowBlur = 0;
 
       // Helmet Shell
+      rCtx.fillStyle = '#181a19';
+      rCtx.strokeStyle = 'rgba(240, 215, 255, 0.52)';
+      rCtx.lineWidth = 2;
+      rCtx.beginPath();
+      rCtx.roundRect(-75, -60, 150, 120, 28);
+      rCtx.fill();
+      rCtx.stroke();
+
+      // Screen Visor
+      rCtx.fillStyle = '#090c0b';
+      rCtx.strokeStyle = 'rgba(52, 211, 153, 0.55)';
+      rCtx.lineWidth = 1.6;
+      rCtx.beginPath();
+      rCtx.roundRect(-60, -46, 120, 92, 18);
+      rCtx.fill();
+      rCtx.stroke();
+
+      // Scanlines
+      rCtx.fillStyle = 'rgba(52, 211, 153, 0.04)';
+      for (let sl = -44; sl < 44; sl += 6) rCtx.fillRect(-58, sl, 116, 2);
+
+      // Diagonal Glass Glare
+      rCtx.fillStyle = 'rgba(255, 255, 235, 0.06)';
+      rCtx.beginPath();
+      rCtx.moveTo(-50, -42); rCtx.lineTo(-20, -42); rCtx.lineTo(-45, 42); rCtx.lineTo(-55, 42);
+      rCtx.closePath(); rCtx.fill();
+
+      // Glowing Mint Pixelated Matrix Eyes
+      if (!ploppyBlink) {
+        const leftEyeX = -32 + eyeOffsetX;
+        const rightEyeX = 14 + eyeOffsetX;
+        const eyeY = -12 + eyeOffsetY;
+        rCtx.shadowColor = '#34d399';
+        rCtx.shadowBlur = 14;
+        rCtx.fillStyle = '#34d399';
+        const drawPixelEye = (sx, sy) => {
+          const ps = 5.5, gap = 1.8;
+          for (let row = 0; row < 4; row++) {
+            for (let col = 0; col < 3; col++) {
+              rCtx.fillRect(sx + col * (ps + gap), sy + row * (ps + gap), ps, ps);
+            }
+          }
+        };
+        drawPixelEye(leftEyeX, eyeY);
+        drawPixelEye(rightEyeX, eyeY);
+        rCtx.shadowBlur = 0;
+      } else {
+        rCtx.strokeStyle = '#34d399';
+        rCtx.lineWidth = 3;
+        rCtx.beginPath();
+        rCtx.moveTo(-32 + eyeOffsetX, -2 + eyeOffsetY); rCtx.lineTo(-12 + eyeOffsetX, -2 + eyeOffsetY);
+        rCtx.moveTo(14 + eyeOffsetX, -2 + eyeOffsetY); rCtx.lineTo(34 + eyeOffsetX, -2 + eyeOffsetY);
+        rCtx.stroke();
+      }
+      rCtx.restore();
+      rCtx.restore();
+      requestAnimationFrame(renderPloppy);
+    }
+    requestAnimationFrame(renderPloppy);
+  }
+
+  // 8. EXPANDING 5-TRACK PASTEL ACCORDION (.tg-c)
+  const trackCards = document.querySelectorAll('#trackAccordion .tg-c');
+  trackCards.forEach(card => {
+    const activate = () => {
+      trackCards.forEach(c => c.classList.remove('on'));
+      card.classList.add('on');
+    };
+    card.addEventListener('click', activate);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+    });
+  });
+
+  // 9. DYNAMIC NAV THEME (Dark on Hero/Footer -> Cream on Light Sections)
+  const nav = document.getElementById('nav');
+  const heroSection = document.getElementById('hero');
+  const navLinks = document.querySelectorAll('.chap .nav-link');
+  const trackedSections = document.querySelectorAll('section[id]');
+
+  function updateNav() {
+    if (!nav || !heroSection) return;
+    const darkSections = document.querySelectorAll('section[data-dark]');
+    let isDark = false;
+    darkSections.forEach(sec => {
+      const r = sec.getBoundingClientRect();
+      if (r.top <= 72 && r.bottom > 72) isDark = true;
+    });
