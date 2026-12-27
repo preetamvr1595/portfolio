@@ -2593,3 +2593,63 @@ button {
   width: 280px;
   height: 490px;
   display: flex;
+  justify-content: center;
+}
+.pw-hang {
+  position: relative;
+  width: 270px;
+  height: 100%;
+  transform-origin: top center;
+  animation: gentleSwing 6s ease-in-out infinite;
+}
+.pw-strap {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin-left: -16px;
+  width: 32px;
+  height: 108px;
+  background: var(--lav);
+  border: 2px solid var(--ink);
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 0 0 4px 4px;
+}
+.pw-strap span {
+  writing-mode: vertical-rl;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+  padding-top: 12px;
+  white-space: nowrap;
+}
+.pw-clip {
+  position: absolute;
+  top: 98px;
+  left: 50%;
+  width: 44px;
+  height: 22px;
+  margin-left: -22px;
+  border-radius: 6px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  z-index: 4;
+}
+.pw-card {
+  position: absolute;
+  top: 112px;
+  left: 0;
+  width: 270px;
+  height: 368px;
+  perspective: 1200px;
+  cursor: pointer;
+}
+.pw-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  border: 2px solid var(--ink);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
