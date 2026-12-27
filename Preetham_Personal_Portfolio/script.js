@@ -1234,3 +1234,91 @@ document.addEventListener('DOMContentLoaded', () => {
       const email = document.getElementById('senderEmail').value.trim();
       const message = document.getElementById('senderMessage').value.trim();
       if (!name || !email || !message) { showToast('Please fill out all fields.'); return; }
+      if (pwCard) { pwCard.classList.remove('flip'); pwCard.classList.add('stamped'); }
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Hi Preetham,\n\n${message}\n\nFrom: ${name} (${email})`);
+      window.location.href = `mailto:preetamvr962002@gmail.com?subject=${subject}&body=${body}`;
+      showToast('Pass stamped! Opening email client...');
+    });
+  }
+
+  // 16. LAB EXPERIMENTS
+  const negativeModeTrigger = document.getElementById('toggleNegativeMode');
+  if (negativeModeTrigger) {
+    negativeModeTrigger.addEventListener('click', () => {
+      document.documentElement.classList.toggle('negative-mode');
+      showToast(document.documentElement.classList.contains('negative-mode') ? 'Negative Mode: ACTIVE' : 'Negative Mode: OFF');
+    });
+  }
+  const audioToggle = document.getElementById('toggleAudio');
+  if (audioToggle) {
+    audioToggle.addEventListener('click', () => {
+      playSyntheticClick();
+      showToast('Audio Synthesis: PING');
+    });
+  }
+  const triggerGlobeSpin = document.getElementById('triggerGlobeSpin');
+  if (triggerGlobeSpin) {
+    triggerGlobeSpin.addEventListener('click', () => {
+      heroSpinSpeed = 5.0;
+      showToast('Sphere Angular Velocity Boosted ↗');
+      setTimeout(() => { heroSpinSpeed = 1.0; }, 2600);
+    });
+  }
+
+  function playSyntheticClick() {
+    try {
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(840, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(240, audioCtx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.08);
+    } catch (_) {}
+  }
+
+  // 17. COOKIE BANNER
+  const cookieBanner = document.getElementById('cookieBanner');
+  const cookieAccept = document.getElementById('cookieAccept');
+  const cookieDecline = document.getElementById('cookieDecline');
+  if (localStorage.getItem('pv_consent') && cookieBanner) cookieBanner.classList.add('hidden');
+  if (cookieAccept) cookieAccept.addEventListener('click', () => { localStorage.setItem('pv_consent', 'accepted'); cookieBanner.classList.add('hidden'); showToast('Preferences saved'); });
+  if (cookieDecline) cookieDecline.addEventListener('click', () => { localStorage.setItem('pv_consent', 'declined'); cookieBanner.classList.add('hidden'); showToast('Non-essential cookies declined'); });
+
+  // 18. CUSTOM CURSOR
+  const cursor = document.getElementById('customCursor');
+  if (cursor && window.innerWidth > 1024) {
+    window.addEventListener('mousemove', (e) => {
+      cursor.style.left = `${e.clientX}px`;
+      cursor.style.top = `${e.clientY}px`;
+    });
+    document.querySelectorAll('a, button, input, textarea, .tg-c, .memo-card, .pw-card, .skill-box').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+    });
+  }
+
+  // 19. MOBILE MENU DRAWER
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  if (mobileMenuBtn && mobileDrawer) {
+    mobileMenuBtn.addEventListener('click', () => {
+      const open = mobileDrawer.hasAttribute('hidden');
+      if (open) mobileDrawer.removeAttribute('hidden');
+      else mobileDrawer.setAttribute('hidden', '');
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    });
+    mobileDrawer.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileDrawer.setAttribute('hidden', '');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+});
