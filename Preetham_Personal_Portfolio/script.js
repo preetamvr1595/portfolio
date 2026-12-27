@@ -482,3 +482,245 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('section[data-dark]').forEach(sec => {
       const r = sec.getBoundingClientRect();
       if (r.top <= 96 && r.bottom > 48) isDark = true;
+    });
+    nav.classList.toggle('dark', isDark);
+    nav.classList.toggle('light', !isDark);
+
+    let current = '';
+    const sp = window.scrollY + 180;
+    trackedSections.forEach(sec => {
+      if (sp >= sec.offsetTop && sp < sec.offsetTop + sec.offsetHeight) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(link => link.classList.toggle('on', link.getAttribute('href') === `#${current}`));
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // 10. 3 COLLECTIBLE STARS
+  const starBtns = [document.getElementById('starBtn1'), document.getElementById('starBtn2'), document.getElementById('starBtn3')];
+  const starCounter = document.getElementById('starCounter');
+  const starsFound = new Set();
+  starBtns.forEach((btn, idx) => {
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      playSyntheticClick();
+      if (starsFound.has(idx)) { starsFound.delete(idx); btn.textContent = '☆'; btn.classList.remove('starred'); }
+      else {
+        starsFound.add(idx); btn.textContent = '★'; btn.classList.add('starred');
+        showToast(`Found star ${starsFound.size} of 3 ★`);
+        if (starsFound.size === 3) setTimeout(() => showToast('✦✦✦ All 3 stars collected!'), 450);
+      }
+      if (starCounter) starCounter.textContent = starsFound.size;
+    });
+  });
+
+  function showToast(msg) {
+    document.querySelector('.custom-toast')?.remove();
+    const t = document.createElement('div');
+    t.className = 'custom-toast';
+    t.style.cssText = 'position:fixed;top:84px;right:24px;z-index:1000;background:#13111E;color:#fff;border:1px solid #E85D3A;box-shadow:0 16px 36px rgba(0,0,0,0.35);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:600;animation:fadeIn 0.25s ease;';
+    t.textContent = msg; document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.3s'; setTimeout(() => t.remove(), 300); }, 2400);
+  }
+
+  // 11. PROJECTS MODAL & FILTERS
+  const projectsData = [
+    { id: '01', title: 'F1 Race Predictor — Live API & Telemetry ML Pipeline', category: 'APPLIED ML · TELEMETRY', year: '2026', github: 'https://github.com/preetamvr1595/F1-Race-Predictor-Live-API-Data-Pipeline', live: 'https://f1-race-predictor-live-api-data-pipeline.onrender.com', overview: 'Real-time telemetry streaming and predictive ML pipeline for Formula 1 races outputting live podium probabilities.', features: ['Live FastF1 lap time, sector, and tire compound ingestion.', 'Rolling degradation slopes & circuit history feature engineering.', 'Gradient-boosted ensembles with <18ms inference latency.', 'Deployed live on Render.'], stack: ['Python', 'FastF1', 'Scikit-learn', 'XGBoost', 'Docker', 'Render'] },
+    { id: '02', title: 'NexusDesk — Multi-Agent AI IT Service Desk', category: 'MULTI-AGENT AI · LANGGRAPH', year: '2026', github: 'https://github.com/preetamvr1595/NexusDesk-AI-IT-Service-Desk', overview: 'Autonomous multi-agent ITSM system powered by LangGraph, LangChain, Flask, and local Ollama inference.', features: ['Router -> Triage -> Knowledge Retrieval -> Resolution Agent graph.', 'Session state memory with human-in-the-loop escalation.', 'Privacy-preserving offline local LLM via Ollama.', 'Structured JSON ticket lifecycle APIs.'], stack: ['LangGraph', 'LangChain', 'Ollama', 'Flask', 'Python', 'Vector DB'] },
+    { id: '03', title: 'AI-Detection & Content Humanizer Platform', category: 'NLP · STYLOMETRY', year: '2026', github: 'https://github.com/preetamvr1595/AI-Detection-Humanizer', overview: 'ML system computing linguistic entropy, perplexity, and burstiness to flag AI prose and rewrite syntax naturally.', features: ['Cross-token perplexity and sentence variance extraction.', 'Supervised LLM vs. human text classifier.', 'Style-transfer humanizer removing repetitive rhythms.', 'Side-by-side probability scoring dashboard.'], stack: ['Python', 'NLP', 'Scikit-learn', 'FastAPI'] },
+    { id: '04', title: 'Mental Health AI Companion & Empathy Engine', category: 'CONVERSATIONAL AI', year: '2026', github: 'https://github.com/preetamvr1595/-Mental-Health-Chatbot', overview: 'Empathetic conversational AI classifying distress signals in real time for supportive listening and crisis triage.', features: ['Multi-label emotion classification.', 'Adaptive active-listening validation templates.', 'Crisis keyword safety hotline escalation.', 'Mood timeline chat interface.'], stack: ['TypeScript', 'Sentiment AI', 'REST API'] },
+    { id: '05', title: 'Diabetic Retinopathy — Medical Vision Screening', category: 'COMPUTER VISION · HEALTHCARE AI', year: '2026', github: 'https://github.com/preetamvr1595/Diabetic-Retinopathy-Novel-Filter', overview: 'Deep learning CNN grading 5 severity stages of diabetic retinopathy using novel CLAHE filtering and spatial attention.', features: ['Novel CLAHE normalization and circular optic masking.', 'Transfer learning CNN with spatial attention.', '5 clinical severity stage predictions.', 'ROC-AUC of 0.94 validation score.'], stack: ['PyTorch', 'OpenCV', 'CNNs', 'CLAHE'] },
+    { id: '06', title: 'InsightAI — Automated EDA & Analytics', category: 'DATA ANALYTICS', year: '2026', github: 'https://github.com/preetamvr1595/InsightAI-Analytics', overview: 'Automated exploratory data analysis platform uncovering correlations, skewness, and anomalies with zero boilerplate.', features: ['Automated type inference and imputation.', 'Skewness and multicollinearity diagnostics.', 'Executive visual summary dashboard.', 'Exportable analytical reports.'], stack: ['Python', 'Pandas', 'NumPy', 'Seaborn', 'Power BI'] },
+    { id: '07', title: 'Bengaluru Real Estate — Valuation ML', category: 'ML PIPELINES', year: '2026', github: 'https://github.com/preetamvr1595/bengaluru-real-estate-analytics-ml', overview: 'Valuation pipeline on 13,000+ property records with unit normalization, std-dev outlier removal, and 200+ area encodings.', features: ['Mixed area unit & BHK cleaning.', 'Location-grouped std-dev outlier elimination.', 'One-hot encoding across 200+ micro-locations.', 'Validated regression RMSE and R2 benchmarks.'], stack: ['Scikit-learn', 'Python', 'FastAPI'] },
+    { id: '08', title: 'Luxury E-Commerce Jewellery Platform', category: 'FULL-STACK WEB', year: '2026', github: 'https://github.com/preetamvr1595/jewellers', live: 'https://jewellers-q3kn.onrender.com', overview: 'Responsive luxury jewellery showcase deployed live on Render with filterable gold & diamond catalogs.', features: ['Live cloud store on Render.', 'Material, purity & collection filtering.', 'Dynamic weight & rate calculations.', 'Editorial mobile-first UX.'], stack: ['JavaScript', 'HTML5', 'CSS3', 'Render'] },
+    { id: '09', title: 'WhatsApp CRM & Broadcast Engine', category: 'SAAS & API AUTOMATION', year: '2026', github: 'https://github.com/preetamvr1595/whatsapp-crm', overview: 'Self-hostable WhatsApp CRM built with Next.js 16, Supabase, and Meta Cloud API.', features: ['Direct Meta Cloud API webhook integration.', 'Shared team inbox with agent tagging.', 'Customer CDP & pipeline tracking.', 'Opt-in compliant broadcast scheduler.'], stack: ['Next.js 16', 'TypeScript', 'Supabase', 'Meta API'] },
+    { id: '10', title: 'SANJEEVANI-X (UB-1104) Emergency Grid', category: 'EMERGENCY AI · VISION', year: '2026', github: 'https://github.com/preetamvr1595/UB-1104', overview: 'AI emergency response grid for low-light/fog visual enhancement and rapid geo-spatial dispatch triage.', features: ['Real-time degraded feed luminance restoration.', 'Spatial incident clustering for dispatch triage.', 'Situational awareness HUD grid.', 'Edge-ready modular design.'], stack: ['Computer Vision', 'Deep Learning', 'Emergency AI'] }
+  ];
+
+  const modal = document.getElementById('projectModal');
+  const openModal = (idx) => {
+    const p = projectsData[idx]; if (!p || !modal) return;
+    document.getElementById('modalTag').textContent = `${p.id} / 10 · ${p.category} · ${p.year}`;
+    document.getElementById('modalTitle').textContent = p.title;
+    document.getElementById('modalContent').innerHTML = `
+      <p style="margin-bottom:14px;color:var(--ink);font-weight:500;">${p.overview}</p>
+      <h4>Technical Highlights</h4>
+      <ul>${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
+      <h4>Stack</h4>
+      <div class="chip-row" style="margin-top:8px;">${p.stack.map(s => `<span class="soft-chip sage">${s}</span>`).join('')}</div>
+      ${p.live ? `<div style="margin-top:18px;"><a class="btn-outline sm" href="${p.live}" target="_blank" rel="noreferrer">Launch Live App &nearr;</a></div>` : ''}
+    `;
+    document.getElementById('modalGithub').href = p.github;
+    modal.classList.add('open'); document.body.style.overflow = 'hidden';
+  };
+  const closeModal = () => { if (modal) { modal.classList.remove('open'); document.body.style.overflow = ''; } };
+  document.getElementById('modalClose')?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  document.querySelectorAll('.open-modal-btn').forEach(b => b.addEventListener('click', () => openModal(parseInt(b.dataset.projectIndex, 10))));
+
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const pCards = document.querySelectorAll('.project-card');
+  filterBtns.forEach(btn => btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active')); btn.classList.add('active');
+    const f = btn.dataset.filter;
+    pCards.forEach(c => {
+      const ok = f === 'all' || c.dataset.category === f;
+      c.style.display = ok ? 'flex' : 'none';
+      if (ok) c.style.animation = 'fadeIn 0.25s ease';
+    });
+  }));
+
+  // 13. FAQ ACCORDION & TABS
+  const fqItems = document.querySelectorAll('#fqList .fq-i');
+  fqItems.forEach(item => {
+    const q = item.querySelector('.fq-q');
+    q?.addEventListener('click', () => {
+      const was = item.classList.contains('open');
+      fqItems.forEach(o => { o.classList.remove('open'); o.querySelector('.fq-q')?.setAttribute('aria-expanded', 'false'); });
+      if (!was) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+  const fqTabs = document.querySelectorAll('.faq-tab');
+  fqTabs.forEach(tab => tab.addEventListener('click', () => {
+    fqTabs.forEach(t => t.classList.remove('on')); tab.classList.add('on');
+    const f = tab.dataset.f;
+    fqItems.forEach(i => { i.style.display = (f === 'all' || i.dataset.cat === f) ? 'block' : 'none'; });
+  }));
+
+  // 14. PLOPPY AI CHATBOT DRAWER (Preserves 🤖!)
+  const drawer = document.getElementById('chatDrawer');
+  const tip = document.getElementById('assistantTooltip');
+  const chatInput = document.getElementById('chatInput');
+  const chatMessages = document.getElementById('chatMessages');
+  document.getElementById('tooltipClose')?.addEventListener('click', (e) => { e.stopPropagation(); if (tip) tip.style.display = 'none'; });
+
+  const toggleChat = () => {
+    if (!drawer) return;
+    drawer.classList.toggle('open');
+    if (drawer.classList.contains('open')) { if (tip) tip.style.display = 'none'; chatInput?.focus(); }
+  };
+  document.getElementById('assistantTrigger')?.addEventListener('click', toggleChat);
+  document.getElementById('assistantTrigger')?.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleChat(); } });
+  document.getElementById('chatClose')?.addEventListener('click', toggleChat);
+  document.getElementById('talkWithPloppyBtn')?.addEventListener('click', toggleChat);
+  document.getElementById('faqAskPloppyBtn')?.addEventListener('click', toggleChat);
+
+  const kb = {
+    live: "Two live cloud deployments are online on Render: 1) F1 Race Predictor (f1-race-predictor-live-api-data-pipeline.onrender.com) and 2) Luxury Jewellery Platform (jewellers-q3kn.onrender.com).",
+    projects: "Preetham built 10 projects: F1 Race Predictor (Live), NexusDesk (LangGraph Multi-Agent), AI Detection & Humanizer, Mental Health Companion, Diabetic Retinopathy CNN (AUC 0.94), InsightAI Analytics, Bengaluru Real Estate ML, Luxury Jewellery Store (Live), WhatsApp CRM (Next.js 16), and SANJEEVANI-X Emergency Grid.",
+    skills: "Core stack: Python, PyTorch, Scikit-learn, XGBoost, LangGraph, LangChain, Ollama, OpenCV, Pandas, NumPy, FastAPI, Next.js 16, TypeScript, Supabase, SQL, Docker, Power BI, and core Mathematics.",
+    about: "Preetham V R is a final-year MCA student in AI & Data Analytics at GM University, Davangere, Karnataka.",
+    contact: "Email: preetamvr962002@gmail.com | LinkedIn: linkedin.com/in/preetham-v-r-865770378 | GitHub: github.com/preetamvr1595 | Live: portfolio-lime-eight-d4nwl00cu2.vercel.app"
+  };
+
+  function handleQuery(q) {
+    if (!q || !q.trim() || !chatMessages) return;
+    const u = document.createElement('div'); u.className = 'msg user'; u.textContent = q; chatMessages.appendChild(u);
+    if (chatInput) chatInput.value = '';
+    const l = q.toLowerCase();
+    let r = "I'm Ploppy 🤖! Ask about Preetham's 10 projects, live Render apps, skills, education, or how to hire him.";
+    if (l.includes('live') || l.includes('deploy') || l.includes('f1') || l.includes('jewel')) r = kb.live;
+    else if (l.includes('project') || l.includes('work') || l.includes('built')) r = kb.projects;
+    else if (l.includes('skill') || l.includes('stack') || l.includes('python') || l.includes('tech')) r = kb.skills;
+    else if (l.includes('about') || l.includes('who') || l.includes('college')) r = kb.about;
+    else if (l.includes('contact') || l.includes('email') || l.includes('hire')) r = kb.contact;
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    setTimeout(() => { const b = document.createElement('div'); b.className = 'msg bot'; b.textContent = r; chatMessages.appendChild(b); chatMessages.scrollTop = chatMessages.scrollHeight; }, 320);
+  }
+  document.getElementById('chatSendBtn')?.addEventListener('click', () => handleQuery(chatInput?.value));
+  chatInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleQuery(chatInput.value); });
+  document.querySelectorAll('.prompt-btn').forEach(b => b.addEventListener('click', () => handleQuery(b.dataset.prompt)));
+
+  // 15. ORIGINAL 3D TILT HOLOGRAPHIC BUSINESS CARD + FORM
+  const holoWrap = document.getElementById('holoWrap');
+  const pwCard = document.getElementById('pwCard');
+  const sheen = document.getElementById('holoSheen');
+  const tkName = document.getElementById('tkName');
+  const senderName = document.getElementById('senderName');
+
+  senderName?.addEventListener('input', () => { if (tkName) tkName.textContent = senderName.value.trim() || 'Your Name'; });
+
+  if (holoWrap && pwCard) {
+    holoWrap.addEventListener('mousemove', (e) => {
+      const r = holoWrap.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      const rx = (0.5 - py) * 14, ry = (px - 0.5) * 16;
+      const flip = pwCard.classList.contains('flip') ? 180 : 0;
+      pwCard.style.transform = `rotateX(${rx}deg) rotateY(${flip + ry}deg)`;
+      if (sheen) sheen.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(255,255,255,0.22), transparent 55%)`;
+    });
+    holoWrap.addEventListener('mouseleave', () => {
+      pwCard.style.transform = pwCard.classList.contains('flip') ? 'rotateY(180deg)' : '';
+    });
+  }
+  const flipCard = () => {
+    if (!pwCard) return;
+    pwCard.classList.toggle('flip');
+    pwCard.style.transform = pwCard.classList.contains('flip') ? 'rotateY(180deg)' : '';
+    playSyntheticClick();
+  };
+  pwCard?.addEventListener('click', flipCard);
+  pwCard?.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipCard(); } });
+  document.getElementById('flipPassBtn')?.addEventListener('click', flipCard);
+
+  document.getElementById('terminalForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const n = document.getElementById('senderName').value.trim();
+    const em = document.getElementById('senderEmail').value.trim();
+    const msg = document.getElementById('senderMessage').value.trim();
+    if (!n || !em || !msg) return showToast('Please fill out all fields.');
+    pwCard?.classList.remove('flip');
+    pwCard?.classList.add('stamped');
+    if (pwCard) pwCard.style.transform = '';
+    window.location.href = `mailto:preetamvr962002@gmail.com?subject=${encodeURIComponent(`Portfolio Inquiry from ${n}`)}&body=${encodeURIComponent(`Hi Preetham,\n\n${msg}\n\nFrom: ${n} (${em})`)}`;
+    showToast('Card stamped! Opening email client...');
+  });
+
+  // 16. LAB CONTROLS
+  document.getElementById('toggleNegativeMode')?.addEventListener('click', () => {
+    document.documentElement.classList.toggle('negative-mode');
+    showToast(document.documentElement.classList.contains('negative-mode') ? 'Negative Mode: ON' : 'Negative Mode: OFF');
+  });
+  document.getElementById('toggleAudio')?.addEventListener('click', () => { playSyntheticClick(); showToast('Synth Ping ♪'); });
+  document.getElementById('triggerGlobeSpin')?.addEventListener('click', () => {
+    heroSpinSpeed = 5.2; showToast('Orb Velocity Boosted ↗');
+    setTimeout(() => { heroSpinSpeed = 1.0; }, 2600);
+  });
+
+  function playSyntheticClick() {
+    try {
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(760, ac.currentTime); o.frequency.exponentialRampToValueAtTime(220, ac.currentTime + 0.08);
+      g.gain.setValueAtTime(0.08, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.08);
+      o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.08);
+    } catch (_) {}
+  }
+
+  // 17. COOKIE PILL, CURSOR & MOBILE MENU
+  const cb = document.getElementById('cookieBanner');
+  if (localStorage.getItem('pv_consent')) cb?.classList.add('hidden');
+  document.getElementById('cookieAccept')?.addEventListener('click', () => { localStorage.setItem('pv_consent', 'ok'); cb?.classList.add('hidden'); });
+  document.getElementById('cookieDecline')?.addEventListener('click', () => { localStorage.setItem('pv_consent', 'hide'); cb?.classList.add('hidden'); });
+
+  const cursor = document.getElementById('customCursor');
+  if (cursor && window.innerWidth > 1024) {
+    window.addEventListener('mousemove', (e) => { cursor.style.left = `${e.clientX}px`; cursor.style.top = `${e.clientY}px`; });
+    document.querySelectorAll('a, button, input, textarea, .project-card, .holo-card, .bento-tile').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+    });
+  }
+
+  const burger = document.getElementById('mobileMenuBtn'), mDrawer = document.getElementById('mobileDrawer');
+  if (burger && mDrawer) {
+    burger.addEventListener('click', () => {
+      const open = mDrawer.hasAttribute('hidden');
+      if (open) mDrawer.removeAttribute('hidden'); else mDrawer.setAttribute('hidden', '');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+    mDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mDrawer.setAttribute('hidden', ''); burger.setAttribute('aria-expanded', 'false'); }));
+  }
+});
