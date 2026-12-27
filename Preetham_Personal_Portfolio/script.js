@@ -265,3 +265,92 @@ document.addEventListener('DOMContentLoaded', () => {
       if (nearestNode) {
         connections.forEach(c => {
           if (c.source === nearestNode || c.target === nearestNode) c.active = true;
+        });
+      }
+
+      connections.forEach(conn => {
+        const { source: src, target: dst } = conn;
+        nCtx.beginPath();
+        nCtx.moveTo(src.x, src.y);
+        const cpX1 = src.x + (dst.x - src.x) * 0.45;
+        const cpX2 = src.x + (dst.x - src.x) * 0.55;
+        nCtx.bezierCurveTo(cpX1, src.y, cpX2, dst.y, dst.x, dst.y);
+
+        if (conn.active || nBurstTime > 0.12) {
+          nCtx.strokeStyle = 'rgba(52, 211, 153, 0.78)';
+          nCtx.lineWidth = 1.9;
+        } else {
+          nCtx.strokeStyle = `rgba(240, 215, 255, ${0.1 + conn.weight * 0.16})`;
+          nCtx.lineWidth = 0.9 + conn.weight * 0.65;
+        }
+        nCtx.stroke();
+      });
+
+      pulses.forEach(p => {
+        if (!p.conn) return;
+        p.progress += p.speed * (1 + nBurstTime * 2.4);
+        if (p.progress >= 1) {
+          p.progress = 0;
+          p.conn = connections[Math.floor(Math.random() * connections.length)];
+        }
+        const { source: src, target: dst } = p.conn;
+        const t = p.progress;
+        const cpX1 = src.x + (dst.x - src.x) * 0.45;
+        const cpX2 = src.x + (dst.x - src.x) * 0.55;
+        const cx = Math.pow(1 - t, 3) * src.x + 3 * Math.pow(1 - t, 2) * t * cpX1 + 3 * (1 - t) * t * t * cpX2 + t * t * t * dst.x;
+        const cy = Math.pow(1 - t, 3) * src.y + 3 * Math.pow(1 - t, 2) * t * src.y + 3 * (1 - t) * t * t * dst.y + t * t * t * dst.y;
+        const col = p.tone === 0 ? '#34d399' : (p.tone === 1 ? '#f0d7ff' : '#ffa946');
+        nCtx.fillStyle = col;
+        nCtx.shadowColor = col;
+        nCtx.shadowBlur = 9;
+        nCtx.beginPath();
+        nCtx.arc(cx, cy, 2.5 * (1 + nBurstTime * 0.45), 0, Math.PI * 2);
+        nCtx.fill();
+        nCtx.shadowBlur = 0;
+      });
+
+      nodes.forEach(n => {
+        const r = n.radius + Math.sin(nTime * 2.4 + n.index * 0.7) * 0.55 + n.glow * 2.6;
+        if (n.glow > 0.08) {
+          const halo = r + 10 + n.glow * 10;
+          const g = nCtx.createRadialGradient(n.x, n.y, r, n.x, n.y, halo);
+          g.addColorStop(0, n.glow > 0.45 ? 'rgba(52, 211, 153, 0.5)' : 'rgba(240, 215, 255, 0.45)');
+          g.addColorStop(1, 'transparent');
+          nCtx.fillStyle = g;
+          nCtx.beginPath();
+          nCtx.arc(n.x, n.y, halo, 0, Math.PI * 2);
+          nCtx.fill();
+        }
+        nCtx.fillStyle = '#121211';
+        nCtx.beginPath();
+        nCtx.arc(n.x, n.y, r, 0, Math.PI * 2);
+        nCtx.fill();
+        nCtx.strokeStyle = n.glow > 0.35 ? '#34d399' : n.color;
+        nCtx.lineWidth = 2;
+        nCtx.stroke();
+        nCtx.fillStyle = n.glow > 0.35 ? '#34d399' : '#ffffeb';
+        nCtx.beginPath();
+        nCtx.arc(n.x, n.y, 2.2, 0, Math.PI * 2);
+        nCtx.fill();
+      });
+
+      layers.forEach((layer, idx) => {
+        const first = nodes.find(n => n.layer === idx);
+        if (!first) return;
+        nCtx.fillStyle = idx === 2 ? '#34d399' : 'rgba(255, 255, 235, 0.66)';
+        nCtx.font = '700 10px "Plus Jakarta Sans", sans-serif';
+        nCtx.textAlign = 'center';
+        nCtx.fillText(layer.name, first.x, 34);
+      });
+
+      requestAnimationFrame(renderCleanNeural);
+    }
+    requestAnimationFrame(renderCleanNeural);
+  }
+
+  // 5. THREE GENERATIVE PILLAR CANVASES (Recolored for Cream/Charcoal/Pastel Theme)
+  const rayCanvas = document.getElementById('radialRayCanvas');
+  if (rayCanvas) {
+    let { w: rW, h: rH, ctx: rCtx } = fitCanvas(rayCanvas);
+    let rAngle = 0;
+    window.addEventListener('resize', () => {
