@@ -1693,3 +1693,63 @@ button {
   gap: 36px;
   align-items: center;
 }
+@media (min-width: 960px) {
+  .meet-ploppy-grid {
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 52px;
+  }
+}
+.phunk-headline {
+  font-family: var(--serif);
+  font-size: clamp(34px, 4.6vw, 58px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin: 16px 0 20px;
+}
+.phunk-headline em {
+  font-family: var(--it);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--blue);
+}
+.ploppy-intro-p {
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: var(--ink2);
+  margin-bottom: 14px;
+}
+.ploppy-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.ploppy-robot-viewport {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  border-radius: 26px;
+  border: 2px solid var(--ink);
+  background:
+    radial-gradient(circle at 50% 48%, rgba(3, 79, 70, 0.55) 0%, #0f1312 72%);
+  box-shadow: 7px 7px 0 var(--ink);
+  overflow: hidden;
+  cursor: crosshair;
+}
+.ploppy-robot-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+.ploppy-grid-floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 130px;
+  background-image:
+    linear-gradient(rgba(52, 211, 153, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52, 211, 153, 0.28) 1px, transparent 1px);
+  background-size: 28px 28px;
