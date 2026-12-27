@@ -852,3 +852,64 @@ button {
 }
 .star-btn:hover { transform: scale(1.25); color: var(--orange); }
 .star-btn.starred { color: var(--orange); }
+.star-dark { color: rgba(255, 255, 235, 0.72); }
+
+/* ==========================================================================
+   TRANSCRIPT CHAPTER HEADERS & SHARED CREAM SECTIONS (.ts / .gut / .say)
+   ========================================================================== */
+.ts {
+  padding: clamp(64px, 8vw, 108px) 0;
+  position: relative;
+}
+
+.gut {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.eb {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.final .eb { color: rgba(255, 255, 235, 0.56); }
+
+.gut-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 14px 5px 6px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: #fff;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.gut-in.dark-gut {
+  background: rgba(255, 255, 235, 0.08);
+  border-color: rgba(255, 255, 235, 0.35);
+  box-shadow: none;
+  color: var(--cream);
+}
+.gut-in .t {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.dark-gut .t { color: rgba(255, 255, 235, 0.6); }
+.spk {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.av {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
