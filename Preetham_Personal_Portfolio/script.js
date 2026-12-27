@@ -1146,3 +1146,91 @@ document.addEventListener('DOMContentLoaded', () => {
   const assistantKnowledge = {
     background: "Preetham V R is a final-year MCA student specializing in AI & Data Analytics at GM University, Davangere, Karnataka. He focuses on ML, deep learning, computer vision, and autonomous multi-agent systems.",
     projects: "Preetham has built 10 projects: 1) F1 Race Predictor (Live on Render), 2) NexusDesk (LangGraph Multi-Agent IT Desk), 3) AI Detection & Humanizer, 4) Mental Health AI Companion, 5) Diabetic Retinopathy CNN (AUC 0.94), 6) InsightAI Analytics, 7) Bengaluru Real Estate ML, 8) Luxury Jewellery E-Commerce (Live on Render), 9) WhatsApp CRM (Next.js 16), and 10) SANJEEVANI-X Emergency Grid.",
+    skills: "Core stack: Python, PyTorch, Scikit-learn, XGBoost, LangGraph, LangChain, Ollama, OpenCV, FastF1, Pandas, NumPy, FastAPI, Next.js 16, TypeScript, Supabase, SQL, Docker, Power BI, and core Mathematics.",
+    contact: "Reach Preetham at preetamvr962002@gmail.com, LinkedIn (linkedin.com/in/preetham-v-r-865770378), GitHub (github.com/preetamvr1595), or his live portfolio (portfolio-lime-eight-d4nwl00cu2.vercel.app).",
+    live: "Two live cloud deployments are online on Render: 1) F1 Race Predictor (f1-race-predictor-live-api-data-pipeline.onrender.com) and 2) Luxury Jewellery Platform (jewellers-q3kn.onrender.com)."
+  };
+
+  function toggleChat() {
+    if (!chatDrawer) return;
+    chatDrawer.classList.toggle('open');
+    if (chatDrawer.classList.contains('open')) {
+      if (assistantTooltip) assistantTooltip.style.display = 'none';
+      if (chatInput) chatInput.focus();
+    }
+  }
+
+  if (assistantTrigger) {
+    assistantTrigger.addEventListener('click', toggleChat);
+    assistantTrigger.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleChat(); } });
+  }
+  if (chatClose) chatClose.addEventListener('click', toggleChat);
+  const talkWithPloppyBtn = document.getElementById('talkWithPloppyBtn');
+  if (talkWithPloppyBtn) talkWithPloppyBtn.addEventListener('click', toggleChat);
+  const faqAskPloppyBtn = document.getElementById('faqAskPloppyBtn');
+  if (faqAskPloppyBtn) faqAskPloppyBtn.addEventListener('click', toggleChat);
+
+  function appendMessage(sender, text) {
+    if (!chatMessages) return;
+    const msg = document.createElement('div');
+    msg.className = `msg ${sender}`;
+    msg.textContent = text;
+    chatMessages.appendChild(msg);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function handleUserQuery(query) {
+    if (!query || !query.trim()) return;
+    appendMessage('user', query);
+    if (chatInput) chatInput.value = '';
+    const lower = query.toLowerCase();
+    let reply = "I'm Ploppy 🤖, Preetham's AI co-pilot! Ask about his 10 projects, live Render apps, skills, education, or how to hire him.";
+    if (lower.includes('live') || lower.includes('deploy') || lower.includes('f1') || lower.includes('jewel')) {
+      reply = assistantKnowledge.live;
+    } else if (lower.includes('project') || lower.includes('work') || lower.includes('built')) {
+      reply = assistantKnowledge.projects;
+    } else if (lower.includes('skill') || lower.includes('stack') || lower.includes('python') || lower.includes('tech')) {
+      reply = assistantKnowledge.skills;
+    } else if (lower.includes('about') || lower.includes('who') || lower.includes('education') || lower.includes('college')) {
+      reply = assistantKnowledge.background;
+    } else if (lower.includes('contact') || lower.includes('email') || lower.includes('hire') || lower.includes('job') || lower.includes('opportunity')) {
+      reply = assistantKnowledge.contact;
+    }
+    setTimeout(() => appendMessage('bot', reply), 350);
+  }
+
+  if (chatSendBtn && chatInput) {
+    chatSendBtn.addEventListener('click', () => handleUserQuery(chatInput.value));
+    chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleUserQuery(chatInput.value); });
+  }
+  document.querySelectorAll('.prompt-btn').forEach(btn => {
+    btn.addEventListener('click', () => handleUserQuery(btn.getAttribute('data-prompt')));
+  });
+
+  // 15. CONTACT FORM + LIVE 3D FLIP-ABLE LANYARD PASS CARD
+  const senderNameInput = document.getElementById('senderName');
+  const tkName = document.getElementById('tkName');
+  const pwCard = document.getElementById('pwCard');
+  const flipPassBtn = document.getElementById('flipPassBtn');
+  const terminalForm = document.getElementById('terminalForm');
+
+  if (senderNameInput && tkName) {
+    senderNameInput.addEventListener('input', () => {
+      const val = senderNameInput.value.trim();
+      tkName.textContent = val || 'Your Name';
+    });
+  }
+  const togglePassFlip = () => { if (pwCard) pwCard.classList.toggle('flip'); playSyntheticClick(); };
+  if (pwCard) {
+    pwCard.addEventListener('click', togglePassFlip);
+    pwCard.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePassFlip(); } });
+  }
+  if (flipPassBtn) flipPassBtn.addEventListener('click', togglePassFlip);
+
+  if (terminalForm) {
+    terminalForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+      if (!name || !email || !message) { showToast('Please fill out all fields.'); return; }
