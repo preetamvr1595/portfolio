@@ -618,3 +618,91 @@ document.addEventListener('DOMContentLoaded', () => {
 
       currentHeadRotY += (rMouseX * 0.45 - currentHeadRotY) * 0.08;
       currentHeadRotX += (rMouseY * 0.35 - currentHeadRotX) * 0.08;
+      eyeOffsetX += (rMouseX * 12 - eyeOffsetX) * 0.12;
+      eyeOffsetY += (rMouseY * 9 - eyeOffsetY) * 0.12;
+
+      const idleHover = Math.sin(animTime) * 6 - ploppyBounce;
+      const centerX = rW / 2;
+      const centerY = rH / 2 - 4 + idleHover;
+
+      rCtx.save();
+      rCtx.translate(centerX, centerY);
+      const robotScale = Math.min(1.22, Math.max(0.88, rW / 410));
+      rCtx.scale(robotScale, robotScale);
+      rCtx.translate(-centerX, -centerY);
+
+      // Floor Shadow Glow
+      const shadowGrad = rCtx.createRadialGradient(centerX, centerY + 126, 10, centerX, centerY + 126, 86);
+      shadowGrad.addColorStop(0, 'rgba(52, 211, 153, 0.28)');
+      shadowGrad.addColorStop(0.55, 'rgba(0, 0, 0, 0.65)');
+      shadowGrad.addColorStop(1, 'transparent');
+      rCtx.fillStyle = shadowGrad;
+      rCtx.beginPath();
+      rCtx.ellipse(centerX, centerY + 126, 84, 18, 0, 0, Math.PI * 2);
+      rCtx.fill();
+
+      // Torso
+      rCtx.save();
+      rCtx.translate(centerX, centerY + 52);
+      rCtx.rotate(currentHeadRotY * 0.22);
+      rCtx.fillStyle = '#181a18';
+      rCtx.strokeStyle = 'rgba(240, 215, 255, 0.55)';
+      rCtx.lineWidth = 2;
+      rCtx.beginPath();
+      rCtx.roundRect(-42, -10, 84, 68, 16);
+      rCtx.fill();
+      rCtx.stroke();
+
+      const chestPulse = (Math.sin(animTime * 3) + 1) * 0.5;
+      rCtx.fillStyle = `rgba(52, 211, 153, ${0.45 + chestPulse * 0.55})`;
+      rCtx.shadowColor = '#34d399';
+      rCtx.shadowBlur = 12;
+      rCtx.beginPath();
+      rCtx.roundRect(-16, 12, 32, 6, 3);
+      rCtx.fill();
+      rCtx.shadowBlur = 0;
+
+      // Arms
+      rCtx.fillStyle = '#1f221f';
+      rCtx.strokeStyle = 'rgba(240, 215, 255, 0.35)';
+      rCtx.beginPath(); rCtx.roundRect(-54, -4, 12, 44, 6); rCtx.fill(); rCtx.stroke();
+      rCtx.beginPath(); rCtx.roundRect(42, -4, 12, 44, 6); rCtx.fill(); rCtx.stroke();
+
+      // Legs
+      rCtx.fillStyle = '#121412';
+      rCtx.beginPath(); rCtx.roundRect(-26, 58, 20, 34, 6); rCtx.fill(); rCtx.stroke();
+      rCtx.beginPath(); rCtx.roundRect(6, 58, 20, 34, 6); rCtx.fill(); rCtx.stroke();
+      rCtx.restore();
+
+      // Head / Monitor Helmet
+      rCtx.save();
+      rCtx.translate(centerX + currentHeadRotY * 18, centerY - 36 + currentHeadRotX * 12);
+      rCtx.rotate(currentHeadRotY * 0.38);
+
+      // Ear Dials (Lavender glowing rings!)
+      rCtx.fillStyle = '#191c19';
+      rCtx.strokeStyle = '#f0d7ff';
+      rCtx.lineWidth = 2.5;
+      rCtx.shadowColor = '#f0d7ff';
+      rCtx.shadowBlur = 10;
+      rCtx.beginPath(); rCtx.arc(-82, 0, 14, 0, Math.PI * 2); rCtx.fill(); rCtx.stroke();
+      rCtx.beginPath(); rCtx.arc(82, 0, 14, 0, Math.PI * 2); rCtx.fill(); rCtx.stroke();
+      rCtx.shadowBlur = 0;
+
+      // Antennas (Mint tips!)
+      rCtx.strokeStyle = 'rgba(240, 215, 255, 0.65)';
+      rCtx.lineWidth = 3;
+      rCtx.beginPath();
+      rCtx.moveTo(-74, -4); rCtx.lineTo(-84, -42);
+      rCtx.moveTo(74, -4); rCtx.lineTo(84, -42);
+      rCtx.stroke();
+      rCtx.fillStyle = '#34d399';
+      rCtx.shadowColor = '#34d399';
+      rCtx.shadowBlur = 10;
+      rCtx.beginPath();
+      rCtx.arc(-84, -44, 4.5, 0, Math.PI * 2);
+      rCtx.arc(84, -44, 4.5, 0, Math.PI * 2);
+      rCtx.fill();
+      rCtx.shadowBlur = 0;
+
+      // Helmet Shell
