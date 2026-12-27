@@ -442,3 +442,91 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     mapCanvas.addEventListener('mouseleave', () => {
       sMouseX = -1000; sMouseY = -1000;
+    });
+
+    let sTime = 0;
+    function renderSpectrogram() {
+      if (!sCtx) return;
+      sCtx.clearRect(0, 0, sW, sH);
+      sTime += 0.022;
+      const numBands = 14;
+      const stepY = (sH - 56) / numBands;
+
+      for (let b = 0; b < numBands; b++) {
+        const baseY = 30 + b * stepY;
+        const normBand = (b - numBands / 2) / (numBands / 2);
+        const bandAlpha = 0.24 + (1 - Math.abs(normBand)) * 0.72;
+        const isAccent = b === Math.floor(numBands / 2) || b === Math.floor(numBands / 2) - 1;
+        sCtx.beginPath();
+        sCtx.strokeStyle = isAccent
+          ? `rgba(52, 211, 153, ${bandAlpha})`
+          : (b % 2 === 0 ? `rgba(240, 215, 255, ${bandAlpha * 0.85})` : `rgba(255, 169, 70, ${bandAlpha * 0.52})`);
+        sCtx.lineWidth = isAccent ? 1.8 : 1.05;
+
+        for (let x = 0; x <= sW; x += 8) {
+          const normX = (x - sW / 2) / (sW * 0.42);
+          const bell = Math.exp(-normX * normX * 1.5);
+          let waveAmp = (Math.sin(normX * 5 + sTime * 1.8 + b * 0.45) + Math.cos(normX * 9 - sTime * 1.2 + b * 0.3) * 0.4) * 20 * bell;
+          if (sMouseX > 0) {
+            const distM = Math.hypot(x - sMouseX, baseY - sMouseY);
+            if (distM < 110) {
+              waveAmp += Math.sin(distM * 0.08 - sTime * 4) * (1 - distM / 110) * 26;
+            }
+          }
+          const y = baseY + waveAmp;
+          if (x === 0) sCtx.moveTo(x, y);
+          else sCtx.lineTo(x, y);
+        }
+        sCtx.stroke();
+
+        if (isAccent) {
+          for (let k = 0; k < 6; k++) {
+            const tokenX = sW * (0.18 + k * 0.13);
+            const normX = (tokenX - sW / 2) / (sW * 0.42);
+            const bell = Math.exp(-normX * normX * 1.5);
+            const tokenY = baseY + Math.sin(normX * 5 + sTime * 1.8 + b * 0.45) * 20 * bell;
+            sCtx.fillStyle = '#34d399';
+            sCtx.shadowColor = '#34d399';
+            sCtx.shadowBlur = 8;
+            sCtx.beginPath();
+            sCtx.arc(tokenX, tokenY, 2.7, 0, Math.PI * 2);
+            sCtx.fill();
+            sCtx.shadowBlur = 0;
+          }
+        }
+      }
+
+      if (sMouseX > 10 && sMouseX < sW - 10) {
+        sCtx.strokeStyle = 'rgba(52, 211, 153, 0.55)';
+        sCtx.lineWidth = 1;
+        sCtx.setLineDash([4, 4]);
+        sCtx.beginPath();
+        sCtx.moveTo(sMouseX, 12);
+        sCtx.lineTo(sMouseX, sH - 12);
+        sCtx.stroke();
+        sCtx.setLineDash([]);
+
+        const dotY = sMouseY > 0 && sMouseY < sH ? sMouseY : sH / 2;
+        sCtx.fillStyle = '#ffa946';
+        sCtx.beginPath();
+        sCtx.arc(sMouseX, dotY, 4.5, 0, Math.PI * 2);
+        sCtx.fill();
+
+        sCtx.fillStyle = '#ffffeb';
+        sCtx.font = '700 10px "Plus Jakarta Sans", sans-serif';
+        sCtx.textAlign = sMouseX > sW - 180 ? 'right' : 'left';
+        const tx = sMouseX > sW - 180 ? sMouseX - 10 : sMouseX + 10;
+        sCtx.fillText(`SIG ${Math.round((sMouseX * 10) / sW)}kHz · TF-IDF 0.${Math.round(Math.abs(Math.sin(sTime + sMouseX * 0.01)) * 89 + 10)}`, tx, Math.min(sH - 14, Math.max(26, dotY)));
+      }
+      requestAnimationFrame(renderSpectrogram);
+    }
+    requestAnimationFrame(renderSpectrogram);
+  }
+
+  // 6. FOOTER TOPOGRAPHIC WAVE CANVAS (Lavender + Mint Glow)
+  const footerWaveCanvas = document.getElementById('footerWaveCanvas');
+  if (footerWaveCanvas) {
+    let { w: fW, h: fH, ctx: fCtx } = fitCanvas(footerWaveCanvas);
+    let fTime = 0;
+    window.addEventListener('resize', () => {
+      const res = fitCanvas(footerWaveCanvas);
