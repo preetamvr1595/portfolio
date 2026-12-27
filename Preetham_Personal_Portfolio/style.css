@@ -2233,3 +2233,63 @@ button {
 /* ==========================================================================
    SECTION 06: INTERACTIVE LAB (.memos m1..m4)
    ========================================================================== */
+.memos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+@media (min-width: 720px) {
+  .memos { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1080px) {
+  .memos { grid-template-columns: repeat(4, 1fr); }
+}
+.memo {
+  min-height: 230px;
+  padding: 24px 24px 26px;
+  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.memo:hover {
+  transform: translate(-3px, -4px);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.memo.m1 { background: var(--lav); border: 2px solid var(--ink); color: var(--ink); }
+.memo.m2 { background: var(--ink); border: 2px solid var(--ink); color: var(--cream); box-shadow: 5px 5px 0 var(--lav); }
+.memo.m3 { background: var(--blue); border: 2px solid var(--ink); color: #fff; }
+.memo.m4 { background: var(--orange); border: 2px solid var(--ink); color: var(--ink); }
+.memo-k {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+.memo h3 {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 12px 0 8px;
+}
+.memo p {
+  font-size: 13.5px;
+  line-height: 1.5;
+  opacity: 0.85;
+  margin-bottom: 18px;
+}
+.memo-go {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   SECTION 07: FAQ (.fq-wrap)
+   ========================================================================== */
+.fq-wrap {
