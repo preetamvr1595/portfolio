@@ -2113,3 +2113,63 @@ button {
   font-size: 26px;
   letter-spacing: -0.03em;
 }
+.exp-banner-meta small {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink2);
+}
+.exp-banner-body h3 {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 6px;
+}
+.exp-banner-body p {
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+/* Education Podium (.pr-grid) */
+.edu-section { margin-top: 40px; }
+.sub-eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 16px;
+}
+.pr-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+@media (min-width: 820px) {
+  .pr-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.pr-card {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pr-card.first {
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.pr-place {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
