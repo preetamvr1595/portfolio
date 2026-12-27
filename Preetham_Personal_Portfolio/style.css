@@ -181,3 +181,64 @@ button {
 .shell-bar i {
   display: block;
   height: 100%;
+  background: linear-gradient(90deg, var(--lav), var(--mint), var(--orange));
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.1s linear;
+}
+
+/* ==========================================================================
+   BUTTON SYSTEM (Exact Wispr × Scaler Buttons)
+   ========================================================================== */
+.btn {
+  white-space: nowrap;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.25s, transform 0.35s var(--ease), box-shadow 0.25s;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn .arr {
+  display: inline-block;
+  transition: transform 0.35s var(--ease);
+}
+.btn:hover .arr {
+  transform: translateX(4px);
+}
+.btn.sm {
+  height: 42px;
+  padding: 0 16px;
+  font-size: 13.5px;
+  border-radius: 10px;
+}
+
+.btn-blue {
+  background: var(--blue);
+  border: 2px solid var(--ink);
+  color: #fff;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.btn-blue:hover {
+  background: var(--blue2);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn-lav {
+  background: var(--lav);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.btn-lav:hover {
+  background: #e6c4fa;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
