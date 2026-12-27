@@ -1213,3 +1213,63 @@ button {
   letter-spacing: 0.1em;
   pointer-events: none;
 }
+.neural-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 10px var(--mint);
+  animation: pulseDot 1.6s infinite;
+}
+
+/* ==========================================================================
+   SECTION 02: EXPANDING PASTEL ACCORDION (.tg) + 3 LIVE PILLAR CANVASES
+   ========================================================================== */
+.tg {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  height: 430px;
+  padding: 0 6px 6px 0;
+  margin-bottom: 52px;
+}
+.tg-c {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 22px;
+  border: 2px solid var(--ink);
+  background: var(--tk);
+  overflow: hidden;
+  cursor: pointer;
+  transition: flex 0.7s var(--ease), box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.tg-c.on {
+  flex: 3.5 1 0;
+  box-shadow: 5px 5px 0 var(--ink);
+  transform: translate(-2px, -2px);
+  cursor: default;
+}
+.tg-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(26, 26, 26, 0.16) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+  pointer-events: none;
+}
+.tg-pattern {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 20px;
+  pointer-events: none;
+}
+.tg-pattern svg {
+  width: 220px;
+  height: 220px;
+  transition: transform 0.7s var(--ease);
+}
+.tg-c.on .tg-pattern svg {
+  transform: scale(1.08) rotate(8deg);
