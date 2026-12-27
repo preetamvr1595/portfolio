@@ -1393,3 +1393,63 @@ button {
     bottom: auto;
     left: auto;
     right: auto;
+    max-width: none;
+    margin: 58px 14px 14px;
+  }
+  .tg-c:not(.on) .tg-cap { display: none; }
+}
+
+/* 3 Core Pillars Live Motion Canvases */
+.pillars-container {
+  display: grid;
+  gap: 28px;
+}
+.pillar-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+}
+@media (min-width: 900px) {
+  .pillar-row { grid-template-columns: 1.05fr 1fr; }
+  .pillar-row.reverse { grid-template-columns: 1fr 1.05fr; }
+  .pillar-row.reverse .pillar-visual-col { order: 2; }
+  .pillar-row.reverse .pillar-info-col { order: 1; }
+}
+.pillar-visual-col {
+  position: relative;
+  height: 310px;
+  background: var(--night);
+  border-bottom: 2px solid var(--ink);
+}
+@media (min-width: 900px) {
+  .pillar-visual-col {
+    height: 350px;
+    border-bottom: none;
+    border-right: 2px solid var(--ink);
+  }
+  .pillar-row.reverse .pillar-visual-col {
+    border-right: none;
+    border-left: 2px solid var(--ink);
+  }
+}
+.pillar-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.interactive-canvas { cursor: crosshair; }
+.canvas-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(18, 18, 17, 0.88);
+  border: 1.5px solid var(--lav);
+  color: var(--lav);
+  font-size: 10px;
+  font-weight: 700;
