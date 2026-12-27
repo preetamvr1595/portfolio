@@ -1513,3 +1513,63 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.why-rb {
+  white-space: nowrap;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  display: flex;
+  align-items: center;
+  width: 120%;
+  height: 58px;
+  position: absolute;
+  top: 50%;
+  left: -10%;
+  overflow: hidden;
+}
+.why-rb.rb1 {
+  background: var(--ink);
+  color: #fff;
+  z-index: 2;
+  transform: translateY(-50%) rotate(-3.5deg);
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.45);
+}
+.why-rb.rb2 {
+  background: var(--lav);
+  color: var(--ink);
+  z-index: 1;
+  transform: translateY(-50%) rotate(3.2deg);
+}
+.why-tr {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding-left: 26px;
+  animation: whyflow 40s linear infinite;
+}
+.why-rb.rb2 .why-tr {
+  animation-duration: 46s;
+  animation-direction: reverse;
+}
+.why-tr span {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.why-tr i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lav);
+  flex: none;
+}
+.why-rb.rb2 .why-tr i { background: var(--ink); }
+
+.why-badge {
+  position: relative;
+  z-index: 4;
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
