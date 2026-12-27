@@ -618,3 +618,80 @@
             <div class="projects-filters" role="tablist" aria-label="Filter projects">
               <button class="filter-btn active" type="button" data-filter="all">All Projects <b>10</b></button>
               <button class="filter-btn" type="button" data-filter="ml">Applied ML <b>02</b></button>
+              <button class="filter-btn" type="button" data-filter="agents">Agents &amp; NLP <b>03</b></button>
+              <button class="filter-btn" type="button" data-filter="vision">Computer Vision <b>02</b></button>
+              <button class="filter-btn" type="button" data-filter="saas">SaaS &amp; Web <b>03</b></button>
+            </div>
+            <a class="btn btn-line sm" href="https://github.com/preetamvr1595?tab=repositories" target="_blank" rel="noreferrer">All GitHub repos &nearr;</a>
+          </div>
+
+          <!-- 2-Column Neo-Brutalist Project Cards (Inspired by Wispr .memo + .gc.rs!) -->
+          <div class="projects-grid" id="projectsStream">
+
+            <!-- Project 01: F1 Race Predictor (LIVE) -->
+            <article class="project-slide memo-card tone-mint" data-category="ml">
+              <div class="proj-visual">
+                <div class="proj-top">
+                  <span class="proj-num">01 / 10 &middot; Applied ML</span>
+                  <span class="live-pill"><i></i>LIVE ON RENDER</span>
+                </div>
+                <div class="proj-screen">
+                  <div class="screen-badge">F1 PREDICTOR v3.2 &middot; FASTF1 STREAMING</div>
+                  <div class="screen-title">Formula 1 Race Predictor</div>
+                  <div class="screen-bars" aria-hidden="true">
+                    <span style="height:92%"></span><span style="height:78%"></span><span style="height:64%"></span><span style="height:88%"></span><span style="height:45%"></span><span style="height:96%"></span><span style="height:70%"></span><span style="height:85%"></span>
+                  </div>
+                  <div class="screen-meta"><span>INF: 14ms</span><span>XGBOOST</span><span>LIVE API</span></div>
+                </div>
+              </div>
+              <div class="proj-body">
+                <h3 class="project-title">F1 Race Predictor &mdash; Live API &amp; Telemetry Pipeline</h3>
+                <p class="project-desc">Real-time ML pipeline ingesting Formula 1 session telemetry, extracting lap pace slopes and tire degradation vectors, and outputting live podium probabilities.</p>
+                <div class="project-tags">
+                  <span class="chip-pill">Python</span><span class="chip-pill">FastF1</span><span class="chip-pill">XGBoost</span><span class="chip-pill">Docker</span><span class="chip-pill">Render</span>
+                </div>
+                <div class="project-actions">
+                  <a class="btn btn-blue sm" href="https://f1-race-predictor-live-api-data-pipeline.onrender.com" target="_blank" rel="noreferrer">Live App &nearr;</a>
+                  <button class="btn btn-lav sm open-modal-btn" type="button" data-project-index="0">Case Study</button>
+                  <a class="btn btn-line sm" href="https://github.com/preetamvr1595/F1-Race-Predictor-Live-API-Data-Pipeline" target="_blank" rel="noreferrer">Code &nearr;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 02: NexusDesk -->
+            <article class="project-slide memo-card tone-lav" data-category="agents">
+              <div class="proj-visual">
+                <div class="proj-top">
+                  <span class="proj-num">02 / 10 &middot; Multi-Agent AI</span>
+                  <span class="proj-tag-pill">LANGGRAPH</span>
+                </div>
+                <div class="proj-screen">
+                  <div class="screen-badge">NEXUSDESK &middot; STATE GRAPH MESH</div>
+                  <div class="screen-title">NexusDesk AI Service Desk</div>
+                  <div class="screen-bars" aria-hidden="true">
+                    <span style="height:70%"></span><span style="height:85%"></span><span style="height:50%"></span><span style="height:95%"></span><span style="height:80%"></span><span style="height:60%"></span><span style="height:90%"></span>
+                  </div>
+                  <div class="screen-meta"><span>ROUTER &rarr; RESOLVE</span><span>OLLAMA</span><span>LOCAL LLM</span></div>
+                </div>
+              </div>
+              <div class="proj-body">
+                <h3 class="project-title">NexusDesk &mdash; Multi-Agent AI IT Service Desk</h3>
+                <p class="project-desc">Autonomous IT Service Management system built with LangGraph, LangChain, and Flask. Routes tickets, runs diagnostics, and drafts resolutions locally via Ollama.</p>
+                <div class="project-tags">
+                  <span class="chip-pill">LangGraph</span><span class="chip-pill">LangChain</span><span class="chip-pill">Ollama</span><span class="chip-pill">Flask</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-blue sm open-modal-btn" type="button" data-project-index="1">Case Study</button>
+                  <a class="btn btn-line sm" href="https://github.com/preetamvr1595/NexusDesk-AI-IT-Service-Desk" target="_blank" rel="noreferrer">Code &nearr;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 03: AI-Detection & Humanizer -->
+            <article class="project-slide memo-card tone-orange" data-category="agents">
+              <div class="proj-visual">
+                <div class="proj-top">
+                  <span class="proj-num">03 / 10 &middot; NLP &amp; Stylometry</span>
+                  <span class="proj-tag-pill">NLP ENGINE</span>
+                </div>
+                <div class="proj-screen">
