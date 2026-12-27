@@ -2053,3 +2053,63 @@ button {
 }
 .skill-box-title {
   font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.skill-num {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+}
+.skill-num.lav { background: var(--lav); }
+.skill-num.orange { background: var(--peach); }
+.skill-num.mint { background: var(--mint-soft); }
+.skill-num.pink { background: var(--pink-soft); }
+.skill-num.sky { background: var(--sky); }
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+/* Experience Banner Cards */
+.exp-stack {
+  display: grid;
+  gap: 16px;
+  margin-top: 32px;
+}
+.exp-banner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  padding: 26px 28px;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+@media (min-width: 820px) {
+  .exp-banner {
+    grid-template-columns: 230px 1fr;
+    align-items: center;
+  }
+}
+.exp-banner.tone-lav { background: var(--lav); }
+.exp-banner.tone-orange { background: var(--peach); }
+.exp-banner-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.exp-tag-no {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.exp-banner-meta b {
+  font-family: var(--serif);
+  font-size: 26px;
+  letter-spacing: -0.03em;
+}
