@@ -176,3 +176,92 @@ document.addEventListener('DOMContentLoaded', () => {
       pulses.length = 0;
 
       const padX = nW < 460 ? 36 : 62;
+      const padY = 58;
+      const availableW = Math.max(120, nW - padX * 2);
+      const availableH = Math.max(160, nH - padY * 2 - 20);
+
+      layers.forEach((layer, lIdx) => {
+        const x = padX + (lIdx / (layers.length - 1)) * availableW;
+        const stepY = availableH / (layer.count - 1 || 1);
+        for (let i = 0; i < layer.count; i++) {
+          nodes.push({
+            layer: lIdx,
+            index: i,
+            x,
+            y: padY + 14 + i * stepY,
+            radius: 5.5,
+            glow: 0,
+            color: layer.color
+          });
+        }
+      });
+
+      for (let l = 0; l < layers.length - 1; l++) {
+        const curr = nodes.filter(n => n.layer === l);
+        const next = nodes.filter(n => n.layer === l + 1);
+        curr.forEach(src => {
+          next.forEach(dst => {
+            const distRank = Math.abs(src.index - dst.index);
+            const prob = distRank <= 2 ? 0.92 : (distRank <= 4 ? 0.5 : 0.2);
+            if (Math.random() < prob || src.index === dst.index) {
+              connections.push({ source: src, target: dst, weight: 0.25 + Math.random() * 0.75, active: false });
+            }
+          });
+        });
+      }
+
+      for (let p = 0; p < 34; p++) {
+        pulses.push({
+          conn: connections[Math.floor(Math.random() * connections.length)],
+          progress: Math.random(),
+          speed: 0.008 + Math.random() * 0.011,
+          tone: p % 3
+        });
+      }
+    }
+
+    initNetwork();
+    window.addEventListener('resize', initNetwork);
+
+    neuralCanvas.addEventListener('mousemove', (e) => {
+      const rect = neuralCanvas.getBoundingClientRect();
+      nMouseX = e.clientX - rect.left;
+      nMouseY = e.clientY - rect.top;
+    });
+    neuralCanvas.addEventListener('mouseleave', () => {
+      nMouseX = -1000; nMouseY = -1000;
+    });
+    neuralCanvas.addEventListener('click', () => {
+      nBurstTime = 1.0;
+      playSyntheticClick();
+    });
+
+    let nTime = 0;
+    function renderCleanNeural() {
+      if (!nCtx) return;
+      nCtx.clearRect(0, 0, nW, nH);
+      nTime += 0.022;
+      if (nBurstTime > 0) nBurstTime = Math.max(0, nBurstTime - 0.016);
+
+      let nearestNode = null;
+      let minDist = 42;
+      nodes.forEach(n => {
+        const d = Math.hypot(n.x - nMouseX, n.y - nMouseY);
+        if (d < minDist) { minDist = d; nearestNode = n; }
+      });
+
+      connections.forEach(c => { c.active = false; });
+      nodes.forEach(n => {
+        if (nearestNode && n === nearestNode) {
+          n.glow = Math.min(1, n.glow + 0.16);
+        } else if (nearestNode && n.layer === nearestNode.layer + 1 && connections.some(c => c.source === nearestNode && c.target === n)) {
+          n.glow = Math.max(n.glow, 0.72);
+        } else {
+          n.glow *= 0.92;
+        }
+        if (nBurstTime > 0) n.glow = Math.max(n.glow, nBurstTime * 0.9);
+      });
+
+      if (nearestNode) {
+        connections.forEach(c => {
+          if (c.source === nearestNode || c.target === nearestNode) c.active = true;
