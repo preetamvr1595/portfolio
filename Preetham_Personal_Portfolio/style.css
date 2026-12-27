@@ -1430,3 +1430,105 @@ button { font-family: inherit; background: none; border: 0; color: inherit; curs
 .hc-bot { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.62); position: relative; z-index: 2; }
 .hc-stamp { padding: 3px 9px; border-radius: 6px; border: 1.5px solid var(--teal-bright); color: var(--teal-bright); font-weight: 700; opacity: 0; transform: scale(1.3); transition: all 0.35s var(--ease); }
 .holo-card.stamped .hc-stamp { opacity: 1; transform: scale(1); }
+
+.hb-rows { display: grid; gap: 10px; }
+.hb-rows > div { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); font-size: 12px; }
+.hb-rows span { font-family: var(--font-mono); font-size: 9.5px; color: var(--teal-bright); letter-spacing: 0.1em; }
+.hb-foot { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10px; color: rgba(255, 255, 255, 0.6); }
+.hb-bars { display: flex; gap: 3px; height: 24px; }
+.hb-bars i { display: block; background: rgba(255, 255, 255, 0.72); border-radius: 1px; }
+.holo-hint { margin-top: 14px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.48); }
+
+/* Footer */
+.footer-wave-container { width: 100%; height: 140px; margin-top: 52px; }
+#footerWaveCanvas { width: 100%; height: 100%; display: block; }
+.foot { border-top: 1px solid var(--hairline-dark); padding: 44px 0 28px; color: rgba(255, 255, 255, 0.66); font-size: 14px; }
+.ft-grid { display: grid; grid-template-columns: 1fr; gap: 30px; }
+@media (min-width: 720px) { .ft-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
+.ft-brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.ft-name { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: #fff; }
+.ft-brand p { max-width: 24em; line-height: 1.6; }
+.ft-col { display: flex; flex-direction: column; gap: 8px; }
+.ft-col b { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; margin-bottom: 4px; }
+.ft-col a:hover { color: var(--teal-bright); }
+.ft-wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(46px, 11vw, 152px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: rgba(255, 255, 255, 0.08);
+  margin: 40px 0 20px;
+  white-space: nowrap;
+  user-select: none;
+}
+.ft-wordmark em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: rgba(232, 93, 58, 0.42); }
+.ft-bar { border-top: 1px solid var(--hairline-dark); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 12.5px; }
+.star-hud { color: var(--saffron); font-weight: 600; font-family: var(--font-mono); font-size: 11.5px; }
+.ft-top { color: #fff; font-weight: 600; }
+.ft-top:hover { color: var(--vermilion); }
+
+/* Star Buttons */
+.star-btn { font-size: 15px; padding: 2px 5px; transition: transform 0.2s, color 0.2s; color: rgba(255, 255, 255, 0.72); }
+.star-btn:hover { transform: scale(1.25); color: var(--saffron); }
+.star-btn.starred { color: var(--saffron); }
+
+/* ==========================================================================
+   FLOATING PLOPPY AI CHATBOT PILL & DRAWER (EMOJIS PRESERVED!)
+   ========================================================================== */
+.assistant-trigger {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--night);
+  color: #fff;
+  border: 1px solid rgba(232, 93, 58, 0.65);
+  border-radius: 999px;
+  padding: 7px 17px 7px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 18px 40px -12px rgba(19, 17, 30, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.assistant-trigger:hover { transform: translateY(-3px); box-shadow: 0 22px 46px -12px rgba(232, 93, 58, 0.48); }
+.assistant-badge { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--vermilion), var(--saffron)); font-size: 17px; }
+.assistant-tooltip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 0;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-card);
+  border-radius: 12px;
+  padding: 9px 13px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tooltip-close { color: var(--ink-mute); font-size: 11px; }
+
+.chat-drawer {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  width: min(400px, calc(100vw - 28px));
+  height: min(510px, 78vh);
+  background: var(--pearl);
+  color: var(--ink);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 24px;
+  box-shadow: 0 32px 72px -20px rgba(19, 17, 30, 0.55);
+  display: none;
