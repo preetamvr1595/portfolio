@@ -1753,3 +1753,63 @@ button {
     linear-gradient(rgba(52, 211, 153, 0.28) 1px, transparent 1px),
     linear-gradient(90deg, rgba(52, 211, 153, 0.28) 1px, transparent 1px);
   background-size: 28px 28px;
+  transform: perspective(280px) rotateX(65deg);
+  transform-origin: bottom center;
+  pointer-events: none;
+  opacity: 0.65;
+  mask-image: linear-gradient(to top, #000 30%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, #000 30%, transparent 100%);
+}
+.ploppy-status-hud {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--mint);
+  z-index: 6;
+  pointer-events: none;
+}
+.ploppy-hud-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  margin-right: 6px;
+  box-shadow: 0 0 10px var(--mint);
+  animation: pulseDot 1.5s infinite;
+}
+.ploppy-speech-bubble {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  right: 18px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--lav);
+  border-radius: 14px;
+  padding: 12px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  z-index: 10;
+  transition: transform 0.25s var(--ease);
+}
+.ploppy-speech-bubble .highlight {
+  color: var(--blue);
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   SECTION 04: SELECTED PROJECTS (Neo-Brutalist Pastel Memo Grid)
+   ========================================================================== */
+.projects-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
