@@ -364,3 +364,64 @@ button {
   color: var(--ink);
   background: rgba(255, 255, 235, 0.92);
   backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 1.5px 0 var(--line);
+}
+.nav-in {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 480px) {
+  .nav-in { gap: 10px; }
+  .lockup { font-size: 15px; gap: 6px; }
+  .lockup .x,
+  .lockup-tag { display: none; }
+  .nav .btn.sm { height: 36px; padding: 0 12px; font-size: 12.5px; }
+}
+.lockup-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--lav);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+.lockup .x {
+  opacity: 0.45;
+  font-weight: 500;
+}
+.lockup-tag {
+  font-family: var(--it);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 19px;
+}
+
+.chap {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
