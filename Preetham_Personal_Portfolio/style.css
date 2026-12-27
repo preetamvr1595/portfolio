@@ -2713,3 +2713,63 @@ button {
   font-size: 20px;
   color: var(--blue);
   margin-top: 8px;
+}
+.pw-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+.pw-foot i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  border: 1px solid var(--ink);
+  margin-right: 6px;
+}
+.pw-stub {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 52px;
+  border-top: 2px dashed rgba(26, 26, 26, 0.35);
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: rgba(255, 255, 235, 0.85);
+}
+.pw-stamp {
+  position: absolute;
+  top: 24px;
+  right: 16px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 2.5px solid var(--green);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transform: rotate(12deg) scale(1.4);
+  opacity: 0;
+  transition: all 0.4s var(--ease);
+}
+.pw-card.stamped .pw-stamp { opacity: 1; transform: rotate(12deg) scale(1); }
+
+.pw-bk-k {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
