@@ -856,3 +856,174 @@
          ========================================================================== -->
     <section id="lab" class="section-band">
       <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-idx teal">06</span>
+          <span class="sec-label">THE LAB</span>
+          <span class="sec-rule" aria-hidden="true"></span>
+          <span class="sec-meta">4 INTERACTIVE CONTROLS</span>
+        </div>
+
+        <h2 class="sec-title">Play with the <em>interface engine.</em></h2>
+
+        <div class="lab-grid">
+          <button class="lab-tile lab-vermilion" id="toggleNegativeMode" type="button">
+            <span class="mono-tag light">EASTER EGG</span>
+            <h3>Negative Mode</h3>
+            <p>Invert the full color spectrum and inspect high-contrast polarity.</p>
+            <span class="lab-act">Toggle invert &nearr;</span>
+          </button>
+
+          <button class="lab-tile lab-obsidian" id="toggleAudio" type="button">
+            <span class="mono-tag light">WEB AUDIO API</span>
+            <h3>Synth Ping</h3>
+            <p>Trigger a crisp harmonic sine pulse generated in your browser.</p>
+            <span class="lab-act">Play audio &nearr;</span>
+          </button>
+
+          <button class="lab-tile lab-teal" id="triggerGlobeSpin" type="button">
+            <span class="mono-tag light">3D PHYSICS</span>
+            <h3>Orb Surge</h3>
+            <p>Boost angular velocity on the 850-node hero particle sphere.</p>
+            <span class="lab-act">Accelerate &nearr;</span>
+          </button>
+
+          <a class="lab-tile lab-saffron" href="https://github.com/preetamvr1595" target="_blank" rel="noreferrer">
+            <span class="mono-tag dark">OPEN SOURCE</span>
+            <h3>GitHub Lab</h3>
+            <p>Browse notebooks, FastAPI services, and active AI experiments.</p>
+            <span class="lab-act">Open repos &nearr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 07: FAQ (Editorial Ruled Accordion + Sticky Ploppy Card)
+         ========================================================================== -->
+    <section id="faq" class="section-band alt-surface">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-idx iris">07</span>
+          <span class="sec-label">QUESTIONS &amp; ANSWERS</span>
+          <span class="sec-rule" aria-hidden="true"></span>
+          <span class="sec-meta">06 ITEMS</span>
+        </div>
+
+        <h2 class="sec-title">Quick answers <em>before we meet.</em></h2>
+
+        <div class="faq-layout">
+          <aside class="faq-rail">
+            <div class="faq-tabs" role="tablist" aria-label="Filter FAQ">
+              <button class="faq-tab on" type="button" data-f="all"><span>All</span><b>6</b></button>
+              <button class="faq-tab" type="button" data-f="roles"><span>Hiring</span><b>3</b></button>
+              <button class="faq-tab" type="button" data-f="tech"><span>Stack &amp; Demos</span><b>3</b></button>
+            </div>
+            <div class="faq-ploppy-card">
+              <span class="faq-bot-emoji" aria-hidden="true">🤖</span>
+              <h4>Ask Ploppy instead</h4>
+              <p>Instant answers on every repo, stack choice, and contact link.</p>
+              <button class="btn-primary sm full" type="button" id="faqAskPloppyBtn">Open Chat 💬</button>
+              <a class="faq-email" href="mailto:preetamvr962002@gmail.com">preetamvr962002@gmail.com &nearr;</a>
+            </div>
+          </aside>
+
+          <div class="faq-list" id="fqList">
+            <div class="fq-i open" data-cat="roles">
+              <button class="fq-q" type="button" aria-expanded="true">
+                <span class="fq-n">01</span>
+                <span class="fq-t">What roles is Preetham open to?</span>
+                <span class="fq-ic" aria-hidden="true"></span>
+              </button>
+              <div class="fq-a"><div><p>Applied AI Engineer, Machine Learning Engineer, Data Analyst / Data Scientist, and AI Research Internships &mdash; full-time, graduate, or collaborative remote projects worldwide.</p></div></div>
+            </div>
+            <div class="fq-i" data-cat="roles">
+              <button class="fq-q" type="button" aria-expanded="false">
+                <span class="fq-n">02</span>
+                <span class="fq-t">Where are you based and can you work remotely?</span>
+                <span class="fq-ic" aria-hidden="true"></span>
+              </button>
+              <div class="fq-a"><div><p>Based in Davangere, Karnataka, India (IST). Available for remote teams globally as well as hybrid or on-site roles in Bengaluru and across India.</p></div></div>
+            </div>
+            <div class="fq-i" data-cat="roles">
+              <button class="fq-q" type="button" aria-expanded="false">
+                <span class="fq-n">03</span>
+                <span class="fq-t">How fast can I get your resume or connect?</span>
+                <span class="fq-ic" aria-hidden="true"></span>
+              </button>
+              <div class="fq-a"><div><p>View or download Preetham_V_R_CV.pdf directly from the hero or About section, or email preetamvr962002@gmail.com &mdash; replies normally arrive within 24 hours.</p></div></div>
+            </div>
+            <div class="fq-i" data-cat="tech">
+              <button class="fq-q" type="button" aria-expanded="false">
+                <span class="fq-n">04</span>
+                <span class="fq-t">Which projects are live to try right now?</span>
+                <span class="fq-ic" aria-hidden="true"></span>
+              </button>
+              <div class="fq-a"><div><p>Two cloud services run live on Render: F1 Race Predictor (real-time telemetry ML API) and the Luxury Jewellery Store. All 10 codebases are open on GitHub.</p></div></div>
+            </div>
+            <div class="fq-i" data-cat="tech">
+              <button class="fq-q" type="button" aria-expanded="false">
+                <span class="fq-n">05</span>
+                <span class="fq-t">What is the core AI &amp; ML stack you use?</span>
+                <span class="fq-ic" aria-hidden="true"></span>
+              </button>
+              <div class="fq-a"><div><p>Python, Scikit-learn, XGBoost, PyTorch, OpenCV, LangGraph, LangChain, Ollama, Pandas, NumPy, FastAPI, Next.js 16, TypeScript, Supabase, SQL, Docker, and Power BI.</p></div></div>
+            </div>
+            <div class="fq-i" data-cat="tech">
+              <button class="fq-q" type="button" aria-expanded="false">
+                <span class="fq-n">06</span>
+                <span class="fq-t">Is Ploppy interactive across the whole site?</span>
+                <span class="fq-ic" aria-hidden="true"></span>
+              </button>
+              <div class="fq-a"><div><p>Yes! Ploppy tracks your cursor in the 3D robot stage (click it for live diagnostics), and the floating 🤖 PLOPPY AI chat drawer stays ready on every section.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 08: CONTACT + ORIGINAL 3D HOLOGRAPHIC BUSINESS PASS + FOOTER
+         ========================================================================== -->
+    <section class="contact-footer" id="contact" data-dark aria-label="Contact and Footer">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="wrap cf-inner">
+        <div class="sec-head dark-head">
+          <span class="sec-idx vermilion-bg">08</span>
+          <span class="sec-label">START A CONVERSATION</span>
+          <span class="sec-rule dark-rule" aria-hidden="true"></span>
+          <button class="star-btn star-dark" id="starBtn2" type="button" title="Find star 2 of 3" aria-label="Collect Star 2">☆</button>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-left">
+            <h2 class="cf-title">Let&rsquo;s craft something <em>remarkable.</em></h2>
+            <p class="cf-sub">
+              Open to AI/ML roles, graduate positions &amp; research partnerships. Type your name to personalize your live holographic collaborator card.
+            </p>
+
+            <form class="cf-form" id="terminalForm">
+              <div class="cf-row">
+                <label class="cf-field">
+                  <span>01 &middot; NAME</span>
+                  <input id="senderName" type="text" maxlength="26" placeholder="Your name or team" autocomplete="name" required>
+                </label>
+                <label class="cf-field">
+                  <span>02 &middot; EMAIL</span>
+                  <input id="senderEmail" type="email" maxlength="60" placeholder="you@company.com" autocomplete="email" required>
+                </label>
+              </div>
+              <label class="cf-field">
+                <span>03 &middot; MESSAGE</span>
+                <textarea id="senderMessage" rows="3" placeholder="Tell me about the role, project, or idea..." required></textarea>
+              </label>
+              <div class="cf-actions">
+                <button class="btn-primary" type="submit">
+                  <span>Send Message</span>
+                  <span class="btn-circle" aria-hidden="true">&rarr;</span>
+                </button>
+                <button class="btn-glass" type="button" id="flipPassBtn">Flip Card &orarr;</button>
+              </div>
+            </form>
+
+            <div class="cf-links">
+              <a href="mailto:preetamvr962002@gmail.com"><span>Email</span><b>preetamvr962002@gmail.com &nearr;</b></a>
