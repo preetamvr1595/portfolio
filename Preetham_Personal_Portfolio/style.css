@@ -2293,3 +2293,63 @@ button {
    SECTION 07: FAQ (.fq-wrap)
    ========================================================================== */
 .fq-wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .fq-wrap { grid-template-columns: 310px 1fr; gap: 48px; }
+}
+.fq-side {
+  display: grid;
+  gap: 18px;
+}
+@media (min-width: 900px) {
+  .fq-side { position: sticky; top: 98px; }
+}
+.fq-tabs { display: grid; gap: 8px; }
+.fq-tab {
+  height: 52px;
+  padding: 0 16px 0 18px;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  color: var(--mute);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  transition: all 0.25s;
+}
+.fq-tab b {
+  min-width: 28px;
+  height: 24px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--cream2);
+  color: var(--mute);
+  font-size: 12px;
+}
+.fq-tab:hover { background: var(--cream2); color: var(--ink); }
+.fq-tab.on {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.fq-tab.on b { background: var(--lav); color: var(--ink); }
+
+.fq-ask {
+  background: var(--cream2);
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.fq-emoji { font-size: 32px; line-height: 1; }
+.fq-ask h4 {
+  font-family: var(--serif);
