@@ -608,3 +608,64 @@ button {
   color: rgba(255, 255, 235, 0.72);
   margin-bottom: 14px;
 }
+.ir-live {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--orange);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 0 12px rgba(255, 169, 70, 0.7);
+  animation: pulseDot 2s infinite;
+  flex: none;
+}
+
+.wf-night h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(44px, 5.4vw, 82px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--cream);
+  margin-bottom: 20px;
+}
+.wf-night h1 span {
+  display: block;
+}
+.wf-night h1 em {
+  display: block;
+  font-family: var(--it);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--lav);
+  letter-spacing: -0.02em;
+}
+
+.wf-sub2 {
+  max-width: 34em;
+  font-size: clamp(15.5px, 1.25vw, 18px);
+  color: rgba(255, 255, 235, 0.76);
+  line-height: 1.6;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.wf-facts {
+  border-top: 1px solid rgba(255, 255, 235, 0.16);
+  margin-top: 38px;
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 0;
+}
+.wf-facts > div {
+  display: grid;
+  grid-template-columns: 38px auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 0 22px;
+}
