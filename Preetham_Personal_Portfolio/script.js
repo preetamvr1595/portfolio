@@ -496,24 +496,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', updateNav, { passive: true });
   updateNav();
 
-  // 10. 3 COLLECTIBLE STARS
-  const starBtns = [document.getElementById('starBtn1'), document.getElementById('starBtn2'), document.getElementById('starBtn3')];
-  const starCounter = document.getElementById('starCounter');
-  const starsFound = new Set();
-  starBtns.forEach((btn, idx) => {
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      playSyntheticClick();
-      if (starsFound.has(idx)) { starsFound.delete(idx); btn.textContent = '☆'; btn.classList.remove('starred'); }
-      else {
-        starsFound.add(idx); btn.textContent = '★'; btn.classList.add('starred');
-        showToast(`Found star ${starsFound.size} of 3 ★`);
-        if (starsFound.size === 3) setTimeout(() => showToast('✦✦✦ All 3 stars collected!'), 450);
-      }
-      if (starCounter) starCounter.textContent = starsFound.size;
-    });
-  });
-
+  // 10. TOAST NOTIFICATIONS
   function showToast(msg) {
     document.querySelector('.custom-toast')?.remove();
     const t = document.createElement('div');
