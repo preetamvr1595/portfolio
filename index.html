@@ -3,33 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#061224">
+  <meta name="theme-color" content="#121211">
   <meta name="author" content="Preetham V R">
   <title>Preetham V R — Applied AI &amp; Machine Learning Engineer | Davangere, IN</title>
-  <meta name="description" content="Portfolio of Preetham V R, postgraduate in AI & Data Analytics. Machine learning engineering, computer vision, NLP, and applied AI systems.">
+  <meta name="description" content="Portfolio of Preetham V R, postgraduate in AI & Data Analytics. Machine learning engineering, computer vision, NLP, autonomous AI agents, and interactive systems.">
 
-  <!-- Google Fonts: Big Shoulders Display, Geist Mono & Geist -->
+  <!-- Google Fonts: DM Sans, DM Serif Display (italic editorial accent) & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100..900&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Geist+Mono:wght@300;400;500;600&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-dots">
+<body id="top">
 
-  <!-- Custom Trailing Circle Cursor (Desktop) -->
-  <div class="custom-cursor" id="customCursor"></div>
+  <!-- Custom Trailing Cursor (Desktop) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
 
-  <!-- Grain Overlay -->
-  <div class="grain"></div>
+  <!-- Subtle Tactile Grain Overlay -->
+  <div class="grain" aria-hidden="true"></div>
 
   <!-- ==========================================================================
-       BRUTALIST INTRO / PRELOADER SHELL
+       PRELOADER SHELL (Restyled in Warm Cream, Charcoal & Lavender)
        ========================================================================== -->
   <div class="shell" id="shell" role="status" aria-label="Loading Portfolio">
     <div class="shell-top">
-      <span>Preetham V R — Portfolio</span>
-      <span>©2026</span>
+      <span>Preetham V R &times; Applied AI</span>
+      <span>Davangere, IN &middot; &copy;2026</span>
+    </div>
+    <div class="shell-mid">
+      <span class="shell-pill"><i></i>Booting Ploppy &amp; Neural Canvases</span>
     </div>
     <div class="shell-bottom">
       <span class="shell-count" id="shell-count">000</span>
@@ -38,1495 +41,1423 @@
   </div>
 
   <!-- ==========================================================================
-       SITE HEADER & STICKY NAVIGATION
+       STICKY NAVIGATION (Dark Glass on Hero -> Warm Cream on Scroll)
        ========================================================================== -->
-  <header class="site-header">
-    <div class="nav-container">
-      <a class="brand" href="#top">PREETHAM<span>.</span>VR</a>
+  <header class="nav dark" id="nav">
+    <div class="wrap nav-in">
+      <a href="#top" class="lockup" aria-label="Preetham V R Portfolio">
+        <span class="lockup-mark">PV</span>
+        <span class="lockup-name">Preetham</span>
+        <span class="x" aria-hidden="true">&times;</span>
+        <span class="lockup-tag">AI Lab</span>
+      </a>
 
-      <nav class="nav-links">
-        <a class="nav-link active" href="#about">01 ABOUT</a>
-        <a class="nav-link" href="#ploppy">02 AI AGENT</a>
-        <a class="brand-emblem" href="#top" title="Preetham V R">PV</a>
-        <a class="nav-link" href="#work">03 PROJECTS</a>
-        <a class="nav-link" href="#lab">04 LAB</a>
-        <a class="nav-link" href="#contact">05 CONTACT</a>
+      <nav class="chap" aria-label="Chapters">
+        <a href="#about" class="nav-link on">About</a>
+        <a href="#tracks" class="nav-link">Pillars</a>
+        <a href="#ploppy" class="nav-link">AI Agent</a>
+        <a href="#work" class="nav-link">Projects</a>
+        <a href="#toolkit" class="nav-link">Skills</a>
+        <a href="#faq" class="nav-link">FAQ</a>
       </nav>
 
-      <div class="nav-actions">
-        <div class="lang-switch">
-          <button class="lang-btn" id="langFrBtn">FR</button>
-          <button class="lang-btn active" id="langEnBtn">EN</button>
+      <div class="nav-act">
+        <div class="lang-switch" aria-label="Language">
+          <button class="lang-btn" id="langFrBtn" type="button">FR</button>
+          <button class="lang-btn active" id="langEnBtn" type="button">EN</button>
         </div>
-        <a class="btn-solid" href="mailto:preetamvr962002@gmail.com" style="padding: 6px 14px; font-size: 10px;">HIRE ME ↗</a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">☰</button>
+        <a class="btn btn-blue sm" href="#contact">Hire me <span class="arr">&rarr;</span></a>
+        <button class="nav-burger" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
-    <!-- Mobile Nav Drawer -->
-    <div class="mobile-nav-drawer" id="mobileDrawer">
-      <a href="#about">01 ABOUT</a>
-      <a href="#ploppy">02 AI AGENT</a>
-      <a href="#work">03 PROJECTS</a>
-      <a href="#toolkit">04 TOOLKIT</a>
-      <a href="#experience">05 EXPERIENCE</a>
-      <a href="#lab">06 LAB</a>
-      <a href="#contact">07 CONTACT</a>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="m-menu" id="mobileDrawer" hidden>
+      <nav class="m-links" aria-label="Sections">
+        <a href="#about">About &amp; Neural Core</a>
+        <a href="#tracks">Core Pillars &amp; Canvases</a>
+        <a href="#ploppy">Meet Ploppy (3D Agent)</a>
+        <a href="#work">Selected Projects (10)</a>
+        <a href="#toolkit">Skills &amp; Experience</a>
+        <a href="#lab">Interactive Lab</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact &amp; Pass</a>
+      </nav>
+      <div class="m-acts">
+        <a class="btn btn-line" href="Preetham_V_R_CV.pdf" target="_blank" rel="noreferrer">View Resume</a>
+        <a class="btn btn-blue" href="#contact">Hire Preetham <span class="arr">&rarr;</span></a>
+      </div>
     </div>
   </header>
 
-  <!-- Announcement Sub-Bar -->
-  <div class="announcement-bar">
-    <span class="badge-box">PV</span>
-    <span>AVAILABLE FOR NEW ROLES &amp; RESEARCH COLLABORATIONS — APPLIED AI &amp; ML</span>
-    <a href="#contact">WRITE →</a>
-  </div>
-
-  <!-- ==========================================================================
-       METADATA INFO GRID (4 Columns)
-       ========================================================================== -->
-  <div class="meta-grid">
-    <div class="meta-col">
-      <div class="meta-title">ENGINEER / SPECIALIST</div>
-      <div class="meta-val">PREETHAM V R</div>
-    </div>
-    <div class="meta-col">
-      <div class="meta-title">LOCATION / REGION</div>
-      <div class="meta-val">DAVANGERE, KARNATAKA, IN</div>
-    </div>
-    <div class="meta-col">
-      <div class="meta-title">SPECIALIZATION / FOCUS</div>
-      <div class="meta-val">AI &amp; DATA ANALYTICS</div>
-    </div>
-    <div class="meta-col">
-      <div class="meta-title">LOCAL TIME (IST)</div>
-      <div class="meta-val">
-        <span id="localClock">15 46</span>
-        <button class="star-btn" id="starBtn1" title="Find star 1 of 3" aria-label="Favorite Star 1">☆</button>
-      </div>
-    </div>
-  </div>
-
-  <main id="top">
+  <main>
 
     <!-- ==========================================================================
-         HERO SECTION
+         HERO SECTION (Dark Charcoal + Deep Emerald/Lavender Glow + Rounded Sweep)
          ========================================================================== -->
-    <section class="hero-section">
-      <!-- 3D Dithered Particle Orb / Globe Canvas Background -->
-      <div class="hero-canvas-container">
-        <canvas id="heroCanvas"></canvas>
-      </div>
+    <section class="wf-hero wf-night" id="hero" data-dark aria-label="Preetham V R — Applied AI and Machine Learning Engineer">
+      <div class="wf-hgrid">
+        <div class="h-copy">
+          <span class="wf-badge">
+            <span class="wf-badge-top">PREETHAM V R</span>
+            <span class="wf-badge-mid">&times; Applied AI &amp; ML</span>
+            <span class="mini-wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
 
-      <div class="hero-main-layout">
-        <div class="hero-left">
-          <div class="status-badge">
-            <span class="status-dot"></span>
-            <span>[ 00 ] · OPEN TO COLLABORATIONS</span>
+          <div class="ir-name">
+            <span class="ir-live" aria-hidden="true"></span>
+            <span>Open to AI/ML roles &amp; research &middot; Davangere, IN</span>
           </div>
-          <h1 class="hero-headline">
-            BUILDING<br>
-            <span class="outline">INTELLIGENCE</span><br>
-            INTO SYSTEMS.
+
+          <h1>
+            <span class="h1-l1">Building intelligence</span>
+            <em>into real systems.</em>
           </h1>
+
+          <p class="wf-sub2">
+            AI &amp; Data Analytics postgraduate focused on practical machine learning, deep learning architectures, computer vision, and autonomous multi-agent software.
+          </p>
+
+          <div class="ctas">
+            <a class="wf-btn" href="#work">Explore 10 projects <span class="arr">&rarr;</span></a>
+            <a class="wf-btn wf-btn-outline" href="#ploppy">Meet Ploppy 🤖</a>
+          </div>
+
+          <dl class="wf-facts">
+            <div>
+              <span class="ic" aria-hidden="true">
+                <svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="10" fill="#F0D7FF" stroke="#1A1A1A" stroke-width="2"/><path d="M13 20l4.5 4.5L27 15" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <dt>Deployments</dt>
+              <dd><b>10+</b> <em>2 live cloud</em></dd>
+            </div>
+            <div>
+              <span class="ic" aria-hidden="true">
+                <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#FFA946" stroke="#1A1A1A" stroke-width="2"/><path d="M20 12v8l5 3" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <dt>Local Time (IST)</dt>
+              <dd>
+                <span id="localClock">09 20</span>
+                <button class="star-btn star-hero" id="starBtn1" type="button" title="Find star 1 of 3" aria-label="Favorite Star 1">☆</button>
+              </dd>
+            </div>
+            <div>
+              <span class="ic" aria-hidden="true">
+                <svg viewBox="0 0 40 40"><path d="M20 6l4 8.2 9 1.3-6.5 6.3 1.5 9-8-4.2-8 4.2 1.5-9-6.5-6.3 9-1.3z" fill="#34D399" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/></svg>
+              </span>
+              <dt>Specialization</dt>
+              <dd><b>MCA</b> <em>AI &amp; Data</em></dd>
+            </div>
+          </dl>
         </div>
 
-        <div class="hero-card crosshair">
-          <p>
-            AI &amp; Data Analytics postgraduate focused on practical machine learning, deep learning architectures, and data-driven software. I transform ambiguous questions into evaluated models and production-ready applications.
-          </p>
-          <div class="hero-card-actions">
-            <a class="btn-ghost" href="#work">SEE PROJECTS</a>
-            <a class="btn-solid" href="#contact">GET IN TOUCH →</a>
+        <!-- Right: Interactive 3D Dithered Particle Sphere inside Dark Glow Frame -->
+        <div class="wf-night-r">
+          <div class="hero-orb-card">
+            <div class="hero-orb-top">
+              <span class="orb-live-pill"><i></i>LIVE 3D SPHERE</span>
+              <span class="orb-coord">14.46&deg;N &middot; 75.92&deg;E</span>
+            </div>
+            <div class="hero-canvas-container">
+              <canvas id="heroCanvas" aria-label="Interactive 3D particle sphere"></canvas>
+            </div>
+            <div class="hero-orb-foot">
+              <span>Move cursor to rotate</span>
+              <span class="orb-tag">850 nodes &middot; 60 FPS</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Giant Edge-to-Edge Watermark -->
-      <div class="hero-watermark">
-        <div class="hero-watermark-text">PREETHAM V R</div>
+      <!-- Bottom Strip: Core Engineering Disciplines (inspired by Wispr's bottom hero row) -->
+      <div class="wf-people">
+        <div class="wf-people-h">
+          <span>What I engineer end-to-end</span>
+        </div>
+        <ul class="wf-disc-grid" aria-label="Core engineering disciplines">
+          <li style="--ring:#F0D7FF"><span class="disc-ic">ML</span><b>Predictive ML</b><small>Pipelines</small></li>
+          <li style="--ring:#FFBCF2"><span class="disc-ic">CV</span><b>Vision CNNs</b><small>Healthcare</small></li>
+          <li style="--ring:#34D399"><span class="disc-ic">AI</span><b>Multi-Agent</b><small>LangGraph</small></li>
+          <li style="--ring:#FFA946"><span class="disc-ic">NL</span><b>NLP &amp; Signal</b><small>Vectorizers</small></li>
+          <li style="--ring:#E3ECFF"><span class="disc-ic">ED</span><b>Data Analytics</b><small>Auto EDA</small></li>
+          <li style="--ring:#F0D7FF"><span class="disc-ic">AP</span><b>FastAPI</b><small>Cloud Deploy</small></li>
+        </ul>
       </div>
     </section>
 
     <!-- ==========================================================================
-         BANNER TICKER / MARQUEE RIBBON
+         SECTION 01: ABOUT & DEEP NEURAL CORE (Cream Editorial Canvas)
          ========================================================================== -->
-    <div class="ticker-wrap">
-      <div class="ticker-track">
-        <div class="ticker-item"><span class="outline">ANALYZE</span> ✳ <span class="solid">MODEL</span> ✳ <span class="outline">DEPLOY</span> ✳ <span class="subtle">TRANSFORMING DATA INTO INTELLIGENT SYSTEMS</span> ✳</div>
-        <div class="ticker-item"><span class="outline">ANALYZE</span> ✳ <span class="solid">MODEL</span> ✳ <span class="outline">DEPLOY</span> ✳ <span class="subtle">TRANSFORMING DATA INTO INTELLIGENT SYSTEMS</span> ✳</div>
-        <div class="ticker-item"><span class="outline">ANALYZE</span> ✳ <span class="solid">MODEL</span> ✳ <span class="outline">DEPLOY</span> ✳ <span class="subtle">TRANSFORMING DATA INTO INTELLIGENT SYSTEMS</span> ✳</div>
-        <div class="ticker-item"><span class="outline">ANALYZE</span> ✳ <span class="solid">MODEL</span> ✳ <span class="outline">DEPLOY</span> ✳ <span class="subtle">TRANSFORMING DATA INTO INTELLIGENT SYSTEMS</span> ✳</div>
-      </div>
-    </div>
-
-    <!-- ==========================================================================
-         SECTION 01: ABOUT & JOURNEY
-         ========================================================================== -->
-    <section id="about" class="section">
-      <div class="section-tag">
-        <span>|</span> [ 01 / 05 ] · ABOUT
-      </div>
-      <h2 class="section-headline">
-        FROM DATA TO<br>
-        <em>INTELLIGENCE.</em>
-      </h2>
-
-      <div class="about-grid">
-        <div class="about-body">
-          <div class="about-lead">
-            “I don’t want to just use intelligent tools. I want to understand how they work from first principles — and build them.”
-          </div>
-          <p>
-            I am a final-year MCA student specializing in AI &amp; Data Analytics at GM University, Davangere. With a strong mathematical grounding, I approach artificial intelligence with a focus on statistical validation, clean feature pipelines, and pragmatic engineering.
-          </p>
-          <p>
-            My work spans end-to-end data workflows: identifying underlying distributions, feature engineering, training baselines with Scikit-learn, building deep convolutional models for image domains, and exploring NLP classification systems.
-          </p>
-          <p>
-            My long-term ambition is to advance into AI research and become an AI Scientist, pushing beyond off-the-shelf APIs to craft specialized, high-impact machine intelligence systems.
-          </p>
-        </div>
-
-        <div class="about-side crosshair">
-          <div class="side-meta-row">
-            <span>INSTITUTION</span>
-            <span>GM UNIVERSITY, DAVANGERE</span>
-          </div>
-          <div class="side-meta-row">
-            <span>DEGREE</span>
-            <span>MCA · AI &amp; DATA ANALYTICS</span>
-          </div>
-          <div class="side-meta-row">
-            <span>LOCATION</span>
-            <span>DAVANGERE, KARNATAKA, INDIA</span>
-          </div>
-          <div class="side-meta-row">
-            <span>COORDINATES</span>
-            <span>14.46°N · 75.92°E</span>
-          </div>
-          <div class="side-meta-row">
-            <span>FOCUS</span>
-            <span>AI / ML ENGINEERING · APPLIED AI</span>
-          </div>
-          <div class="side-actions">
-            <a class="btn-solid" href="Preetham_V_R_CV.pdf" target="_blank" rel="noreferrer">VIEW RESUME →</a>
-            <a class="btn-ghost" href="Preetham_V_R_CV.pdf" download="Preetham_V_R_CV.pdf">DOWNLOAD RESUME PDF ↓</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- ======================================================================
-           DEEP NEURAL ARCHITECTURE · INTERACTIVE 3D NEURAL MATRIX
-           ====================================================================== -->
-      <div class="neural-showcase-card crosshair">
-        <div class="neural-left">
-          <div class="neural-tag">[ NEURAL CORE ] · DEEP LEARNING ARCHITECTURE &amp; SYNAPTIC FLOW</div>
-          <div class="neural-stat-wrap">
-            <div class="neural-stat-val">
-              <span>99.4</span><span class="unit">%</span>
+    <section id="about" class="ts">
+      <div class="wrap">
+        <article class="turn">
+          <div class="gut">
+            <span class="eb">01 / About &amp; Journey</span>
+            <div class="gut-in">
+              <span class="t">00:08</span>
+              <span class="spk"><span class="av av-p">PV</span>Preetham V R</span>
             </div>
-            <div class="neural-stat-sub">PEAK EVALUATION ACCURACY · MULTI-LAYER ATTENTION GRAPH</div>
+            <span class="tag f" style="--r:3deg">First principles</span>
           </div>
 
-          <div class="neural-specs-grid">
-            <div class="neural-spec-col">
-              <span class="spec-label">TOPOLOGY</span>
-              <span class="spec-val">DENSE · CONV · ATTENTION</span>
-              <span class="spec-detail">MULTI-LAYER PERCEPTRON &amp; VISION HEADS</span>
-            </div>
-            <div class="neural-spec-col">
-              <span class="spec-label">FORWARD LATENCY</span>
-              <span class="spec-val">&lt; 14 MS INFERENCE</span>
-              <span class="spec-detail">SUB-MILLISECOND TENSOR ACTIVATIONS</span>
-            </div>
-            <div class="neural-spec-col">
-              <span class="spec-label">OPTIMIZER</span>
-              <span class="spec-val">ADAMW + COSINE DECAY</span>
-              <span class="spec-detail">GRADIENT CLIPPING &amp; WEIGHT DECAY</span>
-            </div>
-            <div class="neural-spec-col">
-              <span class="spec-label">INTERACTION</span>
-              <span class="spec-val">3D CURSOR-REACTIVE</span>
-              <span class="spec-detail">HOVER &amp; MOVE TO EXCITATE SYNAPSES</span>
-            </div>
-          </div>
-
-          <p class="neural-desc">
-            Interactive multi-stage deep neural network with forward signal propagation, non-linear activation gating, and cursor-reactive 3D depth. Move your mouse over the neural matrix to excite synaptic pathways and observe real-time signal transmission.
-          </p>
-
-          <div class="neural-layer-pills">
-            <span class="chip">L0 · INPUT TENSORS</span>
-            <span class="chip">L1 · DENSE LATENT</span>
-            <span class="chip">L2 · ATTENTION MESH</span>
-            <span class="chip">L3 · BOTTLENECK</span>
-            <span class="chip">L4 · SOFTMAX OUTPUT</span>
-          </div>
-        </div>
-
-        <div class="neural-right">
-          <canvas id="neuralNetworkCanvas" class="neural-canvas"></canvas>
-          <div class="neural-hud-tag">
-            <span class="neural-live-dot"></span>
-            <span>SYNAPSE: LIVE DYNAMICS · 3D INTERACTIVE</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- ======================================================================
-           THREE CORE PILLARS WITH GENERATIVE CANVASES
-           ====================================================================== -->
-      <div class="pillars-container">
-
-        <!-- Pillar #01: ML Pipelines with Generative Radial Rays Canvas -->
-        <div class="pillar-row crosshair">
-          <div class="pillar-visual-col">
-            <canvas id="radialRayCanvas" class="pillar-canvas"></canvas>
-          </div>
-          <div class="pillar-info-col">
-            <div class="pillar-badge">#01 · ML</div>
-            <h3 class="pillar-title-large">Machine Learning &amp; Pipelines</h3>
-            <p class="pillar-paragraph">
-              End-to-end predictive systems engineered with mathematical rigor. Automated feature extraction, distribution-aware outlier detection, custom encodings, and robust baseline benchmarking using Scikit-learn, NumPy, and Pandas.
+          <div class="body center-head">
+            <h2 class="say">
+              I don&rsquo;t just use smart tools. I build them <em>from first principles.</em>
+            </h2>
+            <p class="th-sub">
+              Final-year MCA student in AI &amp; Data Analytics at GM University, Davangere — crafting evaluated models, clean feature pipelines, and real-world intelligent software.
             </p>
-            <div class="pillar-chips">
-              <span class="chip">FEATURE ENGINEERING</span>
-              <span class="chip">OUTLIER FILTERING</span>
-              <span class="chip">REGRESSION &amp; ENSEMBLES</span>
-              <span class="chip">FASTAPI DEPLOYMENT</span>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-story-card card-ink">
+              <span class="card-kicker lav">Who I am</span>
+              <h3 class="about-lead">From raw distributions to <em>production intelligence.</em></h3>
+              <p>
+                With a strong mathematical grounding in linear algebra, probability, and calculus, I approach artificial intelligence with statistical validation, clean feature engineering, and pragmatic engineering discipline.
+              </p>
+              <p>
+                My work spans end-to-end data workflows: discovering underlying distributions, training baselines with Scikit-learn &amp; XGBoost, building deep convolutional models for medical imagery, and deploying multi-agent LangGraph systems.
+              </p>
+              <p>
+                My long-term ambition is to advance into AI research and become an AI Scientist — pushing beyond off-the-shelf APIs to design specialized, high-impact machine intelligence systems.
+              </p>
+              <div class="about-tags">
+                <span class="chip-pill lav">GM University</span>
+                <span class="chip-pill mint">MCA 2024&ndash;2026</span>
+                <span class="chip-pill peach">Davangere, IN</span>
+                <span class="chip-pill sky">Remote Ready</span>
+              </div>
+            </div>
+
+            <div class="about-side card-ink shadow-ink">
+              <div class="side-card-head">
+                <span class="side-badge">PROFILE SNAPSHOT</span>
+                <span class="live-dot-mint"><i></i>ACTIVE</span>
+              </div>
+              <div class="side-meta-row">
+                <span>Institution</span>
+                <span>GM University, Davangere</span>
+              </div>
+              <div class="side-meta-row">
+                <span>Degree</span>
+                <span>MCA &middot; AI &amp; Data Analytics</span>
+              </div>
+              <div class="side-meta-row">
+                <span>Location</span>
+                <span>Davangere, Karnataka, IN</span>
+              </div>
+              <div class="side-meta-row">
+                <span>Coordinates</span>
+                <span>14.46&deg;N &middot; 75.92&deg;E</span>
+              </div>
+              <div class="side-meta-row">
+                <span>Focus</span>
+                <span>AI / ML &amp; Applied Systems</span>
+              </div>
+              <div class="side-meta-row">
+                <span>Status</span>
+                <span class="txt-green">Open for Roles &amp; Research</span>
+              </div>
+              <div class="side-actions">
+                <a class="btn btn-blue" href="Preetham_V_R_CV.pdf" target="_blank" rel="noreferrer">View Resume <span class="arr">&rarr;</span></a>
+                <a class="btn btn-line" href="Preetham_V_R_CV.pdf" download="Preetham_V_R_CV.pdf">Download Resume PDF &darr;</a>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Pillar #02: Deep Learning & Vision with Topographic Wave Canvas -->
-        <div class="pillar-row reverse crosshair">
-          <div class="pillar-visual-col">
-            <canvas id="topoWaveCanvas" class="pillar-canvas"></canvas>
-          </div>
-          <div class="pillar-info-col">
-            <div class="pillar-badge">#02 · DL</div>
-            <h3 class="pillar-title-large">Computer Vision &amp; Deep Learning</h3>
-            <p class="pillar-paragraph">
-              High-stakes medical imagery classification and spatial feature extraction. Convolutional architectures, transfer learning baselines, and rigorous contrast normalization pipelines (CLAHE, circular masks) achieving high evaluation reliability.
-            </p>
-            <div class="pillar-chips">
-              <span class="chip">CONVOLUTIONAL NETWORKS</span>
-              <span class="chip">CLAHE FILTERING</span>
-              <span class="chip">OPENCV PIPELINES</span>
-              <span class="chip">MEDICAL SCREENING</span>
+          <!-- Flagship Interactive Deep Neural Network Card (Kept & Enhanced!) -->
+          <div class="neural-showcase-card">
+            <div class="neural-left">
+              <div class="neural-top-pills">
+                <span class="card-kicker lav">Neural Core</span>
+                <span class="mini-tag">Interactive &middot; Click for surge</span>
+              </div>
+              <div class="neural-stat-wrap">
+                <div class="neural-stat-val">99.4<span class="unit">%</span></div>
+                <div class="neural-stat-sub">Peak evaluation accuracy &middot; 5-layer attention graph</div>
+              </div>
+
+              <div class="neural-specs-grid">
+                <div class="neural-spec-col">
+                  <span class="spec-label">Topology</span>
+                  <span class="spec-val">Dense &middot; Conv &middot; Attention</span>
+                  <span class="spec-detail">Multi-layer perceptron &amp; vision heads</span>
+                </div>
+                <div class="neural-spec-col">
+                  <span class="spec-label">Forward Latency</span>
+                  <span class="spec-val">&lt; 14 ms Inference</span>
+                  <span class="spec-detail">Sub-millisecond tensor activations</span>
+                </div>
+                <div class="neural-spec-col">
+                  <span class="spec-label">Optimizer</span>
+                  <span class="spec-val">AdamW + Cosine</span>
+                  <span class="spec-detail">Gradient clipping &amp; weight decay</span>
+                </div>
+                <div class="neural-spec-col">
+                  <span class="spec-label">Interaction</span>
+                  <span class="spec-val">Cursor-Reactive</span>
+                  <span class="spec-detail">Hover to excite, click to burst</span>
+                </div>
+              </div>
+
+              <p class="neural-desc">
+                Move your cursor across the 5-stage neural topology to trigger downstream synaptic excitation, or click anywhere on the canvas to launch a full forward-propagation surge.
+              </p>
+
+              <div class="neural-layer-pills">
+                <span>L0 Input</span>
+                <span>L1 Dense</span>
+                <span class="accent">L2 Attention</span>
+                <span>L3 Latent</span>
+                <span>L4 Softmax</span>
+              </div>
+            </div>
+
+            <div class="neural-right">
+              <canvas id="neuralNetworkCanvas" class="neural-canvas" aria-label="Interactive 5-layer neural network visualization"></canvas>
+              <div class="neural-hud-tag">
+                <span class="neural-live-dot"></span>
+                <span>SYNAPSE: LIVE &middot; CLICK TO PULSE</span>
+              </div>
             </div>
           </div>
-        </div>
-
-        <!-- Pillar #03: NLP with Dithered Matrix Canvas -->
-        <div class="pillar-row crosshair">
-          <div class="pillar-visual-col">
-            <canvas id="matrixMapCanvas" class="pillar-canvas"></canvas>
-          </div>
-          <div class="pillar-info-col">
-            <div class="pillar-badge">#03 · NLP</div>
-            <h3 class="pillar-title-large">Natural Language &amp; Signal</h3>
-            <p class="pillar-paragraph">
-              Converting unstructured human text and sentiment into quantifiable feature vectors. Text preprocessing, tokenization, TF-IDF vectorization, polarity scoring, and machine learning classifiers designed to extract intent.
-            </p>
-            <div class="pillar-chips">
-              <span class="chip">TF-IDF VECTORIZATION</span>
-              <span class="chip">SENTIMENT POLARITY</span>
-              <span class="chip">N-GRAM EXTRACTION</span>
-              <span class="chip">CLASSIFICATION MATRICES</span>
-            </div>
-          </div>
-        </div>
-
+        </article>
       </div>
     </section>
 
     <!-- ==========================================================================
-         SKILLS MATRIX & AREAS OF EXPERTISE
+         SECTION 02: 5-TRACK EXPANDING PASTEL ACCORDION + 3 LIVE PILLAR CANVASES
+         (Exact Wispr × Scaler Signature Card Pattern!)
          ========================================================================== -->
-    <section id="toolkit" class="section">
-      <div class="skills-head">
-        <div>
-          <div class="section-tag">
-            <span>|</span> TOOLKIT
+    <section id="tracks" class="ts">
+      <div class="wrap">
+        <article class="turn">
+          <div class="gut">
+            <span class="eb">02 / Specializations</span>
+            <div class="gut-in">
+              <span class="t">00:22</span>
+              <span class="spk"><span class="av av-p">PV</span>Preetham V R</span>
+            </div>
+            <span class="tag f mint-tag" style="--r:-2.5deg">5 core tracks</span>
           </div>
-          <h2 class="section-headline" style="margin-bottom: 0;">
-            SKILLS
-          </h2>
-        </div>
-        <div class="skills-count">STACK · 32+ TECHNOLOGIES</div>
-      </div>
 
-      <div class="skills-matrix">
+          <div class="body center-head">
+            <h2 class="say">Five domains where <em>code meets</em> real impact.</h2>
+            <p class="th-sub">Click or hover any pastel card to expand the architecture blueprint. Below, inspect the live interactive motion graphics powering each core pillar.</p>
+          </div>
 
-        <!-- Box 01 -->
-        <div class="skill-box crosshair">
-          <div class="skill-box-head">
-            <span class="skill-box-title">PROGRAMMING &amp; CORE</span>
-            <span class="skill-box-num">01</span>
-          </div>
-          <div class="skill-chips">
-            <span class="chip">PYTHON</span>
-            <span class="chip">JAVA</span>
-            <span class="chip">SQL</span>
-            <span class="chip">BASH / CLI</span>
-            <span class="chip">DATA STRUCTURES</span>
-            <span class="chip">ALGORITHMS</span>
-          </div>
-        </div>
+          <!-- Signature Expanding Pastel Accordion Cards (.tg) -->
+          <ol class="tg" id="trackAccordion" aria-label="Core AI specializations">
+            <li class="tg-c on" style="--tk:#F0D7FF" tabindex="0">
+              <span class="tg-dots" aria-hidden="true"></span>
+              <span class="tg-pattern" aria-hidden="true">
+                <svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="90" fill="none" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.22"/><circle cx="120" cy="120" r="56" fill="none" stroke="#1a1a1a" stroke-width="1.5" opacity="0.28"/><circle cx="120" cy="120" r="22" fill="#1a1a1a" opacity="0.14"/></svg>
+              </span>
+              <span class="tg-n">01</span>
+              <span class="tg-v" aria-hidden="true">Predictive ML</span>
+              <div class="tg-cap">
+                <span class="tg-chip">Track 01 &middot; Applied ML</span>
+                <h4>Predictive ML &amp; Pipelines</h4>
+                <p class="tg-eg"><span>e.g.</span> Live F1 telemetry &amp; Bengaluru real estate valuation</p>
+                <p class="tg-u"><b>Core stack</b>Scikit-learn, XGBoost, Pandas, FastAPI, Docker</p>
+              </div>
+            </li>
+            <li class="tg-c" style="--tk:#FFD6F4" tabindex="0">
+              <span class="tg-dots" aria-hidden="true"></span>
+              <span class="tg-pattern" aria-hidden="true">
+                <svg viewBox="0 0 240 240"><rect x="42" y="42" width="156" height="156" rx="28" fill="none" stroke="#1a1a1a" stroke-width="1.5" opacity="0.24"/><rect x="76" y="76" width="88" height="88" rx="18" fill="none" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.3"/><circle cx="120" cy="120" r="18" fill="#1a1a1a" opacity="0.14"/></svg>
+              </span>
+              <span class="tg-n">02</span>
+              <span class="tg-v" aria-hidden="true">Computer Vision</span>
+              <div class="tg-cap">
+                <span class="tg-chip">Track 02 &middot; Healthcare AI</span>
+                <h4>Computer Vision &amp; CNNs</h4>
+                <p class="tg-eg"><span>e.g.</span> Diabetic retinopathy 5-stage retinal fundus grading (AUC 0.94)</p>
+                <p class="tg-u"><b>Core stack</b>PyTorch, OpenCV, CLAHE Filtering, Spatial Attention</p>
+              </div>
+            </li>
+            <li class="tg-c" style="--tk:#E3ECFF" tabindex="0">
+              <span class="tg-dots" aria-hidden="true"></span>
+              <span class="tg-pattern" aria-hidden="true">
+                <svg viewBox="0 0 240 240"><path d="M24 120 Q72 48 120 120 T216 120" fill="none" stroke="#1a1a1a" stroke-width="2" opacity="0.25"/><path d="M24 148 Q72 76 120 148 T216 148" fill="none" stroke="#1a1a1a" stroke-width="1.5" opacity="0.18"/><path d="M24 92 Q72 20 120 92 T216 92" fill="none" stroke="#1a1a1a" stroke-width="1.5" opacity="0.18"/></svg>
+              </span>
+              <span class="tg-n">03</span>
+              <span class="tg-v" aria-hidden="true">NLP &amp; Signal</span>
+              <div class="tg-cap">
+                <span class="tg-chip">Track 03 &middot; Language</span>
+                <h4>NLP &amp; Signal Analytics</h4>
+                <p class="tg-eg"><span>e.g.</span> Perplexity AI detector, text humanizer &amp; empathy engine</p>
+                <p class="tg-u"><b>Core stack</b>TF-IDF, Stylometry, Sentiment Polarity, Tokenizers</p>
+              </div>
+            </li>
+            <li class="tg-c" style="--tk:#FFE2BF" tabindex="0">
+              <span class="tg-dots" aria-hidden="true"></span>
+              <span class="tg-pattern" aria-hidden="true">
+                <svg viewBox="0 0 240 240"><circle cx="72" cy="80" r="16" fill="#1a1a1a" opacity="0.18"/><circle cx="168" cy="80" r="16" fill="#1a1a1a" opacity="0.18"/><circle cx="120" cy="166" r="20" fill="#1a1a1a" opacity="0.18"/><path d="M84 90L156 90M78 96L110 150M162 96L130 150" stroke="#1a1a1a" stroke-width="2" opacity="0.26"/></svg>
+              </span>
+              <span class="tg-n">04</span>
+              <span class="tg-v" aria-hidden="true">AI Agents</span>
+              <div class="tg-cap">
+                <span class="tg-chip">Track 04 &middot; Autonomous</span>
+                <h4>Multi-Agent Workflows</h4>
+                <p class="tg-eg"><span>e.g.</span> NexusDesk LangGraph IT Service Desk with local Ollama</p>
+                <p class="tg-u"><b>Core stack</b>LangGraph, LangChain, Ollama, Vector Stores, Flask</p>
+              </div>
+            </li>
+            <li class="tg-c" style="--tk:#D6F0E0" tabindex="0">
+              <span class="tg-dots" aria-hidden="true"></span>
+              <span class="tg-pattern" aria-hidden="true">
+                <svg viewBox="0 0 240 240"><polygon points="120,38 202,86 202,154 120,202 38,154 38,86" fill="none" stroke="#1a1a1a" stroke-width="2" opacity="0.24"/><polygon points="120,72 170,101 170,139 120,168 70,139 70,101" fill="#1a1a1a" opacity="0.12"/></svg>
+              </span>
+              <span class="tg-n">05</span>
+              <span class="tg-v" aria-hidden="true">SaaS &amp; Cloud</span>
+              <div class="tg-cap">
+                <span class="tg-chip">Track 05 &middot; Full-Stack</span>
+                <h4>SaaS &amp; Live Platforms</h4>
+                <p class="tg-eg"><span>e.g.</span> WhatsApp CRM (Next.js 16 + Meta API) &amp; Live Jewellery Store</p>
+                <p class="tg-u"><b>Core stack</b>Next.js 16, TypeScript, Supabase, Render, Webhooks</p>
+              </div>
+            </li>
+          </ol>
 
-        <!-- Box 02 -->
-        <div class="skill-box crosshair">
-          <div class="skill-box-head">
-            <span class="skill-box-title">AI &amp; DATA ANALYTICS</span>
-            <span class="skill-box-num">02</span>
-          </div>
-          <div class="skill-chips">
-            <span class="chip">NUMPY</span>
-            <span class="chip">PANDAS</span>
-            <span class="chip">EXPLORATORY DATA ANALYSIS</span>
-            <span class="chip">DATA CLEANING</span>
-            <span class="chip">OUTLIER DETECTION</span>
-            <span class="chip">CORRELATION ANALYSIS</span>
-          </div>
-        </div>
+          <!-- Three Core Pillars with Always-Visible Live Interactive Motion Canvases -->
+          <div class="pillars-container">
 
-        <!-- Box 03 -->
-        <div class="skill-box crosshair">
-          <div class="skill-box-head">
-            <span class="skill-box-title">MACHINE LEARNING</span>
-            <span class="skill-box-num">03</span>
-          </div>
-          <div class="skill-chips">
-            <span class="chip">SCIKIT-LEARN</span>
-            <span class="chip">LINEAR REGRESSION</span>
-            <span class="chip">LOGISTIC REGRESSION</span>
-            <span class="chip">DECISION TREES</span>
-            <span class="chip">FEATURE ENGINEERING</span>
-            <span class="chip">MODEL EVALUATION</span>
-          </div>
-        </div>
+            <!-- Pillar #01: Radial Rays Singularity Canvas -->
+            <div class="pillar-row card-ink shadow-ink">
+              <div class="pillar-visual-col">
+                <span class="canvas-pill"><i></i>LIVE &middot; RADIAL VECTORS</span>
+                <canvas id="radialRayCanvas" class="pillar-canvas" aria-label="Generative radial rays canvas"></canvas>
+              </div>
+              <div class="pillar-info-col">
+                <span class="card-kicker lav">#01 &middot; Machine Learning</span>
+                <h3 class="pillar-title-large">Machine Learning &amp; <em>Pipelines</em></h3>
+                <p class="pillar-paragraph">
+                  End-to-end predictive systems engineered with mathematical rigor. Automated feature extraction, distribution-aware outlier filtering, custom encodings, and robust baseline benchmarking with Scikit-learn, NumPy, and Pandas.
+                </p>
+                <div class="pillar-chips">
+                  <span class="chip-pill">Feature Engineering</span>
+                  <span class="chip-pill">Outlier Filtering</span>
+                  <span class="chip-pill">XGBoost &amp; Ensembles</span>
+                  <span class="chip-pill">FastAPI Deploy</span>
+                </div>
+              </div>
+            </div>
 
-        <!-- Box 04 -->
-        <div class="skill-box crosshair">
-          <div class="skill-box-head">
-            <span class="skill-box-title">DEEP LEARNING &amp; VISION</span>
-            <span class="skill-box-num">04</span>
-          </div>
-          <div class="skill-chips">
-            <span class="chip">CONVOLUTIONAL NEURAL NETWORKS</span>
-            <span class="chip">OPENCV</span>
-            <span class="chip">IMAGE PREPROCESSING</span>
-            <span class="chip">TRANSFER LEARNING</span>
-            <span class="chip">PYTORCH / TENSORFLOW BASICS</span>
-          </div>
-        </div>
+            <!-- Pillar #02: Topographic Wave Canvas -->
+            <div class="pillar-row reverse card-ink shadow-ink">
+              <div class="pillar-visual-col">
+                <span class="canvas-pill pink"><i></i>LIVE &middot; TOPO CONTOURS</span>
+                <canvas id="topoWaveCanvas" class="pillar-canvas" aria-label="Generative topographic wave canvas"></canvas>
+              </div>
+              <div class="pillar-info-col">
+                <span class="card-kicker pink">#02 &middot; Deep Learning</span>
+                <h3 class="pillar-title-large">Computer Vision &amp; <em>Deep Learning</em></h3>
+                <p class="pillar-paragraph">
+                  High-stakes medical imagery classification and spatial feature extraction. Convolutional architectures, transfer learning baselines, and contrast normalization pipelines (CLAHE, circular masks) delivering reliable clinical screening metrics.
+                </p>
+                <div class="pillar-chips">
+                  <span class="chip-pill">CNNs &amp; Attention</span>
+                  <span class="chip-pill">CLAHE Filtering</span>
+                  <span class="chip-pill">OpenCV Pipelines</span>
+                  <span class="chip-pill">Medical Screening</span>
+                </div>
+              </div>
+            </div>
 
-        <!-- Box 05 -->
-        <div class="skill-box crosshair">
-          <div class="skill-box-head">
-            <span class="skill-box-title">NLP &amp; VISUALIZATION</span>
-            <span class="skill-box-num">05</span>
-          </div>
-          <div class="skill-chips">
-            <span class="chip">NATURAL LANGUAGE PROCESSING</span>
-            <span class="chip">TF-IDF</span>
-            <span class="chip">SENTIMENT ANALYSIS</span>
-            <span class="chip">MATPLOTLIB</span>
-            <span class="chip">SEABORN</span>
-            <span class="chip">POWER BI</span>
-          </div>
-        </div>
+            <!-- Pillar #03: Interactive 2D Natural Language & Signal Spectrogram Canvas -->
+            <div class="pillar-row card-ink shadow-ink">
+              <div class="pillar-visual-col">
+                <span class="canvas-pill mint"><i></i>INTERACTIVE &middot; MOVE CURSOR</span>
+                <canvas id="matrixMapCanvas" class="pillar-canvas interactive-canvas" aria-label="Interactive NLP signal wave spectrogram"></canvas>
+              </div>
+              <div class="pillar-info-col">
+                <span class="card-kicker mint">#03 &middot; NLP &amp; Voice</span>
+                <h3 class="pillar-title-large">Natural Language &amp; <em>Signal</em></h3>
+                <p class="pillar-paragraph">
+                  Converting unstructured human text and sentiment into quantifiable feature vectors. Hover across the spectrogram to inspect live harmonic resonance, tokenization frequency shifts, and TF-IDF polarity scoring.
+                </p>
+                <div class="pillar-chips">
+                  <span class="chip-pill">TF-IDF Vectorization</span>
+                  <span class="chip-pill">Sentiment Polarity</span>
+                  <span class="chip-pill">N-Gram Extraction</span>
+                  <span class="chip-pill">Stylometry</span>
+                </div>
+              </div>
+            </div>
 
-        <!-- Box 06 -->
-        <div class="skill-box crosshair">
-          <div class="skill-box-head">
-            <span class="skill-box-title">ENGINEERING &amp; MATHEMATICS</span>
-            <span class="skill-box-num">06</span>
           </div>
-          <div class="skill-chips">
-            <span class="chip">GIT &amp; GITHUB</span>
-            <span class="chip">LINEAR ALGEBRA</span>
-            <span class="chip">PROBABILITY &amp; STATISTICS</span>
-            <span class="chip">MULTIVARIABLE CALCULUS</span>
-            <span class="chip">FASTAPI / REST APIS</span>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Areas of Expertise Banner (Christen Dijoux exact design) -->
-      <div class="expertise-wrap">
-        <div class="expertise-label">AREAS OF EXPERTISE</div>
-        <div class="expertise-text">
-          Artificial Intelligence &amp; Applied AI / Machine Learning &amp; Predictive Modeling / Deep Learning &amp; Computer Vision / Natural Language Processing &amp; Text Mining / Exploratory Data Analysis &amp; Feature Pipelines / Statistical Inference &amp; Linear Algebra /
-        </div>
+        </article>
       </div>
     </section>
 
     <!-- ==========================================================================
-         PROFESSIONAL EXPERIENCE & EDUCATION (Christen Dijoux exact structure)
+         SIGNATURE CROSSED MARQUEE RIBBONS + SPINNING WAVEFORM BADGE
+         (Directly inspired by hackos.scaler.com/wispr/!)
          ========================================================================== -->
-    <section id="experience" class="section">
-      <div class="exp-head">
-        <h2 class="section-headline" style="margin-bottom: 0;">
-          PROFESSIONAL EXPERIENCE
-        </h2>
-        <div class="exp-count">PATH</div>
-      </div>
-
-      <div class="experience-list">
-
-        <!-- Exp #1 -->
-        <div class="exp-row crosshair">
-          <div class="exp-col-date">
-            <span>#1 · 2024 - PRESENT</span>
-          </div>
-          <div class="exp-col-role">
-            <h3 class="exp-role-title">Postgraduate AI &amp; Data Analytics Specialist</h3>
-            <span class="exp-role-company">GM UNIVERSITY &amp; APPLIED LABS</span>
-          </div>
-          <div class="exp-col-desc">
-            <p>
-              Leading graduate research in applied machine learning, computer vision for medical fundus imagery, and multi-dimensional analytics. Architecting end-to-end data pipelines, custom preprocessing modules, and model evaluation benchmarks.
-            </p>
-            <div class="exp-tags">
-              <span class="chip">Applied Machine Learning</span>
-              <span class="chip">Deep Learning CNNs</span>
-              <span class="chip">Exploratory Data Analysis</span>
-              <span class="chip">Statistical Validation</span>
-              <span class="chip">FastAPI Services</span>
-            </div>
+    <section class="why why-strips" aria-label="Highlights">
+      <div class="why-stage" aria-hidden="true">
+        <div class="why-rb rb1">
+          <div class="why-tr">
+            <span>Applied AI &amp; ML</span><i></i><span>10+ Engineered Systems</span><i></i><span>Medical Computer Vision</span><i></i><span>LangGraph Multi-Agent</span><i></i><span>Live Cloud Deployments</span><i></i><span>MCA &middot; Davangere</span><i></i>
+            <span>Applied AI &amp; ML</span><i></i><span>10+ Engineered Systems</span><i></i><span>Medical Computer Vision</span><i></i><span>LangGraph Multi-Agent</span><i></i><span>Live Cloud Deployments</span><i></i><span>MCA &middot; Davangere</span><i></i>
           </div>
         </div>
-
-        <!-- Exp #2 -->
-        <div class="exp-row crosshair">
-          <div class="exp-col-date">
-            <span>#2 · 2023 - 2024</span>
-          </div>
-          <div class="exp-col-role">
-            <h3 class="exp-role-title">Machine Learning Project Lead</h3>
-            <span class="exp-role-company">ACADEMIC &amp; INDEPENDENT PIPELINES</span>
-          </div>
-          <div class="exp-col-desc">
-            <p>
-              Engineered real-world machine learning systems including a Bengaluru real estate valuation engine handling extreme real-world noise, high-cardinality location encodings, and NLP review sentiment classifiers.
-            </p>
-            <div class="exp-tags">
-              <span class="chip">Feature Engineering</span>
-              <span class="chip">Outlier Removal</span>
-              <span class="chip">TF-IDF Vectorization</span>
-              <span class="chip">Linear Regression</span>
-              <span class="chip">Power BI Analytics</span>
-            </div>
+        <div class="why-rb rb2">
+          <div class="why-tr">
+            <span>Analyze &middot; Model &middot; Deploy</span><i></i><span>Ploppy 3D Co-Pilot Online</span><i></i><span>PyTorch &amp; Scikit-Learn</span><i></i><span>FastAPI &amp; Next.js 16</span><i></i><span>Open to Collaborations</span><i></i>
+            <span>Analyze &middot; Model &middot; Deploy</span><i></i><span>Ploppy 3D Co-Pilot Online</span><i></i><span>PyTorch &amp; Scikit-Learn</span><i></i><span>FastAPI &amp; Next.js 16</span><i></i><span>Open to Collaborations</span><i></i>
           </div>
         </div>
-
-      </div>
-
-      <!-- Education Subsection -->
-      <div class="edu-wrap">
-        <div class="edu-label">EDUCATION</div>
-        <div class="edu-grid">
-          <div class="edu-card crosshair">
-            <div class="edu-year">2024 - 2026</div>
-            <h4 class="edu-title">Master of Computer Applications (MCA)</h4>
-            <div class="edu-institution">GM University, Davangere</div>
-            <div class="edu-focus">Specialization in AI &amp; Data Analytics · Statistical Modeling</div>
-          </div>
-
-          <div class="edu-card crosshair">
-            <div class="edu-year">2021 - 2024</div>
-            <h4 class="edu-title">Bachelor of Computer Applications (BCA)</h4>
-            <div class="edu-institution">Davangere University</div>
-            <div class="edu-focus">Computer Science, Discrete Mathematics, Data Structures &amp; Java</div>
-          </div>
-
-          <div class="edu-card crosshair">
-            <div class="edu-year">2024 - 2026</div>
-            <h4 class="edu-title">Applied AI &amp; Deep Learning Research</h4>
-            <div class="edu-institution">Independent Engineering Repositories</div>
-            <div class="edu-focus">Computer Vision, Medical Image Classification, NLP Text Mining</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Impact & Results Grid -->
-      <div class="impact-section-wrap">
-        <div class="impact-head">
-          <h3 class="impact-title">IMPACT &amp; RESULTS</h3>
-          <span class="impact-sub">RESULTS</span>
-        </div>
-
-        <div class="impact-grid">
-          <div class="impact-item crosshair">
-            <div class="impact-num">01</div>
-            <div class="impact-desc">End-to-end real estate valuation pipeline with custom outlier removal and high-cardinality location encoding.</div>
-          </div>
-          <div class="impact-item crosshair">
-            <div class="impact-num">02</div>
-            <div class="impact-desc">Medical computer vision model evaluating retinal fundus imagery for Diabetic Retinopathy stages.</div>
-          </div>
-          <div class="impact-item crosshair">
-            <div class="impact-num">03</div>
-            <div class="impact-desc">Unstructured text analytics engine classifying customer sentiment and polarity signals.</div>
-          </div>
-          <div class="impact-item crosshair">
-            <div class="impact-num">04</div>
-            <div class="impact-desc">Analytical dashboard (InsightAI) translating multi-dimensional datasets into intuitive visual intelligence.</div>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ==========================================================================
-         SECTION 02: NEURAL AGENT · MEET PLOPPY (Exact Match with Reference Image)
-         ========================================================================== -->
-    <section id="ploppy" class="section ploppy-section">
-      <div class="section-tag">
-        <span>|</span> [ 02 / 05 ] · AI AGENT &amp; CO-PILOT
-      </div>
-      <h2 class="section-headline">
-        MEET PLOPPY.<br>
-        <em>AUTONOMOUS CO-PILOT.</em>
-      </h2>
-      <!-- Top Curved Grid Glow Card (Exact match with reference image) -->
-      <div class="ploppy-glow-card crosshair">
-        <div class="ploppy-glow-grid"></div>
-        <div class="ploppy-badge-tag" style="justify-content: center; margin-bottom: 12px;">
-          <span class="status-dot"></span> [ NEURAL AGENT ENGINE · AUTONOMOUS LABS ]
-        </div>
-        <h3>ENGINEERING INTELLIGENCE<br>&amp; AUTONOMOUS SYSTEMS.</h3>
-        <p>
-          We design and build machine learning models, autonomous agent workflows, and production-grade intelligent software for teams that care about real-world performance. Based in Davangere, Karnataka, collaborating with researchers and teams globally.
-        </p>
-        <div>
-          <a class="btn-pill-blue" href="#contact">Launch a project ↗</a>
-        </div>
-      </div>
-
-      <!-- Central Connector Emblem with Wave Logo (From reference image) -->
-      <div class="ploppy-connector">
-        <div class="ploppy-connector-badge" title="Neural Agent Core">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9v-2h2v2zm0-4H9V7h2v5zm4 4h-2v-2h2v2zm0-4h-2V7h2v5z" fill="currentColor"/>
+        <div class="why-badge">
+          <svg viewBox="0 0 124 124" aria-hidden="true">
+            <defs><path id="badgeCircle" d="M62,62 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+            <text><textPath href="#badgeCircle" startOffset="0%" textLength="282">PREETHAM &bull; AI LAB &bull; BUILD &bull; SHIP &bull;</textPath></text>
           </svg>
-        </div>
-      </div>
-
-      <!-- "We're Ploppy & Preetham. Pleased to meet you." (Exact layout from user photo) -->
-      <div class="meet-ploppy-grid">
-        <div class="ploppy-intro-col">
-          <div class="ploppy-badge-tag">
-            <span class="status-dot"></span> [ INTERACTIVE AI CO-PILOT · ACTIVE GAZE ]
-          </div>
-          <h2 class="phunk-headline">
-            We’re <span class="cyan-glow-text">Ploppy &amp; Preetham.</span><br>
-            Pleased to meet you.
-          </h2>
-          <p class="ploppy-intro-p">
-            Ploppy is an interactive autonomous AI agent co-pilot engineered to assist and showcase Preetham’s research in Machine Learning, Computer Vision, and Real-Time Data Pipelines. Powered by LangGraph, LangChain, and high-performance neural workflows, it transforms complex data problem spaces into evaluated, production-ready systems.
-          </p>
-          <p class="ploppy-intro-p">
-            If you're looking for a forward-thinking engineer to build predictive models, multi-agent frameworks, medical computer vision pipelines, or full-stack SaaS tools that stand out from the crowd, then you're exactly where you need to be.
-          </p>
-          <div class="ploppy-actions-row">
-            <a class="btn-pill-blue" href="mailto:preetamvr962002@gmail.com?subject=Collaboration%20Inquiry%20from%20Portfolio">Hire Preetham ↗</a>
-            <button class="btn-ghost" id="talkWithPloppyBtn" style="padding: 10px 22px;">Talk with Ploppy 💬</button>
-          </div>
-        </div>
-
-        <!-- 3D Interactive Robot Viewport (Mouse-following head & blinking pixel eyes) -->
-        <div class="ploppy-robot-viewport" id="robotViewport">
-          <div class="ploppy-status-hud">
-            <span><i class="ploppy-hud-dot"></i>AGENT: PLOPPY v2.5</span>
-            <span>GAZE: TRACKING MOUSE</span>
-            <span>LATENCY: 14ms</span>
-          </div>
-
-          <!-- Canvas where the 3D Robot Doll is rendered -->
-          <canvas id="ploppyRobotCanvas" class="ploppy-robot-canvas"></canvas>
-
-          <!-- 3D Perspective Grid Floor -->
-          <div class="ploppy-grid-floor"></div>
-
-          <!-- Interactive Speech Bubble -->
-          <div class="ploppy-speech-bubble" id="ploppySpeechBubble">
-            ✦ <span class="highlight">Ploppy:</span> "Tracking cursor coordinates... Neural pipelines running at 100%! Click me to test diagnostics."
-          </div>
-        </div>
-      </div>
-
-      <!-- Laser-Focused Banner (Exact from user photo) -->
-      <div class="laser-banner-wrap">
-        <h2 class="laser-headline">
-          <span class="cyan-glow-text">Laser-focused</span> on 3<br>
-          key aspects of intelligence.
-        </h2>
-        <div class="laser-subhead">
-          01 · PREDICTIVE ML &amp; DATA PIPELINES &nbsp;·&nbsp; 02 · AUTONOMOUS AGENTS &amp; NLP &nbsp;·&nbsp; 03 · MEDICAL COMPUTER VISION
+          <span class="wf"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
       </div>
     </section>
 
     <!-- ==========================================================================
-         SECTION 03: SELECTED PROJECTS (03 / 05 · WORK)
+         SECTION 03: MEET PLOPPY — 3D INTERACTIVE AI CO-PILOT (KEPT ROBOT + EMOJI!)
          ========================================================================== -->
-    <section id="work" class="section">
-      <div class="section-tag">
-        <span>|</span> [ 03 / 05 ] · SELECTED WORK
+    <section id="ploppy" class="ts">
+      <div class="wrap">
+        <article class="turn">
+          <div class="gut">
+            <span class="eb">03 / Interactive AI Agent</span>
+            <div class="gut-in">
+              <span class="t">00:37</span>
+              <span class="spk"><span class="av av-bot">🤖</span>Ploppy AI</span>
+            </div>
+            <span class="tag f" style="--r:3deg">Gaze tracking</span>
+          </div>
+
+          <!-- Top Dark Emerald Glow Hero Banner (Merged Wispr + Ploppy) -->
+          <div class="ploppy-glow-card">
+            <div class="ploppy-glow-grid" aria-hidden="true"></div>
+            <span class="card-kicker lav-dark"><span class="status-dot-mint"></span>Neural Agent Engine &middot; Autonomous Labs</span>
+            <h3>Engineering intelligence &amp; <em>autonomous systems.</em></h3>
+            <p>
+              Designing machine learning models, multi-agent LangGraph workflows, and production-grade intelligent apps for teams that care about real performance. Based in Davangere, collaborating globally.
+            </p>
+            <a class="wf-btn" href="#contact">Launch a project <span class="arr">&rarr;</span></a>
+          </div>
+
+          <!-- Connector Badge -->
+          <div class="ploppy-connector" aria-hidden="true">
+            <div class="ploppy-connector-badge">🤖</div>
+          </div>
+
+          <!-- Split Layout: Intro + Interactive 3D Robot Viewport -->
+          <div class="meet-ploppy-grid">
+            <div class="ploppy-intro-col">
+              <span class="card-kicker mint">Interactive Co-Pilot &middot; Active Gaze</span>
+              <h2 class="phunk-headline">
+                We&rsquo;re <em>Ploppy &amp; Preetham.</em><br>Pleased to meet you.
+              </h2>
+              <p class="ploppy-intro-p">
+                Ploppy is an interactive autonomous AI co-pilot engineered to showcase Preetham&rsquo;s research in Machine Learning, Computer Vision, and Real-Time Data Pipelines. Powered by LangGraph, LangChain, and structured knowledge workflows.
+              </p>
+              <p class="ploppy-intro-p">
+                If you&rsquo;re looking for a forward-thinking engineer to build predictive models, multi-agent frameworks, medical vision pipelines, or full-stack SaaS products that stand out — let&rsquo;s talk!
+              </p>
+              <div class="ploppy-actions-row">
+                <a class="btn btn-blue" href="mailto:preetamvr962002@gmail.com?subject=Collaboration%20Inquiry%20from%20Portfolio">Hire Preetham <span class="arr">&rarr;</span></a>
+                <button class="btn btn-lav" id="talkWithPloppyBtn" type="button">Talk with Ploppy 💬</button>
+              </div>
+            </div>
+
+            <!-- 3D Interactive Robot Viewport (Mouse-following head & blinking pixel eyes!) -->
+            <div class="ploppy-robot-viewport" id="robotViewport">
+              <div class="ploppy-status-hud">
+                <span><i class="ploppy-hud-dot"></i>AGENT: PLOPPY v2.5</span>
+                <span>GAZE: TRACKING</span>
+                <span>14ms</span>
+              </div>
+
+              <canvas id="ploppyRobotCanvas" class="ploppy-robot-canvas" aria-label="Interactive 3D Ploppy robot tracking cursor"></canvas>
+
+              <div class="ploppy-grid-floor" aria-hidden="true"></div>
+
+              <div class="ploppy-speech-bubble" id="ploppySpeechBubble">
+                ✦ <span class="highlight">Ploppy:</span> &ldquo;Tracking cursor coordinates... Neural pipelines running at 100%! Click me to run diagnostics.&rdquo;
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
+    </section>
 
-      <div class="projects-layout">
-        <!-- Sticky Sidebar with Filter Navigation -->
-        <div class="projects-sticky">
-          <h2 class="section-headline">
-            SELECTED<br>
-            PROJECTS
-          </h2>
-          <p style="font-size: 14px; color: var(--paper-muted); line-height: 1.6; margin-bottom: 20px;">
-            A curated showcase of real-world machine learning systems, multi-agent AI frameworks, computer vision screening models, and live deployed applications.
-          </p>
-
-          <!-- Dynamic Category Filters -->
-          <div class="projects-filters">
-            <button class="filter-btn active" data-filter="all">
-              <span>[ 00 ] · ALL PROJECTS</span>
-              <span>10</span>
-            </button>
-            <button class="filter-btn" data-filter="ml">
-              <span>[ 01 ] · APPLIED ML &amp; DATA</span>
-              <span>03</span>
-            </button>
-            <button class="filter-btn" data-filter="agents">
-              <span>[ 02 ] · AGENTS &amp; NLP</span>
-              <span>03</span>
-            </button>
-            <button class="filter-btn" data-filter="vision">
-              <span>[ 03 ] · COMPUTER VISION</span>
-              <span>02</span>
-            </button>
-            <button class="filter-btn" data-filter="saas">
-              <span>[ 04 ] · SAAS &amp; PLATFORMS</span>
-              <span>03</span>
-            </button>
+    <!-- ==========================================================================
+         SECTION 04: SELECTED PROJECTS (10 Neo-Brutalist Memo Cards + Filters!)
+         ========================================================================== -->
+    <section id="work" class="ts">
+      <div class="wrap">
+        <article class="turn">
+          <div class="gut">
+            <span class="eb">04 / Selected Work</span>
+            <div class="gut-in">
+              <span class="t">00:43</span>
+              <span class="spk"><span class="av av-p">PV</span>Preetham V R</span>
+            </div>
+            <span class="tag f orange-tag" style="--r:-2deg">10 builds &middot; 2 live</span>
           </div>
 
-          <div class="projects-controls">
-            <a class="btn-ghost" href="https://github.com/preetamvr1595?tab=repositories" target="_blank" rel="noreferrer" style="width: 100%; text-align: center;">
-              EXPLORE ALL REPOSITORIES ON GITHUB ↗
-            </a>
+          <div class="body center-head">
+            <h2 class="say">Build something real. <em>Ship it live.</em></h2>
+            <p class="th-sub">A curated archive of machine learning pipelines, multi-agent systems, computer vision screening models, and deployed cloud products.</p>
           </div>
-        </div>
 
-        <div class="projects-stream" id="projectsStream">
-
-          <!-- Project 01: F1 Race Predictor (Live Deployment!) -->
-          <article class="project-slide crosshair" data-category="ml">
-            <div class="project-top-row">
-              <span>01 / 10 · APPLIED MACHINE LEARNING</span>
-              <span class="live-pill">LIVE CLOUD SERVICE</span>
+          <!-- Horizontal Filter Pills + GitHub Link -->
+          <div class="projects-toolbar">
+            <div class="projects-filters" role="tablist" aria-label="Filter projects">
+              <button class="filter-btn active" type="button" data-filter="all">All Projects <b>10</b></button>
+              <button class="filter-btn" type="button" data-filter="ml">Applied ML <b>02</b></button>
+              <button class="filter-btn" type="button" data-filter="agents">Agents &amp; NLP <b>03</b></button>
+              <button class="filter-btn" type="button" data-filter="vision">Computer Vision <b>02</b></button>
+              <button class="filter-btn" type="button" data-filter="saas">SaaS &amp; Web <b>03</b></button>
             </div>
+            <a class="btn btn-line sm" href="https://github.com/preetamvr1595?tab=repositories" target="_blank" rel="noreferrer">All GitHub repos &nearr;</a>
+          </div>
 
-            <div class="project-screen-mock">
-              <div class="screen-content">
-                <div class="screen-badge">F1 PREDICTOR v3.2 · FASTF1 STREAMING API</div>
-                <div class="screen-title">Formula 1 Race Predictor</div>
-                <div class="screen-subtitle">REAL-TIME TELEMETRY · DEGRADATION VECTORS · PODIUM INFERENCE</div>
-                <div class="screen-bars">
-                  <span style="height: 92%; background: #00f5d4;"></span>
-                  <span style="height: 78%; background: #00d2ff;"></span>
-                  <span style="height: 64%;"></span>
-                  <span style="height: 88%;"></span>
-                  <span style="height: 45%;"></span>
-                  <span style="height: 96%; background: #00f5d4;"></span>
-                  <span style="height: 70%;"></span>
-                  <span style="height: 85%;"></span>
+          <!-- 2-Column Neo-Brutalist Project Cards (Inspired by Wispr .memo + .gc.rs!) -->
+          <div class="projects-grid" id="projectsStream">
+
+            <!-- Project 01: F1 Race Predictor (LIVE) -->
+            <article class="project-slide memo-card tone-mint" data-category="ml">
+              <div class="proj-visual">
+                <div class="proj-top">
+                  <span class="proj-num">01 / 10 &middot; Applied ML</span>
+                  <span class="live-pill"><i></i>LIVE ON RENDER</span>
                 </div>
-                <div class="screen-ascii-status">
-                  <span>[INFERENCE: 14ms]</span>
-                  <span>[STREAM: LIVE API]</span>
-                  <span>[DEPLOY: RENDER PROD]</span>
+                <div class="proj-screen">
+                  <div class="screen-badge">F1 PREDICTOR v3.2 &middot; FASTF1 STREAMING</div>
+                  <div class="screen-title">Formula 1 Race Predictor</div>
+                  <div class="screen-bars" aria-hidden="true">
+                    <span style="height:92%"></span><span style="height:78%"></span><span style="height:64%"></span><span style="height:88%"></span><span style="height:45%"></span><span style="height:96%"></span><span style="height:70%"></span><span style="height:85%"></span>
+                  </div>
+                  <div class="screen-meta"><span>INF: 14ms</span><span>XGBOOST</span><span>LIVE API</span></div>
                 </div>
               </div>
-            </div>
-
-            <div class="project-details-row">
-              <div>
-                <h3 class="project-title">F1 Race Predictor — Live API &amp; Telemetry Pipeline</h3>
-                <p class="project-desc">
-                  An end-to-end real-time machine learning pipeline that ingests live Formula 1 session telemetry, extracts dynamic lap pace slopes and tire degradation models, and outputs real-time win/podium probabilities through high-performance gradient-boosted ensembles.
-                </p>
+              <div class="proj-body">
+                <h3 class="project-title">F1 Race Predictor &mdash; Live API &amp; Telemetry Pipeline</h3>
+                <p class="project-desc">Real-time ML pipeline ingesting Formula 1 session telemetry, extracting lap pace slopes and tire degradation vectors, and outputting live podium probabilities.</p>
                 <div class="project-tags">
-                  <span class="chip">PYTHON</span>
-                  <span class="chip">FASTF1 API</span>
-                  <span class="chip">SCIKIT-LEARN</span>
-                  <span class="chip">XGBOOST</span>
-                  <span class="chip">DOCKER</span>
-                  <span class="chip">RENDER</span>
+                  <span class="chip-pill">Python</span><span class="chip-pill">FastF1</span><span class="chip-pill">XGBoost</span><span class="chip-pill">Docker</span><span class="chip-pill">Render</span>
+                </div>
+                <div class="project-actions">
+                  <a class="btn btn-blue sm" href="https://f1-race-predictor-live-api-data-pipeline.onrender.com" target="_blank" rel="noreferrer">Live App &nearr;</a>
+                  <button class="btn btn-lav sm open-modal-btn" type="button" data-project-index="0">Case Study</button>
+                  <a class="btn btn-line sm" href="https://github.com/preetamvr1595/F1-Race-Predictor-Live-API-Data-Pipeline" target="_blank" rel="noreferrer">Code &nearr;</a>
                 </div>
               </div>
-              <div class="project-actions">
-                <a class="btn-solid btn-live-accent" href="https://f1-race-predictor-live-api-data-pipeline.onrender.com" target="_blank" rel="noreferrer">
-                  LAUNCH LIVE APP ↗
-                </a>
-                <button class="btn-solid open-modal-btn" data-project-index="0">CASE STUDY</button>
-                <a class="btn-ghost" href="https://github.com/preetamvr1595/F1-Race-Predictor-Live-API-Data-Pipeline" target="_blank" rel="noreferrer">VIEW CODE ↗</a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 02: NexusDesk AI IT Service Desk -->
-          <article class="project-slide crosshair" data-category="agents">
-            <div class="project-top-row">
-              <span>02 / 10 · AUTONOMOUS AI AGENTS</span>
-              <span class="live-pill">LANGGRAPH MESH</span>
-            </div>
-
-            <div class="project-screen-mock">
-              <div class="screen-content">
-                <div class="screen-badge">NEXUSDESK · MULTI-AGENT STATE GRAPH</div>
-                <div class="screen-title">NexusDesk AI IT Service</div>
-                <div class="screen-subtitle">LANGGRAPH · OLLAMA LOCAL INFERENCE · TRIAGE &amp; RESOLUTION</div>
-                <div class="screen-bars">
-                  <span style="height: 70%;"></span>
-                  <span style="height: 85%;"></span>
-                  <span style="height: 50%;"></span>
-                  <span style="height: 95%;"></span>
-                  <span style="height: 80%;"></span>
-                  <span style="height: 60%;"></span>
-                  <span style="height: 90%;"></span>
+            <!-- Project 02: NexusDesk -->
+            <article class="project-slide memo-card tone-lav" data-category="agents">
+              <div class="proj-visual">
+                <div class="proj-top">
+                  <span class="proj-num">02 / 10 &middot; Multi-Agent AI</span>
+                  <span class="proj-tag-pill">LANGGRAPH</span>
                 </div>
-                <div class="screen-ascii-status">
-                  <span>[AGENT: ROUTER -> RESOLVER]</span>
-                  <span>[STATE: ACTIVE GRAPH]</span>
-                  <span>[PRIVACY: LOCAL OLLAMA]</span>
+                <div class="proj-screen">
+                  <div class="screen-badge">NEXUSDESK &middot; STATE GRAPH MESH</div>
+                  <div class="screen-title">NexusDesk AI Service Desk</div>
+                  <div class="screen-bars" aria-hidden="true">
+                    <span style="height:70%"></span><span style="height:85%"></span><span style="height:50%"></span><span style="height:95%"></span><span style="height:80%"></span><span style="height:60%"></span><span style="height:90%"></span>
+                  </div>
+                  <div class="screen-meta"><span>ROUTER &rarr; RESOLVE</span><span>OLLAMA</span><span>LOCAL LLM</span></div>
                 </div>
               </div>
-            </div>
-
-            <div class="project-details-row">
-              <div>
-                <h3 class="project-title">NexusDesk — Multi-Agent AI IT Service Desk</h3>
-                <p class="project-desc">
-                  An enterprise-grade multi-agent autonomous IT Service Management system built with LangGraph, LangChain, and Flask. Routes incoming tickets, coordinates diagnostic agents, queries knowledge vector stores, and drafts automated technical resolutions.
-                </p>
+              <div class="proj-body">
+                <h3 class="project-title">NexusDesk &mdash; Multi-Agent AI IT Service Desk</h3>
+                <p class="project-desc">Autonomous IT Service Management system built with LangGraph, LangChain, and Flask. Routes tickets, runs diagnostics, and drafts resolutions locally via Ollama.</p>
                 <div class="project-tags">
-                  <span class="chip">LANGGRAPH</span>
-                  <span class="chip">LANGCHAIN</span>
-                  <span class="chip">MULTI-AGENT</span>
-                  <span class="chip">OLLAMA</span>
-                  <span class="chip">FLASK</span>
-                  <span class="chip">PYTHON</span>
+                  <span class="chip-pill">LangGraph</span><span class="chip-pill">LangChain</span><span class="chip-pill">Ollama</span><span class="chip-pill">Flask</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-blue sm open-modal-btn" type="button" data-project-index="1">Case Study</button>
+                  <a class="btn btn-line sm" href="https://github.com/preetamvr1595/NexusDesk-AI-IT-Service-Desk" target="_blank" rel="noreferrer">Code &nearr;</a>
                 </div>
               </div>
-              <div class="project-actions">
-                <button class="btn-solid open-modal-btn" data-project-index="1">CASE STUDY</button>
-                <a class="btn-ghost" href="https://github.com/preetamvr1595/NexusDesk-AI-IT-Service-Desk" target="_blank" rel="noreferrer">VIEW CODE ↗</a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 03: AI-Detection & Content Humanizer -->
-          <article class="project-slide crosshair" data-category="nlp">
-            <div class="project-top-row">
-              <span>03 / 10 · NATURAL LANGUAGE PROCESSING</span>
-              <span>ML &amp; STYLOMETRY · 2026</span>
-            </div>
-
-            <div class="project-screen-mock">
-              <div class="screen-content">
-                <div class="screen-badge">PERPLEXITY SCORE ENGINE · STYLISTIC REWRITER</div>
-                <div class="screen-title">AI Detection &amp; Humanizer</div>
-                <div class="screen-subtitle">BURSTINESS DISTRIBUTIONS · ENTROPY ANALYSIS · NATURAL REWRITE</div>
-                <div class="screen-bars">
-                  <span style="height: 60%;"></span>
-                  <span style="height: 85%;"></span>
-                  <span style="height: 40%;"></span>
-                  <span style="height: 90%;"></span>
-                  <span style="height: 75%;"></span>
-                  <span style="height: 65%;"></span>
-                  <span style="height: 80%;"></span>
+            <!-- Project 03: AI-Detection & Humanizer -->
+            <article class="project-slide memo-card tone-orange" data-category="agents">
+              <div class="proj-visual">
+                <div class="proj-top">
+                  <span class="proj-num">03 / 10 &middot; NLP &amp; Stylometry</span>
+                  <span class="proj-tag-pill">NLP ENGINE</span>
                 </div>
-                <div class="screen-ascii-status">
-                  <span>[PERPLEXITY: 89.4]</span>
-                  <span>[BURSTINESS: OPTIMIZED]</span>
-                  <span>[HUMAN SCORE: 98.2%]</span>
+                <div class="proj-screen">
+                  <div class="screen-badge">PERPLEXITY ENGINE &middot; REWRITER</div>
+                  <div class="screen-title">AI Detection &amp; Humanizer</div>
+                  <div class="screen-bars" aria-hidden="true">
+                    <span style="height:60%"></span><span style="height:85%"></span><span style="height:40%"></span><span style="height:90%"></span><span style="height:75%"></span><span style="height:65%"></span><span style="height:80%"></span>
+                  </div>
+                  <div class="screen-meta"><span>PERPLEX: 89.4</span><span>BURSTINESS</span><span>98.2%</span></div>
                 </div>
               </div>
-            </div>
-
-            <div class="project-details-row">
-              <div>
-                <h3 class="project-title">AI Detection &amp; Humanizer Platform</h3>
-                <p class="project-desc">
-                  Machine learning application analyzing text across perplexity curves and structural variance to reliably flag AI-generated content and rewrite syntactical rhythms into natural human prose.
-                </p>
+              <div class="proj-body">
+                <h3 class="project-title">AI Detection &amp; Content Humanizer Platform</h3>
+                <p class="project-desc">Analyzes text across perplexity curves and structural variance to reliably flag AI-generated prose and rewrite syntactical rhythms into natural human text.</p>
                 <div class="project-tags">
-                  <span class="chip">PYTHON</span>
-                  <span class="chip">NLP</span>
-                  <span class="chip">SCIKIT-LEARN</span>
-                  <span class="chip">STYLOMETRY</span>
-                  <span class="chip">FASTAPI</span>
+                  <span class="chip-pill">Python</span><span class="chip-pill">NLP</span><span class="chip-pill">Scikit-learn</span><span class="chip-pill">FastAPI</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-blue sm open-modal-btn" type="button" data-project-index="2">Case Study</button>
+                  <a class="btn btn-line sm" href="https://github.com/preetamvr1595/AI-Detection-Humanizer" target="_blank" rel="noreferrer">Code &nearr;</a>
                 </div>
               </div>
-              <div class="project-actions">
-                <button class="btn-solid open-modal-btn" data-project-index="2">CASE STUDY</button>
-                <a class="btn-ghost" href="https://github.com/preetamvr1595/AI-Detection-Humanizer" target="_blank" rel="noreferrer">VIEW CODE ↗</a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 04: Mental Health AI Companion -->
-          <article class="project-slide crosshair" data-category="agents">
-            <div class="project-top-row">
-              <span>04 / 10 · CONVERSATIONAL AI</span>
-              <span>EMOTION &amp; SENTIMENT · 2026</span>
-            </div>
-
-            <div class="project-screen-mock">
-              <div class="screen-content">
-                <div class="screen-badge">EMPATHY ENGINE · DISTRESS CLASSIFIER</div>
-                <div class="screen-title">Mental Health AI Companion</div>
-                <div class="screen-subtitle">AFFECTIVE DIALOGUE · VALIDATION PROTOCOLS · CRISIS TRIAGE</div>
-                <div class="screen-bars">
-                  <span style="height: 75%;"></span>
-                  <span style="height: 60%;"></span>
-                  <span style="height: 90%;"></span>
-                  <span style="height: 55%;"></span>
-                  <span style="height: 85%;"></span>
-                  <span style="height: 70%;"></span>
+            <!-- Project 04: Mental Health AI Companion -->
+            <article class="project-slide memo-card tone-pink" data-category="agents">
+              <div class="proj-visual">
+                <div class="proj-top">
+                  <span class="proj-num">04 / 10 &middot; Conversational AI</span>
+                  <span class="proj-tag-pill">EMPATHY AI</span>
                 </div>
-                <div class="screen-ascii-status">
-                  <span>[VALENCE: POSITIVE COMPASSION]</span>
-                  <span>[TRIAGE: REAL-TIME]</span>
-                  <span>[SAFETY: HOTLINE READY]</span>
+                <div class="proj-screen">
+                  <div class="screen-badge">AFFECTIVE DIALOGUE &middot; TRIAGE</div>
+                  <div class="screen-title">Mental Health Companion</div>
+                  <div class="screen-bars" aria-hidden="true">
+                    <span style="height:75%"></span><span style="height:60%"></span><span style="height:90%"></span><span style="height:55%"></span><span style="height:85%"></span><span style="height:70%"></span>
+                  </div>
+                  <div class="screen-meta"><span>VALENCE: WARM</span><span>REAL-TIME</span><span>SAFETY</span></div>
                 </div>
               </div>
-            </div>
-
-            <div class="project-details-row">
-              <div>
-                <h3 class="project-title">Mental Health AI — Empathetic Dialogue Engine</h3>
-                <p class="project-desc">
-                  Empathetic conversational AI overcoming rigid rule-based chatbot responses. Detects emotional distress and frustration in real-time dialogue to offer psychological validation and active listening support.
-                </p>
+              <div class="proj-body">
+                <h3 class="project-title">Mental Health AI &mdash; Empathetic Dialogue Engine</h3>
+                <p class="project-desc">Empathetic conversational AI detecting emotional distress and frustration in real time to offer active-listening support and safety triage protocols.</p>
                 <div class="project-tags">
-                  <span class="chip">TYPESCRIPT</span>
-                  <span class="chip">CONVERSATIONAL AI</span>
-                  <span class="chip">SENTIMENT ANALYSIS</span>
-                  <span class="chip">REST API</span>
+                  <span class="chip-pill">TypeScript</span><span class="chip-pill">Sentiment AI</span><span class="chip-pill">REST API</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-blue sm open-modal-btn" type="button" data-project-index="3">Case Study</button>
+                  <a class="btn btn-line sm" href="https://github.com/preetamvr1595/-Mental-Health-Chatbot" target="_blank" rel="noreferrer">Code &nearr;</a>
                 </div>
               </div>
-              <div class="project-actions">
-                <button class="btn-solid open-modal-btn" data-project-index="3">CASE STUDY</button>
-                <a class="btn-ghost" href="https://github.com/preetamvr1595/-Mental-Health-Chatbot" target="_blank" rel="noreferrer">VIEW CODE ↗</a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 05: Diabetic Retinopathy Vision -->
-          <article class="project-slide crosshair" data-category="vision">
-            <div class="project-top-row">
-              <span>05 / 10 · COMPUTER VISION &amp; DEEP LEARNING</span>
-              <span class="live-pill">HEALTHCARE AI</span>
-            </div>
-
-            <div class="project-screen-mock">
-              <div class="screen-content">
-                <div class="screen-badge">VISION CNN · RETINAL FUNDUS SCANNER</div>
-                <div class="screen-title">Diabetic Retinopathy Screening</div>
-                <div class="screen-subtitle">NOVEL CLAHE FILTER · ATTENTION SEGMENTATION · 5 SEVERITY STAGES</div>
-                <div class="screen-bars">
-                  <span style="height: 95%;"></span>
-                  <span style="height: 60%;"></span>
-                  <span style="height: 85%;"></span>
-                  <span style="height: 70%;"></span>
-                  <span style="height: 90%;"></span>
-                  <span style="height: 55%;"></span>
-                  <span style="height: 80%;"></span>
+            <!-- Project 05: Diabetic Retinopathy Vision -->
+            <article class="project-slide memo-card tone-blue" data-category="vision">
+              <div class="proj-visual">
+                <div class="proj-top">
+                  <span class="proj-num">05 / 10 &middot; Computer Vision</span>
+                  <span class="proj-tag-pill">HEALTHCARE AI</span>
                 </div>
-                <div class="screen-ascii-status">
-                  <span>[INPUT: CLAHE RGB]</span>
-                  <span>[CLASSES: 5 STAGES]</span>
-                  <span>[AUC: 0.94]</span>
+                <div class="proj-screen">
+                  <div class="screen-badge">VISION CNN &middot; FUNDUS SCANNER</div>
+                  <div class="screen-title">Diabetic Retinopathy</div>
+                  <div class="screen-bars" aria-hidden="true">
+                    <span style="height:95%"></span><span style="height:60%"></span><span style="height:85%"></span><span style="height:70%"></span><span style="height:90%"></span><span style="height:55%"></span><span style="height:80%"></span>
+                  </div>
+                  <div class="screen-meta"><span>CLAHE RGB</span><span>5 STAGES</span><span>AUC 0.94</span></div>
                 </div>
               </div>
-            </div>
-
-            <div class="project-details-row">
-              <div>
-                <h3 class="project-title">Diabetic Retinopathy — Medical Vision Screening</h3>
-                <p class="project-desc">
-                  Deep learning computer vision architecture tailored for medical screening, grading 5 clinical severity stages of diabetic retinopathy from retinal fundus imagery using novel CLAHE filtering and spatial attention mechanisms.
-                </p>
+              <div class="proj-body">
+                <h3 class="project-title">Diabetic Retinopathy &mdash; Medical Vision Screening</h3>
+                <p class="project-desc">Deep learning CNN architecture grading 5 clinical severity stages from retinal fundus imagery using novel CLAHE filtering and spatial attention masks.</p>
                 <div class="project-tags">
-                  <span class="chip">PYTORCH</span>
-                  <span class="chip">COMPUTER VISION</span>
-                  <span class="chip">CNN</span>
-                  <span class="chip">CLAHE FILTER</span>
-                  <span class="chip">OPENCV</span>
+                  <span class="chip-pill">PyTorch</span><span class="chip-pill">CNN</span><span class="chip-pill">CLAHE</span><span class="chip-pill">OpenCV</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-blue sm open-modal-btn" type="button" data-project-index="4">Case Study</button>
+                  <a class="btn btn-line sm" href="https://github.com/preetamvr1595/Diabetic-Retinopathy-Novel-Filter" target="_blank" rel="noreferrer">Code &nearr;</a>
                 </div>
               </div>
-              <div class="project-actions">
-                <button class="btn-solid open-modal-btn" data-project-index="4">CASE STUDY</button>
-                <a class="btn-ghost" href="https://github.com/preetamvr1595/Diabetic-Retinopathy-Novel-Filter" target="_blank" rel="noreferrer">VIEW CODE ↗</a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 06: InsightAI Analytics Platform -->
-          <article class="project-slide crosshair" data-category="saas">
-            <div class="project-top-row">
-              <span>06 / 10 · DATA ANALYTICS &amp; VISUALIZATION</span>
-              <span>DECISION INTELLIGENCE · 2026</span>
-            </div>
-
-            <div class="project-screen-mock">
-              <div class="screen-content">
-                <div class="screen-badge">INSIGHTAI v2.4 · AUTOMATED EDA ENGINE</div>
-                <div class="screen-title">InsightAI Analytics Platform</div>
-                <div class="screen-subtitle">DATA → AUTOMATED EDA → STATISTICAL REPORTING</div>
-                <div class="screen-bars">
-                  <span style="height: 45%;"></span>
-                  <span style="height: 75%;"></span>
-                  <span style="height: 35%;"></span>
-                  <span style="height: 90%;"></span>
-                  <span style="height: 60%;"></span>
-                  <span style="height: 80%;"></span>
-                  <span style="height: 50%;"></span>
-                  <span style="height: 95%;"></span>
-                  <span style="height: 70%;"></span>
-                  <span style="height: 85%;"></span>
+            <!-- Project 06: InsightAI Analytics -->
+            <article class="project-slide memo-card tone-ink" data-category="saas">
+              <div class="proj-visual">
+                <div class="proj-top">
+                  <span class="proj-num">06 / 10 &middot; Data Analytics</span>
+                  <span class="proj-tag-pill">AUTO EDA</span>
                 </div>
-                <div class="screen-ascii-status">
-                  <span>[STATUS: ONLINE]</span>
-                  <span>[VARIANCE: 0.042]</span>
-                  <span>[METRIC: R2=0.91]</span>
+                <div class="proj-screen">
+                  <div class="screen-badge">INSIGHTAI v2.4 &middot; REPORT ENGINE</div>
+                  <div class="screen-title">InsightAI Analytics</div>
+                  <div class="screen-bars" aria-hidden="true">
+                    <span style="height:45%"></span><span style="height:75%"></span><span style="height:35%"></span><span style="height:90%"></span><span style="height:60%"></span><span style="height:80%"></span><span style="height:95%"></span><span style="height:70%"></span>
+                  </div>
+                  <div class="screen-meta"><span>ONLINE</span><span>VAR 0.042</span><span>R2=0.91</span></div>
                 </div>
               </div>
-            </div>
-
-            <div class="project-details-row">
-              <div>
-                <h3 class="project-title">InsightAI — Enterprise Analytics &amp; Automated EDA</h3>
-                <p class="project-desc">
-                  An automated data analytics exploration and reporting engine that extracts statistical patterns, correlations, and actionable summaries from multi-dimensional datasets with zero boilerplate.
-                </p>
+              <div class="proj-body">
+                <h3 class="project-title">InsightAI &mdash; Enterprise Analytics &amp; Automated EDA</h3>
+                <p class="project-desc">Automated exploratory data analysis and visual intelligence platform uncovering correlations, skewness, and anomalies across tabular datasets with zero boilerplate.</p>
                 <div class="project-tags">
-                  <span class="chip">PYTHON</span>
-                  <span class="chip">PANDAS</span>
-                  <span class="chip">NUMPY</span>
-                  <span class="chip">SEABORN</span>
-                  <span class="chip">EDA ENGINE</span>
+                  <span class="chip-pill">Python</span><span class="chip-pill">Pandas</span><span class="chip-pill">Seaborn</span><span class="chip-pill">Power BI</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-blue sm open-modal-btn" type="button" data-project-index="5">Case Study</button>
+                  <a class="btn btn-line sm" href="https://github.com/preetamvr1595/InsightAI-Analytics" target="_blank" rel="noreferrer">Code &nearr;</a>
                 </div>
               </div>
-              <div class="project-actions">
-                <button class="btn-solid open-modal-btn" data-project-index="5">CASE STUDY</button>
-                <a class="btn-ghost" href="https://github.com/preetamvr1595/InsightAI-Analytics" target="_blank" rel="noreferrer">VIEW CODE ↗</a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 07: Bengaluru Real Estate ML -->
-          <article class="project-slide crosshair" data-category="ml">
-            <div class="project-top-row">
-              <span>07 / 10 · MACHINE LEARNING &amp; PIPELINES</span>
-              <span>VALUATION ENGINE · 2026</span>
-            </div>
-
-            <div class="project-screen-mock">
-              <div class="screen-content">
-                <div class="screen-badge">HOUSING ML · PIPELINE v1.8</div>
-                <div class="screen-title">Bengaluru Real Estate ML</div>
-                <div class="screen-subtitle">13,000+ LISTINGS · OUTLIER ELIMINATION · REGRESSION</div>
-                <div class="screen-bars">
-                  <span style="height: 60%;"></span>
-                  <span style="height: 40%;"></span>
-                  <span style="height: 85%;"></span>
-                  <span style="height: 55%;"></span>
-                  <span style="height: 100%;"></span>
-                  <span style="height: 65%;"></span>
-                  <span style="height: 75%;"></span>
-                  <span style="height: 90%;"></span>
+            <!-- Project 07: Bengaluru Real Estate ML -->
+            <article class="project-slide memo-card tone-sky" data-category="ml">
+              <div class="proj-visual">
+                <div class="proj-top">
+                  <span class="proj-num">07 / 10 &middot; ML Pipelines</span>
+                  <span class="proj-tag-pill">13K+ RECORDS</span>
                 </div>
-                <div class="screen-ascii-status">
-                  <span>[OUTLIERS: REMOVED]</span>
-                  <span>[LOCATIONS: +200]</span>
-                  <span>[RMSE: MINIMAL]</span>
+                <div class="proj-screen">
+                  <div class="screen-badge">HOUSING ML &middot; PIPELINE v1.8</div>
+                  <div class="screen-title">Bengaluru Real Estate ML</div>
+                  <div class="screen-bars" aria-hidden="true">
+                    <span style="height:60%"></span><span style="height:40%"></span><span style="height:85%"></span><span style="height:55%"></span><span style="height:100%"></span><span style="height:65%"></span><span style="height:90%"></span>
+                  </div>
+                  <div class="screen-meta"><span>CLEANED</span><span>200+ AREAS</span><span>RMSE LOW</span></div>
                 </div>
               </div>
-            </div>
-
-            <div class="project-details-row">
-              <div>
-                <h3 class="project-title">Bengaluru Real Estate — Valuation &amp; Outlier ML</h3>
-                <p class="project-desc">
-                  Statistical valuation pipeline engineered on 13,000+ property records. Incorporates custom unit normalizations, location-based standard deviation outlier removal, and linear regression price prediction.
-                </p>
+              <div class="proj-body">
+                <h3 class="project-title">Bengaluru Real Estate &mdash; Valuation &amp; Outlier ML</h3>
+                <p class="project-desc">Statistical valuation pipeline on 13,000+ property records with unit normalization, location-based std-dev outlier removal, and regression benchmarking.</p>
                 <div class="project-tags">
-                  <span class="chip">SCIKIT-LEARN</span>
-                  <span class="chip">FEATURE ENGINEERING</span>
-                  <span class="chip">OUTLIER FILTERING</span>
-                  <span class="chip">PYTHON</span>
+                  <span class="chip-pill">Scikit-learn</span><span class="chip-pill">Feature Eng.</span><span class="chip-pill">Python</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-blue sm open-modal-btn" type="button" data-project-index="6">Case Study</button>
+                  <a class="btn btn-line sm" href="https://github.com/preetamvr1595/bengaluru-real-estate-analytics-ml" target="_blank" rel="noreferrer">Code &nearr;</a>
                 </div>
               </div>
-              <div class="project-actions">
-                <button class="btn-solid open-modal-btn" data-project-index="6">CASE STUDY</button>
-                <a class="btn-ghost" href="https://github.com/preetamvr1595/bengaluru-real-estate-analytics-ml" target="_blank" rel="noreferrer">VIEW CODE ↗</a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 08: Luxury Jewellery E-Commerce (Live Deployment! Direct link, no view modal as requested) -->
-          <article class="project-slide crosshair" data-category="saas">
-            <div class="project-top-row">
-              <span>08 / 10 · FULL-STACK WEB APPLICATION</span>
-              <span class="live-pill">LIVE CLOUD STORE</span>
-            </div>
-
-            <div class="project-screen-mock">
-              <div class="screen-content">
-                <div class="screen-badge">LUXURY CATALOG · E-COMMERCE SHOWCASE</div>
-                <div class="screen-title">Jewellers Luxury Portal</div>
-                <div class="screen-subtitle">LIVE RATES · GOLD &amp; DIAMOND CATALOG · RESPONSIVE UI</div>
-                <div class="screen-bars">
-                  <span style="height: 80%;"></span>
-                  <span style="height: 95%; background: #00f5d4;"></span>
-                  <span style="height: 70%;"></span>
-                  <span style="height: 85%;"></span>
-                  <span style="height: 60%;"></span>
-                  <span style="height: 90%;"></span>
+            <!-- Project 08: Luxury Jewellery E-Commerce (LIVE) -->
+            <article class="project-slide memo-card tone-peach" data-category="saas">
+              <div class="proj-visual">
+                <div class="proj-top">
+                  <span class="proj-num">08 / 10 &middot; Full-Stack Store</span>
+                  <span class="live-pill"><i></i>LIVE ON RENDER</span>
                 </div>
-                <div class="screen-ascii-status">
-                  <span>[STORE: ONLINE]</span>
-                  <span>[COLLECTIONS: FILTERABLE]</span>
-                  <span>[DEPLOY: RENDER PROD]</span>
+                <div class="proj-screen">
+                  <div class="screen-badge">LUXURY CATALOG &middot; LIVE RATES</div>
+                  <div class="screen-title">Jewellers Luxury Portal</div>
+                  <div class="screen-bars" aria-hidden="true">
+                    <span style="height:80%"></span><span style="height:95%"></span><span style="height:70%"></span><span style="height:85%"></span><span style="height:60%"></span><span style="height:90%"></span>
+                  </div>
+                  <div class="screen-meta"><span>STORE LIVE</span><span>FILTERABLE</span><span>RENDER</span></div>
                 </div>
               </div>
-            </div>
-
-            <div class="project-details-row">
-              <div>
+              <div class="proj-body">
                 <h3 class="project-title">Luxury E-Commerce Jewellery Platform</h3>
-                <p class="project-desc">
-                  Modern luxury jewellery showcase and e-commerce web platform deployed on Render. Features filterable diamond and gold collections, precious metal weight calculators, interactive product previews, and sleek mobile-first design.
-                </p>
+                <p class="project-desc">Responsive luxury jewellery showcase deployed on Render with filterable gold &amp; diamond collections, metal weight calculators, and editorial previews.</p>
                 <div class="project-tags">
-                  <span class="chip">JAVASCRIPT</span>
-                  <span class="chip">HTML5</span>
-                  <span class="chip">MODERN CSS</span>
-                  <span class="chip">RESPONSIVE UI</span>
-                  <span class="chip">RENDER CLOUD</span>
+                  <span class="chip-pill">JavaScript</span><span class="chip-pill">HTML5</span><span class="chip-pill">CSS3</span><span class="chip-pill">Render</span>
+                </div>
+                <div class="project-actions">
+                  <a class="btn btn-blue sm" href="https://jewellers-q3kn.onrender.com" target="_blank" rel="noreferrer">Live Store &nearr;</a>
+                  <a class="btn btn-line sm" href="https://github.com/preetamvr1595/jewellers" target="_blank" rel="noreferrer">Code &nearr;</a>
                 </div>
               </div>
-              <div class="project-actions">
-                <a class="btn-solid btn-live-accent" href="https://jewellers-q3kn.onrender.com" target="_blank" rel="noreferrer">
-                  VISIT LIVE STORE ↗
-                </a>
-                <a class="btn-ghost" href="https://github.com/preetamvr1595/jewellers" target="_blank" rel="noreferrer">
-                  VIEW CODE ↗
-                </a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 09: WhatsApp CRM -->
-          <article class="project-slide crosshair" data-category="saas">
-            <div class="project-top-row">
-              <span>09 / 10 · SAAS &amp; API AUTOMATION</span>
-              <span>NEXT.JS 16 &amp; META API · 2026</span>
-            </div>
-
-            <div class="project-screen-mock">
-              <div class="screen-content">
-                <div class="screen-badge">META CLOUD API · SUPABASE CDP · AUTOMATIONS</div>
-                <div class="screen-title">WhatsApp CRM Engine</div>
-                <div class="screen-subtitle">TEAM INBOX · SALES PIPELINES · INTERACTIVE CHAT FLOWS</div>
-                <div class="screen-bars">
-                  <span style="height: 70%;"></span>
-                  <span style="height: 65%;"></span>
-                  <span style="height: 85%;"></span>
-                  <span style="height: 90%;"></span>
-                  <span style="height: 75%;"></span>
-                  <span style="height: 80%;"></span>
+            <!-- Project 09: WhatsApp CRM -->
+            <article class="project-slide memo-card tone-mint" data-category="saas">
+              <div class="proj-visual">
+                <div class="proj-top">
+                  <span class="proj-num">09 / 10 &middot; SaaS &amp; API</span>
+                  <span class="proj-tag-pill">NEXT.JS 16</span>
                 </div>
-                <div class="screen-ascii-status">
-                  <span>[WEBHOOK: INSTANTANEOUS]</span>
-                  <span>[INBOX: MULTI-AGENT]</span>
-                  <span>[CDP: SUPABASE]</span>
+                <div class="proj-screen">
+                  <div class="screen-badge">META CLOUD API &middot; SUPABASE CDP</div>
+                  <div class="screen-title">WhatsApp CRM Engine</div>
+                  <div class="screen-bars" aria-hidden="true">
+                    <span style="height:70%"></span><span style="height:65%"></span><span style="height:85%"></span><span style="height:90%"></span><span style="height:75%"></span><span style="height:80%"></span>
+                  </div>
+                  <div class="screen-meta"><span>WEBHOOKS</span><span>TEAM INBOX</span><span>CDP</span></div>
                 </div>
               </div>
-            </div>
-
-            <div class="project-details-row">
-              <div>
+              <div class="proj-body">
                 <h3 class="project-title">WhatsApp CRM &amp; Omnichannel Broadcast Engine</h3>
-                <p class="project-desc">
-                  Self-hostable WhatsApp CRM built with Next.js 16, Supabase, and Meta Cloud API. Features collaborative shared team inbox, customer CDP, sales pipelines, mass broadcast scheduler, and interactive WhatsApp chat flows.
-                </p>
+                <p class="project-desc">Self-hostable WhatsApp CRM built with Next.js 16, Supabase, and Meta Cloud API. Features shared inbox, customer CDP, sales pipelines, and automated chat flows.</p>
                 <div class="project-tags">
-                  <span class="chip">NEXT.JS 16</span>
-                  <span class="chip">TYPESCRIPT</span>
-                  <span class="chip">SUPABASE</span>
-                  <span class="chip">META CLOUD API</span>
-                  <span class="chip">WEBHOOKS</span>
+                  <span class="chip-pill">Next.js 16</span><span class="chip-pill">TypeScript</span><span class="chip-pill">Supabase</span><span class="chip-pill">Meta API</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-blue sm open-modal-btn" type="button" data-project-index="8">Case Study</button>
+                  <a class="btn btn-line sm" href="https://github.com/preetamvr1595/whatsapp-crm" target="_blank" rel="noreferrer">Code &nearr;</a>
                 </div>
               </div>
-              <div class="project-actions">
-                <button class="btn-solid open-modal-btn" data-project-index="8">CASE STUDY</button>
-                <a class="btn-ghost" href="https://github.com/preetamvr1595/whatsapp-crm" target="_blank" rel="noreferrer">VIEW CODE ↗</a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 10: SANJEEVANI-X (UB-1104) -->
-          <article class="project-slide crosshair" data-category="vision">
-            <div class="project-top-row">
-              <span>10 / 10 · EMERGENCY AI &amp; VISION</span>
-              <span>SITUATIONAL GRID · 2026</span>
-            </div>
-
-            <div class="project-screen-mock">
-              <div class="screen-content">
-                <div class="screen-badge">SANJEEVANI-X · SITUATIONAL AWARENESS HUD</div>
-                <div class="screen-title">AI Emergency Response Grid</div>
-                <div class="screen-subtitle">DEGRADED VISION RESTORATION · RAPID GEO-DISPATCHING</div>
-                <div class="screen-bars">
-                  <span style="height: 85%;"></span>
-                  <span style="height: 90%;"></span>
-                  <span style="height: 65%;"></span>
-                  <span style="height: 95%;"></span>
-                  <span style="height: 80%;"></span>
+            <!-- Project 10: SANJEEVANI-X -->
+            <article class="project-slide memo-card tone-lav" data-category="vision">
+              <div class="proj-visual">
+                <div class="proj-top">
+                  <span class="proj-num">10 / 10 &middot; Emergency AI</span>
+                  <span class="proj-tag-pill">UB-1104</span>
                 </div>
-                <div class="screen-ascii-status">
-                  <span>[VISION: ENHANCED]</span>
-                  <span>[DISPATCH: OPTIMIZED]</span>
-                  <span>[LATENCY: LOW]</span>
+                <div class="proj-screen">
+                  <div class="screen-badge">SANJEEVANI-X &middot; SITUATIONAL HUD</div>
+                  <div class="screen-title">AI Emergency Grid</div>
+                  <div class="screen-bars" aria-hidden="true">
+                    <span style="height:85%"></span><span style="height:90%"></span><span style="height:65%"></span><span style="height:95%"></span><span style="height:80%"></span>
+                  </div>
+                  <div class="screen-meta"><span>ENHANCED</span><span>GEO-DISPATCH</span><span>LOW-LAT</span></div>
                 </div>
               </div>
-            </div>
-
-            <div class="project-details-row">
-              <div>
-                <h3 class="project-title">SANJEEVANI-X (UB-1104) — AI Emergency Response Grid</h3>
-                <p class="project-desc">
-                  Ultra-advanced AI emergency grid designed for situational awareness, real-time visual enhancement under low-light/fog conditions, and rapid geo-spatial emergency dispatching.
-                </p>
+              <div class="proj-body">
+                <h3 class="project-title">SANJEEVANI-X (UB-1104) &mdash; Emergency Response Grid</h3>
+                <p class="project-desc">AI emergency grid for situational awareness, real-time visual restoration under low-light/fog conditions, and rapid geo-spatial emergency dispatch triage.</p>
                 <div class="project-tags">
-                  <span class="chip">COMPUTER VISION</span>
-                  <span class="chip">DEEP LEARNING</span>
-                  <span class="chip">EMERGENCY AI</span>
-                  <span class="chip">IMAGE RESTORATION</span>
+                  <span class="chip-pill">Computer Vision</span><span class="chip-pill">Deep Learning</span><span class="chip-pill">Emergency AI</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-blue sm open-modal-btn" type="button" data-project-index="9">Case Study</button>
+                  <a class="btn btn-line sm" href="https://github.com/preetamvr1595/UB-1104" target="_blank" rel="noreferrer">Code &nearr;</a>
                 </div>
               </div>
-              <div class="project-actions">
-                <button class="btn-solid open-modal-btn" data-project-index="9">CASE STUDY</button>
-                <a class="btn-ghost" href="https://github.com/preetamvr1595/UB-1104" target="_blank" rel="noreferrer">VIEW CODE ↗</a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-        </div>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- ==========================================================================
-         SECTION 03: THE LAB / EXPERIMENTS (03 / 04 · LAB)
+         SECTION 05: TOOLKIT, EXPERIENCE, EDUCATION & IMPACT
+         (Styled like Wispr .pr-grid, .pr-rest & .pr-all cards!)
          ========================================================================== -->
-    <section id="lab" class="section">
-      <div class="section-tag">
-        <span>|</span> [ 04 / 05 ] · THE LAB
-      </div>
-      <h2 class="section-headline">
-        INTERACTIVE<br>
-        <em>EXPERIMENTS.</em>
-      </h2>
-      <p style="font-size: 14px; color: var(--paper-muted); margin-bottom: 32px; font-family: var(--font-mono);">
-        04 EXPERIMENTS · DISASSEMBLED INTERFACE &amp; CODE ARTIFACTS
-      </p>
-
-      <div class="lab-grid">
-        <div class="lab-card crosshair" id="toggleNegativeMode">
-          <div class="lab-tag">EASTER EGG · DISPLAY</div>
-          <div class="lab-title">Negative Mode</div>
-          <div class="lab-footer">
-            <span>TOGGLE CONTRAST</span>
-            <span>INVERT ↗</span>
+    <section id="toolkit" class="ts">
+      <div class="wrap">
+        <article class="turn">
+          <div class="gut">
+            <span class="eb">05 / Toolkit &amp; Path</span>
+            <div class="gut-in">
+              <span class="t">00:56</span>
+              <span class="spk"><span class="av av-p">PV</span>Preetham V R</span>
+            </div>
+            <span class="tag f" style="--r:2deg">32+ tools</span>
           </div>
-        </div>
 
-        <div class="lab-card crosshair" id="toggleAudio">
-          <div class="lab-tag">WEB AUDIO API · SYNTHESIS</div>
-          <div class="lab-title">Audio Click</div>
-          <div class="lab-footer">
-            <span>SYNTHETIC BEEP</span>
-            <span>TRIGGER ↗</span>
+          <div class="body center-head">
+            <h2 class="say">Built with rigor. <em>Proven in code.</em></h2>
+            <p class="th-sub">Core languages, frameworks, mathematics, academic training, and real-world engineering milestones.</p>
           </div>
-        </div>
 
-        <div class="lab-card crosshair" id="triggerGlobeSpin">
-          <div class="lab-tag">CANVAS 3D · MATHEMATICS</div>
-          <div class="lab-title">Dither Sphere</div>
-          <div class="lab-footer">
-            <span>VELOCITY ACCELERATE</span>
-            <span>PULSE ↗</span>
-          </div>
-        </div>
+          <!-- 6 Skill Cards -->
+          <div class="skills-matrix">
+            <div class="skill-box card-ink">
+              <div class="skill-box-head">
+                <span class="skill-box-title">Programming &amp; Core</span>
+                <span class="skill-num lav">01</span>
+              </div>
+              <div class="skill-chips">
+                <span class="chip-pill">Python</span><span class="chip-pill">Java</span><span class="chip-pill">SQL</span><span class="chip-pill">Bash / CLI</span><span class="chip-pill">Data Structures</span><span class="chip-pill">Algorithms</span>
+              </div>
+            </div>
 
-        <a class="lab-card crosshair" href="https://github.com/preetamvr1595" target="_blank" rel="noreferrer">
-          <div class="lab-tag">OPEN SOURCE · REPOSITORIES</div>
-          <div class="lab-title">GitHub Lab</div>
-          <div class="lab-footer">
-            <span>EXPLORE CODE</span>
-            <span>EXTERNAL ↗</span>
+            <div class="skill-box card-ink">
+              <div class="skill-box-head">
+                <span class="skill-box-title">AI &amp; Data Analytics</span>
+                <span class="skill-num orange">02</span>
+              </div>
+              <div class="skill-chips">
+                <span class="chip-pill">NumPy</span><span class="chip-pill">Pandas</span><span class="chip-pill">EDA</span><span class="chip-pill">Data Cleaning</span><span class="chip-pill">Outlier Detection</span><span class="chip-pill">Correlation</span>
+              </div>
+            </div>
+
+            <div class="skill-box card-ink">
+              <div class="skill-box-head">
+                <span class="skill-box-title">Machine Learning</span>
+                <span class="skill-num mint">03</span>
+              </div>
+              <div class="skill-chips">
+                <span class="chip-pill">Scikit-learn</span><span class="chip-pill">XGBoost</span><span class="chip-pill">Regression</span><span class="chip-pill">Decision Trees</span><span class="chip-pill">Feature Eng.</span><span class="chip-pill">Evaluation</span>
+              </div>
+            </div>
+
+            <div class="skill-box card-ink">
+              <div class="skill-box-head">
+                <span class="skill-box-title">Deep Learning &amp; Vision</span>
+                <span class="skill-num pink">04</span>
+              </div>
+              <div class="skill-chips">
+                <span class="chip-pill">CNNs</span><span class="chip-pill">OpenCV</span><span class="chip-pill">CLAHE</span><span class="chip-pill">Transfer Learning</span><span class="chip-pill">PyTorch</span><span class="chip-pill">TensorFlow</span>
+              </div>
+            </div>
+
+            <div class="skill-box card-ink">
+              <div class="skill-box-head">
+                <span class="skill-box-title">NLP &amp; Visualization</span>
+                <span class="skill-num sky">05</span>
+              </div>
+              <div class="skill-chips">
+                <span class="chip-pill">NLP</span><span class="chip-pill">TF-IDF</span><span class="chip-pill">Sentiment</span><span class="chip-pill">Matplotlib</span><span class="chip-pill">Seaborn</span><span class="chip-pill">Power BI</span>
+              </div>
+            </div>
+
+            <div class="skill-box card-ink">
+              <div class="skill-box-head">
+                <span class="skill-box-title">Agents &amp; Mathematics</span>
+                <span class="skill-num lav">06</span>
+              </div>
+              <div class="skill-chips">
+                <span class="chip-pill">LangGraph</span><span class="chip-pill">LangChain</span><span class="chip-pill">FastAPI</span><span class="chip-pill">Git &amp; GitHub</span><span class="chip-pill">Linear Algebra</span><span class="chip-pill">Calculus &amp; Stats</span>
+              </div>
+            </div>
           </div>
-        </a>
+
+          <!-- Experience Stage Cards (Inspired by Wispr .pr-rest horizontal banner cards) -->
+          <div class="exp-stack" id="experience">
+            <div class="exp-banner card-ink tone-lav">
+              <div class="exp-banner-meta">
+                <span class="exp-tag-no">Role 01</span>
+                <b>2024 &ndash; Present</b>
+                <small>GM University &amp; Labs</small>
+              </div>
+              <div class="exp-banner-body">
+                <h3>Postgraduate AI &amp; Data Analytics Specialist</h3>
+                <p>Leading graduate research in applied machine learning, medical retinal fundus computer vision, and multi-dimensional analytics pipelines with statistical validation and FastAPI services.</p>
+                <div class="exp-tags">
+                  <span class="chip-pill">Applied ML</span><span class="chip-pill">Vision CNNs</span><span class="chip-pill">Auto EDA</span><span class="chip-pill">FastAPI</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="exp-banner card-ink tone-orange">
+              <div class="exp-banner-meta">
+                <span class="exp-tag-no">Role 02</span>
+                <b>2023 &ndash; 2024</b>
+                <small>Independent Pipelines</small>
+              </div>
+              <div class="exp-banner-body">
+                <h3>Machine Learning Project Lead</h3>
+                <p>Engineered real-world ML systems including a 13,000+ listing Bengaluru real estate valuation engine, high-cardinality location encodings, and NLP review sentiment classifiers.</p>
+                <div class="exp-tags">
+                  <span class="chip-pill">Feature Eng.</span><span class="chip-pill">Outlier Removal</span><span class="chip-pill">TF-IDF</span><span class="chip-pill">Power BI</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education 3-Card Podium Grid (.pr-grid exact anatomy!) -->
+          <div class="edu-section">
+            <div class="sub-eyebrow">Education &amp; Research Track</div>
+            <div class="pr-grid">
+              <div class="pr-card first">
+                <span class="pr-place">Current &middot; 2024&ndash;2026</span>
+                <b class="pr-amt">MCA</b>
+                <p class="pr-deg">Master of Computer Applications</p>
+                <ul>
+                  <li>&#10003; GM University, Davangere</li>
+                  <li>&#10003; Specialization in AI &amp; Data Analytics</li>
+                  <li>&#10003; Statistical Modeling &amp; Research</li>
+                </ul>
+              </div>
+              <div class="pr-card">
+                <span class="pr-place">Foundation &middot; 2021&ndash;2024</span>
+                <b class="pr-amt">BCA</b>
+                <p class="pr-deg">Bachelor of Computer Applications</p>
+                <ul>
+                  <li>&#10003; Davangere University</li>
+                  <li>&#10003; Computer Science &amp; Discrete Math</li>
+                  <li>&#10003; Data Structures &amp; Java</li>
+                </ul>
+              </div>
+              <div class="pr-card">
+                <span class="pr-place">Open Lab &middot; Ongoing</span>
+                <b class="pr-amt">R&amp;D</b>
+                <p class="pr-deg">Independent Applied AI Research</p>
+                <ul>
+                  <li>&#10003; Open-source GitHub Repositories</li>
+                  <li>&#10003; Medical Imaging &amp; Multi-Agent AI</li>
+                  <li>&#10003; Production Cloud Deployments</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Impact 4-Column Horizontal Bar (.pr-all exact anatomy!) -->
+          <div class="pr-all">
+            <span class="pr-all-h">Impact</span>
+            <div><b>01 &middot; Valuation ML</b><span>13k+ records cleaned with custom outlier removal &amp; encoding.</span></div>
+            <div><b>02 &middot; Medical Vision</b><span>5-stage diabetic retinopathy CNN reaching 0.94 ROC-AUC.</span></div>
+            <div><b>03 &middot; NLP &amp; Live APIs</b><span>Perplexity analyzer, empathy AI &amp; live F1 race prediction.</span></div>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- ==========================================================================
-         SECTION 04: CONTACT SECTION & TERMINAL FORM (04 / 04 · CONTACT)
+         SECTION 06: INTERACTIVE LAB (Wispr .memo.m1..m4 Tactile Cards!)
          ========================================================================== -->
-    <section id="contact" class="section">
-      <div class="section-tag">
-        <span>|</span> [ 05 / 05 ] · CONTACT
+    <section id="lab" class="ts">
+      <div class="wrap">
+        <article class="turn">
+          <div class="gut">
+            <span class="eb">06 / The Lab</span>
+            <div class="gut-in">
+              <span class="t">01:04</span>
+              <span class="spk"><span class="av av-bot">🤖</span>Lab Controls</span>
+            </div>
+            <span class="tag f pink-tag" style="--r:-3deg">Play &amp; test</span>
+          </div>
+
+          <div class="body center-head">
+            <h2 class="say">Interactive <em>experiments.</em></h2>
+            <p class="th-sub">Click any tactile memo card to trigger live interface effects, Web Audio synthesis, or accelerate the 3D hero sphere.</p>
+          </div>
+
+          <div class="memos">
+            <button class="memo m1" id="toggleNegativeMode" type="button">
+              <span class="memo-k">Easter Egg &middot; Display</span>
+              <h3>Negative Mode</h3>
+              <p>Flip the entire palette and inspect the inverted contrast spectrum.</p>
+              <span class="memo-go">Invert Palette &nearr;</span>
+            </button>
+
+            <button class="memo m2" id="toggleAudio" type="button">
+              <span class="memo-k">Web Audio API &middot; Synth</span>
+              <h3>Audio Click</h3>
+              <p>Trigger a crisp synthesized harmonic ping right from your browser.</p>
+              <span class="memo-go">Trigger Sound &nearr;</span>
+            </button>
+
+            <button class="memo m3" id="triggerGlobeSpin" type="button">
+              <span class="memo-k">3D Canvas &middot; Physics</span>
+              <h3>Dither Sphere</h3>
+              <p>Inject angular velocity burst into the 850-node hero orb canvas.</p>
+              <span class="memo-go">Pulse Velocity &nearr;</span>
+            </button>
+
+            <a class="memo m4" href="https://github.com/preetamvr1595" target="_blank" rel="noreferrer">
+              <span class="memo-k">Open Source &middot; GitHub</span>
+              <h3>GitHub Lab</h3>
+              <p>Inspect every training notebook, FastAPI pipeline, and live repo.</p>
+              <span class="memo-go">Open GitHub &nearr;</span>
+            </a>
+          </div>
+        </article>
       </div>
-      <h2 class="section-headline">
-        LET'S WORK<br>
-        <em>TOGETHER.</em>
-      </h2>
+    </section>
 
-      <div class="contact-layout">
-        <div>
-          <a class="contact-email-link" href="mailto:preetamvr962002@gmail.com">
-            preetamvr962002@gmail.com ↗
-          </a>
+    <!-- ==========================================================================
+         SECTION 07: FAQ (Exact Wispr .fq-wrap Sticky Rail + Filterable Accordion)
+         ========================================================================== -->
+    <section id="faq" class="ts">
+      <div class="wrap">
+        <article class="turn">
+          <div class="gut">
+            <span class="eb">07 / FAQ</span>
+            <div class="gut-in">
+              <span class="t">01:12</span>
+              <span class="spk"><span class="av av-p">PV</span>Preetham V R</span>
+            </div>
+          </div>
 
-          <div class="contact-subhead">Let's Stay in Touch</div>
+          <div class="body center-head">
+            <h2 class="say">A few answers, <em>before</em> you ask.</h2>
+          </div>
 
-          <p style="font-size: 15px; color: var(--paper-muted); line-height: 1.6; margin-bottom: 28px;">
-            I am always open to new opportunities, AI/ML engineering roles, graduate positions, and applied AI research collaborations. Let's discuss a problem worth solving.
+          <div class="fq-wrap">
+            <aside class="fq-side">
+              <div class="fq-tabs" role="tablist" aria-label="Filter questions">
+                <button class="fq-tab on" type="button" data-f="all"><span>All questions</span><b>6</b></button>
+                <button class="fq-tab" type="button" data-f="roles"><span>Hiring &amp; roles</span><b>3</b></button>
+                <button class="fq-tab" type="button" data-f="tech"><span>Projects &amp; stack</span><b>3</b></button>
+              </div>
+              <div class="fq-ask">
+                <span class="fq-emoji" aria-hidden="true">🤖</span>
+                <div>
+                  <h4>Still curious?</h4>
+                  <p>Ask Ploppy AI anytime or send an email directly.</p>
+                  <button class="fq-mail" type="button" id="faqAskPloppyBtn">Chat with Ploppy &rarr;</button>
+                  <a class="fq-mail" href="mailto:preetamvr962002@gmail.com">preetamvr962002@gmail.com &rarr;</a>
+                </div>
+              </div>
+            </aside>
+
+            <div class="fq" id="fqList">
+              <div class="fq-i open" data-cat="roles">
+                <button class="fq-q" type="button" aria-expanded="true">
+                  <span class="fq-n">01</span>
+                  <span class="fq-t">What roles is Preetham open to?</span>
+                  <span class="fq-ic" aria-hidden="true"></span>
+                </button>
+                <div class="fq-a"><div><p>Applied AI Engineer, Machine Learning Engineer, Data Analyst / Data Scientist, and AI Research Internships — full-time, graduate, or collaborative remote projects worldwide.</p></div></div>
+              </div>
+              <div class="fq-i" data-cat="roles">
+                <button class="fq-q" type="button" aria-expanded="false">
+                  <span class="fq-n">02</span>
+                  <span class="fq-t">Where are you based and can you work remotely?</span>
+                  <span class="fq-ic" aria-hidden="true"></span>
+                </button>
+                <div class="fq-a"><div><p>Based in Davangere, Karnataka, India (IST timezone). Open to remote teams globally as well as on-site or hybrid opportunities across Bengaluru and India.</p></div></div>
+              </div>
+              <div class="fq-i" data-cat="roles">
+                <button class="fq-q" type="button" aria-expanded="false">
+                  <span class="fq-n">03</span>
+                  <span class="fq-t">How fast can I get your resume or connect?</span>
+                  <span class="fq-ic" aria-hidden="true"></span>
+                </button>
+                <div class="fq-a"><div><p>You can view or download Preetham_V_R_CV.pdf directly from the About section above, or reach out via email at preetamvr962002@gmail.com — replies usually arrive within a day.</p></div></div>
+              </div>
+              <div class="fq-i" data-cat="tech">
+                <button class="fq-q" type="button" aria-expanded="false">
+                  <span class="fq-n">04</span>
+                  <span class="fq-t">Which projects are live to try right now?</span>
+                  <span class="fq-ic" aria-hidden="true"></span>
+                </button>
+                <div class="fq-a"><div><p>Two cloud services are deployed live on Render: F1 Race Predictor (real-time telemetry ML pipeline) and the Luxury Jewellery Portal. All 10 repositories are open on GitHub.</p></div></div>
+              </div>
+              <div class="fq-i" data-cat="tech">
+                <button class="fq-q" type="button" aria-expanded="false">
+                  <span class="fq-n">05</span>
+                  <span class="fq-t">What is the core AI &amp; ML stack you build with?</span>
+                  <span class="fq-ic" aria-hidden="true"></span>
+                </button>
+                <div class="fq-a"><div><p>Python, Scikit-learn, XGBoost, PyTorch, OpenCV, LangGraph, LangChain, Ollama, Pandas, NumPy, FastAPI, Next.js 16, TypeScript, SQL, Docker, and Power BI.</p></div></div>
+              </div>
+              <div class="fq-i" data-cat="tech">
+                <button class="fq-q" type="button" aria-expanded="false">
+                  <span class="fq-n">06</span>
+                  <span class="fq-t">Is Ploppy interactive across the whole site?</span>
+                  <span class="fq-ic" aria-hidden="true"></span>
+                </button>
+                <div class="fq-a"><div><p>Yes! Ploppy tracks your cursor in the 3D robot viewport (click it for live diagnostics!), and the floating 🤖 PLOPPY AI chatbot drawer stays accessible on every section.</p></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 08: FINAL DARK CONTACT + 3D HANGING LANYARD PASS + FOOTER
+         (Signature Wispr .final + .pq + .pw-card + .foot!)
+         ========================================================================== -->
+    <section class="final" id="contact" data-dark aria-label="Contact and Footer">
+      <div class="wrap fin-in">
+        <div class="gut">
+          <span class="eb">08 / Contact &amp; Pass</span>
+          <div class="gut-in dark-gut">
+            <span class="t">01:20</span>
+            <span class="spk"><span class="av av-p">PV</span><span class="av av-bot">🤖</span>Both</span>
+          </div>
+        </div>
+
+        <div class="pq" id="pass">
+          <div class="pq-l">
+            <span class="pq-eb">Start a conversation</span>
+            <h2 class="ps-h">Let&rsquo;s build <em>together.</em></h2>
+            <p class="pq-sub">
+              Open to AI/ML roles, internships &amp; research. Type your name below to personalize your live collaborator pass &mdash; or message me directly.
+            </p>
+
+            <form class="pq-form" id="terminalForm">
+              <label class="pq-f">
+                <span>01 &middot; Name</span>
+                <span class="pq-in">
+                  <input id="senderName" type="text" maxlength="26" placeholder="Your name or team" autocomplete="name" required>
+                </span>
+              </label>
+              <label class="pq-f">
+                <span>02 &middot; Email</span>
+                <span class="pq-in">
+                  <input id="senderEmail" type="email" maxlength="60" placeholder="you@company.com" autocomplete="email" required>
+                </span>
+              </label>
+              <label class="pq-f pq-full">
+                <span>03 &middot; Message</span>
+                <span class="pq-in pq-in-area">
+                  <textarea id="senderMessage" rows="3" placeholder="Tell me about the role, project, or collaboration..." required></textarea>
+                </span>
+              </label>
+              <div class="pq-cta pq-full">
+                <button class="btn btn-blue" type="submit">Send message <span class="arr">&rarr;</span></button>
+                <button class="pq-dl" type="button" id="flipPassBtn">Flip pass &orarr;</button>
+                <button class="star-btn star-dark" id="starBtn2" type="button" title="Find star 2 of 3" aria-label="Favorite Star 2">☆</button>
+              </div>
+            </form>
+
+            <div class="contact-channels-dark">
+              <a href="mailto:preetamvr962002@gmail.com"><span>Email</span><b>preetamvr962002@gmail.com &nearr;</b></a>
+              <a href="https://portfolio-lime-eight-d4nwl00cu2.vercel.app/" target="_blank" rel="noreferrer"><span>Live Portfolio</span><b>vercel.app &nearr;</b></a>
+              <a href="https://www.linkedin.com/in/preetham-v-r-865770378/" target="_blank" rel="noreferrer"><span>LinkedIn</span><b>in/preetham-v-r &nearr;</b></a>
+              <a href="https://github.com/preetamvr1595" target="_blank" rel="noreferrer"><span>GitHub</span><b>github.com/preetamvr1595 &nearr;</b></a>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Flip-able Hanging Lanyard Pass Card -->
+          <div class="pq-r">
+            <div class="pw-stage" id="psStage">
+              <div class="pw-hang">
+                <div class="pw-strap"><span>PREETHAM &times; AI</span></div>
+                <div class="pw-clip"></div>
+                <div class="pw-card" id="pwCard" role="button" tabindex="0" aria-label="Click to flip collaborator pass card">
+                  <div class="pw-face pw-front">
+                    <div class="pw-pat" aria-hidden="true"></div>
+                    <div class="pw-txt">
+                      <span class="pw-kicker">Applied AI &middot; 2026</span>
+                      <div class="pw-name" id="tkName">Your Name</div>
+                      <div class="pw-title">AI Collaborator</div>
+                      <div class="pw-foot">
+                        <span><i></i>Davangere, IN</span>
+                        <span class="pw-date">MCA / ML</span>
+                      </div>
+                    </div>
+                    <div class="pw-stub"><span>Admit one</span><b>#2026</b></div>
+                    <span class="pw-stamp" id="pwStamp">Sent</span>
+                  </div>
+                  <div class="pw-face pw-back">
+                    <span class="pw-bk-k">Connect directly</span>
+                    <b class="pw-bk-no">#PV-AI</b>
+                    <ul>
+                      <li><span>Email</span>preetamvr962002</li>
+                      <li><span>GitHub</span>preetamvr1595</li>
+                      <li><span>Coords</span>14.46&deg;N &middot; 75.92&deg;E</li>
+                    </ul>
+                    <div class="pw-bk-bc" aria-hidden="true">
+                      <i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i>
+                    </div>
+                    <span class="pw-bk-f">Tap card to flip back</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pq-no">Click card to flip &middot; <em>Live Preview</em></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kinetic Topographic Wireframe Wave Canvas in Footer -->
+      <div class="footer-wave-container">
+        <canvas id="footerWaveCanvas" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="wrap">
+        <footer class="foot">
+          <div class="ft-grid">
+            <div class="ft-brand">
+              <div class="ft-brand-top">
+                <span class="lockup">
+                  <span class="lockup-mark">PV</span>
+                  <span class="lockup-name">Preetham</span>
+                  <span class="x">&times;</span>
+                  <span class="lockup-tag">AI Lab</span>
+                </span>
+                <button class="star-btn star-dark" id="starBtn3" type="button" title="Find star 3 of 3" aria-label="Favorite Star 3">☆</button>
+              </div>
+              <p>I design, train, and deploy machine learning models, statistical pipelines, computer vision CNNs, and autonomous AI agents.</p>
+            </div>
+
+            <nav class="ft-col" aria-label="Live Projects">
+              <b>Deployments</b>
+              <a href="https://f1-race-predictor-live-api-data-pipeline.onrender.com" target="_blank" rel="noreferrer">F1 Race Predictor &nearr;</a>
+              <a href="https://jewellers-q3kn.onrender.com" target="_blank" rel="noreferrer">Luxury Jewellers &nearr;</a>
+              <a href="https://github.com/preetamvr1595/NexusDesk-AI-IT-Service-Desk" target="_blank" rel="noreferrer">NexusDesk Agents &nearr;</a>
+              <a href="https://github.com/preetamvr1595/Diabetic-Retinopathy-Novel-Filter" target="_blank" rel="noreferrer">Retinopathy CNN &nearr;</a>
+            </nav>
+
+            <nav class="ft-col" aria-label="Social">
+              <b>Connect</b>
+              <a href="https://portfolio-lime-eight-d4nwl00cu2.vercel.app/" target="_blank" rel="noreferrer">Live Portfolio &nearr;</a>
+              <a href="https://github.com/preetamvr1595" target="_blank" rel="noreferrer">GitHub &nearr;</a>
+              <a href="https://www.linkedin.com/in/preetham-v-r-865770378/" target="_blank" rel="noreferrer">LinkedIn &nearr;</a>
+              <a href="mailto:preetamvr962002@gmail.com">Direct Email &nearr;</a>
+            </nav>
+
+            <nav class="ft-col" aria-label="Explore">
+              <b>Explore</b>
+              <a href="#about">About &amp; Neural Core</a>
+              <a href="#ploppy">Meet Ploppy (3D)</a>
+              <a href="#lab">The Lab</a>
+              <a href="Preetham_V_R_CV.pdf" target="_blank" rel="noreferrer">Resume PDF &nearr;</a>
+            </nav>
+          </div>
+
+          <p class="ft-mark" aria-label="Build with Preetham.">
+            <span class="w">Build</span><span class="w">with</span><span class="w em">Preetham.</span>
           </p>
 
-          <div class="contact-channels">
-            <a class="channel-row" href="mailto:preetamvr962002@gmail.com">
-              <span class="channel-label">EMAIL</span>
-              <span>preetamvr962002@gmail.com ↗</span>
-            </a>
-            <a class="channel-row" href="https://portfolio-lime-eight-d4nwl00cu2.vercel.app/" target="_blank" rel="noreferrer">
-              <span class="channel-label">LIVE PORTFOLIO</span>
-              <span>portfolio-lime-eight-d4nwl00cu2.vercel.app ↗</span>
-            </a>
-            <a class="channel-row" href="https://www.linkedin.com/in/preetham-v-r-865770378/" target="_blank" rel="noreferrer">
-              <span class="channel-label">LINKEDIN</span>
-              <span>linkedin.com/in/preetham-v-r ↗</span>
-            </a>
-            <a class="channel-row" href="https://github.com/preetamvr1595" target="_blank" rel="noreferrer">
-              <span class="channel-label">GITHUB</span>
-              <span>github.com/preetamvr1595 ↗</span>
-            </a>
-            <div class="channel-row">
-              <span class="channel-label">BASE</span>
-              <span>DAVANGERE, KARNATAKA, INDIA (REMOTE READY)</span>
-            </div>
+          <div class="ft-bar">
+            <span>&copy; 2026 Preetham V R &middot; Davangere, Karnataka (14.46&deg;N, 75.92&deg;E)</span>
+            <span class="star-hud">✦ <span id="starCounter">0</span> / 3 stars found</span>
+            <nav aria-label="Top">
+              <a href="#top" class="ft-top">Back to top <span aria-hidden="true">&uarr;</span></a>
+            </nav>
           </div>
-        </div>
-
-        <!-- Terminal-Style Interactive Message Box (Christen Dijoux exact design) -->
-        <div class="terminal-card crosshair">
-          <div class="terminal-header">
-            <span>&gt; NEW_MESSAGE _</span>
-            <div style="display: flex; gap: 8px; align-items: center;">
-              <span>ENCRYPTED CHANNEL</span>
-              <button class="star-btn" id="starBtn2" title="Find star 2 of 3" aria-label="Favorite Star 2">☆</button>
-            </div>
-          </div>
-
-          <form id="terminalForm">
-            <div class="form-group">
-              <label class="form-label" for="senderName">01 · NAME</label>
-              <input class="form-input" type="text" id="senderName" placeholder="Your name or organization" required>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="senderEmail">02 · EMAIL</label>
-              <input class="form-input" type="email" id="senderEmail" placeholder="your.email@domain.com" required>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="senderMessage">03 · MESSAGE</label>
-              <textarea class="form-textarea" id="senderMessage" placeholder="Describe the role, project, or question..." required></textarea>
-            </div>
-
-            <button class="btn-solid" type="submit" style="width: 100%; margin-top: 8px;">
-              SEND MESSAGE →
-            </button>
-          </form>
-        </div>
+        </footer>
       </div>
     </section>
 
   </main>
 
   <!-- ==========================================================================
-       SITE FOOTER (Christen Dijoux Master Footer Design)
+       FLOATING PLOPPY AI CHATBOT PILL & DRAWER (EMOJIS PRESERVED!)
        ========================================================================== -->
-  <footer class="site-footer">
-    <!-- Topographic Wireframe Wave Canvas -->
-    <div class="footer-wave-container">
-      <canvas id="footerWaveCanvas"></canvas>
-    </div>
-
-    <!-- Giant Edge-to-Edge Typography -->
-    <div class="footer-giant-title">
-      PREETHAM V R
-    </div>
-
-    <!-- 5-Column Grid -->
-    <div class="footer-columns-grid">
-      <div class="footer-col">
-        <div class="footer-col-head">
-          <span class="brand-emblem">PV</span>
-          <button class="star-btn" id="starBtn3" title="Find star 3 of 3" aria-label="Favorite Star 3">☆</button>
-        </div>
-        <div class="footer-role-label">APPLIED AI &amp; ML SPECIALIST — DAVANGERE, INDIA.</div>
-        <p class="footer-col-text">
-          I design, train, and deploy machine learning models, statistical feature pipelines, and computer vision architectures that solve practical problems.
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <div class="footer-col-num">01</div>
-        <div class="footer-col-title">Projects &amp; Deployments</div>
-        <nav class="footer-link-list">
-          <a href="https://f1-race-predictor-live-api-data-pipeline.onrender.com" target="_blank" rel="noreferrer">F1 RACE PREDICTOR (LIVE ↗)</a>
-          <a href="https://jewellers-q3kn.onrender.com" target="_blank" rel="noreferrer">LUXURY JEWELLERS (LIVE ↗)</a>
-          <a href="https://github.com/preetamvr1595/NexusDesk-AI-IT-Service-Desk" target="_blank" rel="noreferrer">NEXUSDESK MULTI-AGENT ↗</a>
-          <a href="https://github.com/preetamvr1595/AI-Detection-Humanizer" target="_blank" rel="noreferrer">AI DETECTION &amp; HUMANIZER ↗</a>
-          <a href="https://github.com/preetamvr1595/Diabetic-Retinopathy-Novel-Filter" target="_blank" rel="noreferrer">DIABETIC RETINOPATHY ↗</a>
-          <a href="https://github.com/preetamvr1595/whatsapp-crm" target="_blank" rel="noreferrer">WHATSAPP CRM ↗</a>
-          <a href="https://github.com/preetamvr1595/InsightAI-Analytics" target="_blank" rel="noreferrer">INSIGHTAI ANALYTICS ↗</a>
-          <a href="https://github.com/preetamvr1595/bengaluru-real-estate-analytics-ml" target="_blank" rel="noreferrer">BENGALURU REAL ESTATE ML ↗</a>
-        </nav>
-      </div>
-
-      <div class="footer-col">
-        <div class="footer-col-num">02</div>
-        <div class="footer-col-title">Social &amp; Repos</div>
-        <nav class="footer-link-list">
-          <a href="https://portfolio-lime-eight-d4nwl00cu2.vercel.app/" target="_blank" rel="noreferrer">LIVE PORTFOLIO (VERCEL) ↗</a>
-          <a href="https://github.com/preetamvr1595" target="_blank" rel="noreferrer">GITHUB (preetamvr1595) ↗</a>
-          <a href="https://www.linkedin.com/in/preetham-v-r-865770378/" target="_blank" rel="noreferrer">LINKEDIN (preetham-v-r) ↗</a>
-          <a href="mailto:preetamvr962002@gmail.com">DIRECT EMAIL ↗</a>
-        </nav>
-      </div>
-
-      <div class="footer-col">
-        <div class="footer-col-num">03</div>
-        <div class="footer-col-title">Research &amp; Agent</div>
-        <nav class="footer-link-list">
-          <a href="#ploppy">MEET PLOPPY (3D AGENT)</a>
-          <a href="#lab">THE LAB EXPERIMENTS</a>
-          <a href="#about">ACADEMIC JOURNEY</a>
-          <a href="mailto:preetamvr962002@gmail.com?subject=Resume%20Request">REQUEST RESUME</a>
-          <a href="#toolkit">TOOLKIT MATRIX (32+)</a>
-        </nav>
-      </div>
-
-      <div class="footer-col">
-        <div class="footer-col-num">04</div>
-        <div class="footer-col-title">Davangere</div>
-        <div class="footer-col-text">
-          KARNATAKA, INDIA<br>
-          14.46°N · 75.92°E
-        </div>
-      </div>
-    </div>
-
-    <!-- Sub-Footer Bar -->
-    <div class="sub-footer-bar">
-      <div class="sub-footer-left">
-        BIG SHOULDERS DISPLAY, GEIST MONO · THREE.JS / 3D CANVAS · VANILLA JAVASCRIPT
-      </div>
-      <div class="sub-footer-center">
-        ✦ <span id="starCounter">0</span> / 3 STARS FOUND
-      </div>
-      <div class="sub-footer-right">
-        <a href="#top" class="back-to-top-link">BACK TO TOP ↑</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ==========================================================================
-       FLOATING AI ASSISTANT WIDGET & CHAT DRAWER (FEATURING PLOPPY)
-       ========================================================================== -->
-  <div class="assistant-trigger" id="assistantTrigger">
+  <div class="assistant-trigger" id="assistantTrigger" role="button" tabindex="0" aria-label="Open Ploppy AI Chatbot">
     <div class="assistant-tooltip" id="assistantTooltip">
-      <span>✦ Ploppy is online: Ask about Preetham's 10 projects, F1 ML pipeline, or live sites!</span>
-      <button class="tooltip-close" id="tooltipClose" aria-label="Close tooltip">✕</button>
+      <span>✦ Ploppy is online: Ask about 10 projects, live apps, or hiring!</span>
+      <button class="tooltip-close" id="tooltipClose" type="button" aria-label="Close tooltip">✕</button>
     </div>
-    <span class="assistant-badge" style="background: #0579fd; color: #ffffff;">🤖</span>
+    <span class="assistant-pulse" aria-hidden="true"></span>
+    <span class="assistant-badge">🤖</span>
     <span>PLOPPY AI</span>
   </div>
 
-  <div class="chat-drawer" id="chatDrawer">
+  <div class="chat-drawer" id="chatDrawer" role="dialog" aria-label="Ploppy AI Assistant">
     <div class="chat-head">
       <div class="chat-title">
-        <span class="assistant-badge" style="background: #0579fd; color: #ffffff;">🤖</span>
-        <span>PLOPPY — PREETHAM'S AI CO-PILOT</span>
+        <span class="assistant-badge">🤖</span>
+        <span>PLOPPY &mdash; AI CO-PILOT</span>
       </div>
-      <button class="chat-close" id="chatClose" aria-label="Close Assistant">✕</button>
+      <button class="chat-close" id="chatClose" type="button" aria-label="Close Assistant">✕</button>
     </div>
 
     <div class="chat-messages" id="chatMessages">
       <div class="msg bot">
-        Hello! I'm Ploppy, Preetham's interactive AI co-pilot. Ask me about his machine learning models, live cloud deployments (F1 Race Predictor &amp; Luxury Jewellery Store), multi-agent architectures, or how to get in touch!
+        Hello! I&rsquo;m Ploppy 🤖, Preetham&rsquo;s interactive AI co-pilot. Ask me about his 10 machine learning projects, live Render deployments (F1 Race Predictor &amp; Luxury Jewellery Store), tech stack, or how to get in touch!
       </div>
     </div>
 
     <div class="chat-quick-prompts">
-      <button class="prompt-btn" data-prompt="Tell me about the F1 Race Predictor live project">F1 Predictor?</button>
-      <button class="prompt-btn" data-prompt="What projects has Preetham built?">All 10 Projects?</button>
-      <button class="prompt-btn" data-prompt="What are the live cloud deployments?">Live Deployments?</button>
-      <button class="prompt-btn" data-prompt="How can I contact or hire Preetham?">Hire Preetham?</button>
+      <button class="prompt-btn" type="button" data-prompt="Tell me about the F1 Race Predictor live project">F1 Predictor?</button>
+      <button class="prompt-btn" type="button" data-prompt="What projects has Preetham built?">All 10 Projects?</button>
+      <button class="prompt-btn" type="button" data-prompt="What are the live cloud deployments?">Live Deployments?</button>
+      <button class="prompt-btn" type="button" data-prompt="How can I contact or hire Preetham?">Hire Preetham?</button>
     </div>
 
     <div class="chat-input-row">
       <input type="text" id="chatInput" placeholder="Ask Ploppy a question..." autocomplete="off">
-      <button class="chat-send-btn" id="chatSendBtn">→</button>
+      <button class="chat-send-btn" id="chatSendBtn" type="button" aria-label="Send message">&rarr;</button>
     </div>
   </div>
 
   <!-- ==========================================================================
-       COOKIE & PRIVACY BANNER
+       COOKIE BANNER (Compact Cream Neo-Brutalist Card)
        ========================================================================== -->
   <div class="cookie-banner" id="cookieBanner">
-    <div class="cookie-title">
-      <span>✦</span> COOKIES &amp; PRIVACY
-    </div>
-    <p>
-      This site respects your privacy. Local state and preferences are stored strictly on your device.
-    </p>
+    <div class="cookie-title">✦ Local state only</div>
+    <p>Preferences and star progress are stored strictly on your device.</p>
     <div class="cookie-actions">
-      <button class="cookie-decline" id="cookieDecline">DECLINE</button>
-      <button class="cookie-accept" id="cookieAccept">ACCEPT</button>
+      <button class="cookie-decline" id="cookieDecline" type="button">Hide</button>
+      <button class="cookie-accept" id="cookieAccept" type="button">OK</button>
     </div>
   </div>
 
   <!-- ==========================================================================
-       PROJECT DETAIL MODAL
+       PROJECT CASE STUDY MODAL
        ========================================================================== -->
-  <div class="project-modal" id="projectModal">
-    <div class="modal-window crosshair">
-      <button class="modal-close" id="modalClose" aria-label="Close Modal">✕</button>
+  <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-window">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close Modal">✕</button>
       <div class="modal-tag" id="modalTag">PROJECT CASE STUDY</div>
       <h3 class="modal-title" id="modalTitle">Project Title</h3>
       <div class="modal-body" id="modalContent"></div>
-      <div style="margin-top: 24px; display: flex; gap: 12px;">
-        <a class="btn-solid" id="modalGithub" href="#" target="_blank" rel="noreferrer">OPEN REPOSITORY ON GITHUB ↗</a>
+      <div class="modal-foot">
+        <a class="btn btn-blue" id="modalGithub" href="#" target="_blank" rel="noreferrer">Open Repository on GitHub &nearr;</a>
       </div>
     </div>
   </div>
