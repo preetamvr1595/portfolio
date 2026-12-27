@@ -1453,3 +1453,63 @@ button {
   color: var(--lav);
   font-size: 10px;
   font-weight: 700;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+}
+.canvas-pill.pink { border-color: var(--pink); color: var(--pink); }
+.canvas-pill.mint { border-color: var(--mint); color: var(--mint); }
+.canvas-pill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulseDot 1.6s infinite;
+}
+.pillar-info-col {
+  padding: clamp(28px, 3vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.pillar-title-large {
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 14px 0 14px;
+}
+.pillar-title-large em {
+  font-family: var(--it);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--blue);
+}
+.pillar-paragraph {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink2);
+  margin-bottom: 20px;
+}
+.pillar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   SIGNATURE CROSSED MARQUEE RIBBONS (.why-strips)
+   ========================================================================== */
+.why {
+  background: var(--cream);
+  padding: 20px 0;
+  overflow: hidden;
+  position: relative;
+}
+.why-stage {
+  position: relative;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
