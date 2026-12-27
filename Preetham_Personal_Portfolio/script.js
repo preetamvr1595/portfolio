@@ -882,3 +882,91 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 12. PROJECTS DATA & MODAL + CATEGORY FILTERS (Fixed nlp -> agents!)
+  const projectsData = [
+    {
+      id: '01',
+      title: 'F1 Race Predictor — Live API & Telemetry ML Pipeline',
+      category: 'APPLIED MACHINE LEARNING · REAL-TIME DATA PIPELINES',
+      year: '2026',
+      github: 'https://github.com/preetamvr1595/F1-Race-Predictor-Live-API-Data-Pipeline',
+      live: 'https://f1-race-predictor-live-api-data-pipeline.onrender.com',
+      overview: 'An end-to-end real-time telemetry streaming and predictive machine learning pipeline for Formula 1 races. Ingests live telemetry APIs, cleans weather and tire degradation feeds, extracts delta pacing features, and predicts podium finishes using gradient-boosted ensembles.',
+      features: [
+        'Live API ingestion pipeline processing official lap times, driver sectors, and tire compound degradation.',
+        'Feature engineering with rolling tire degradation slopes, circuit history, and safety car probability.',
+        'Ensemble classification and regression models benchmarked with low inference latency (<18ms).',
+        'Deployed live on Render with interactive dashboard and inference endpoints.'
+      ],
+      stack: ['Python', 'FastF1 API', 'Scikit-learn', 'XGBoost', 'Docker', 'Render']
+    },
+    {
+      id: '02',
+      title: 'NexusDesk — Multi-Agent AI IT Service Desk',
+      category: 'AUTONOMOUS AI AGENTS · LLMS & LANGGRAPH',
+      year: '2026',
+      github: 'https://github.com/preetamvr1595/NexusDesk-AI-IT-Service-Desk',
+      overview: 'Autonomous multi-agent enterprise IT Service Management system powered by LangGraph, LangChain, Flask, and local Ollama inference.',
+      features: [
+        'Multi-agent graph workflow: Router -> Triage -> Knowledge Retrieval -> Resolution Agent.',
+        'Graph state memory maintaining session context, severity triage, and human-in-the-loop escalation.',
+        'Offline local inference powered by Ollama for privacy-preserving deployment.',
+        'Structured JSON API outputs for automated ticket lifecycle management.'
+      ],
+      stack: ['LangGraph', 'LangChain', 'Ollama', 'Flask', 'Python', 'Vector DB']
+    },
+    {
+      id: '03',
+      title: 'AI-Detection & Content Humanizer Platform',
+      category: 'NATURAL LANGUAGE PROCESSING · ML & STYLISTICS',
+      year: '2026',
+      github: 'https://github.com/preetamvr1595/AI-Detection-Humanizer',
+      overview: 'Machine learning pipeline computing linguistic entropy, perplexity, and burstiness distributions to flag AI-generated prose and rewrite robotic syntax naturally.',
+      features: [
+        'Cross-token perplexity, n-gram burstiness, and sentence length variance extraction.',
+        'Supervised classifier distinguishing LLM outputs from genuine human writing.',
+        'Style-transfer humanizer rewriting rhythm and removing repetitive patterns.',
+        'Interactive side-by-side analysis dashboard with probability scoring.'
+      ],
+      stack: ['Python', 'NLP', 'Scikit-learn', 'Perplexity Scoring', 'FastAPI']
+    },
+    {
+      id: '04',
+      title: 'Mental Health AI Companion & Empathy Engine',
+      category: 'CONVERSATIONAL AI · EMOTION & SENTIMENT',
+      year: '2026',
+      github: 'https://github.com/preetamvr1595/-Mental-Health-Chatbot',
+      overview: 'Empathetic conversational agent classifying emotional distress and frustration in real time to provide supportive active listening and safety escalation.',
+      features: [
+        'Multi-label emotion detection across distress, anxiety, frustration, and burnout.',
+        'Adaptive validation templates with non-judgmental active listening responses.',
+        'Crisis trigger keyword detection with safety hotline escalation protocols.',
+        'Interactive real-time chat interface with mood timeline tracking.'
+      ],
+      stack: ['TypeScript', 'Conversational AI', 'Sentiment Analysis', 'REST API']
+    },
+    {
+      id: '05',
+      title: 'Diabetic Retinopathy — Medical Computer Vision Screening',
+      category: 'DEEP LEARNING & HEALTHCARE AI',
+      year: '2026',
+      github: 'https://github.com/preetamvr1595/Diabetic-Retinopathy-Novel-Filter',
+      overview: 'Deep learning CNN grading 5 clinical severity stages of diabetic retinopathy from retinal fundus imagery using novel CLAHE filtering and spatial attention.',
+      features: [
+        'Novel CLAHE contrast normalization and circular optic disc masking.',
+        'CNN architecture with transfer learning baselines and spatial attention.',
+        'Grades 5 stages (No DR, Mild, Moderate, Severe, Proliferative).',
+        'Evaluation reporting ROC-AUC of 0.94 and high Quadratic Weighted Kappa.'
+      ],
+      stack: ['PyTorch', 'Computer Vision', 'CNNs', 'OpenCV', 'CLAHE Filtering']
+    },
+    {
+      id: '06',
+      title: 'InsightAI — Enterprise Analytics & Automated EDA',
+      category: 'DATA ANALYTICS & VISUALIZATION',
+      year: '2026',
+      github: 'https://github.com/preetamvr1595/InsightAI-Analytics',
+      overview: 'Automated exploratory data analysis and visual intelligence platform uncovering correlations, skewness, and anomalies across tabular datasets.',
+      features: [
+        'Automated type inference, missing-value imputation, and correlation heatmaps.',
+        'Statistical distribution analysis flagging skewness and multicollinearity.',
