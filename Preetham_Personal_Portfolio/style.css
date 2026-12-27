@@ -716,3 +716,105 @@ button { font-family: inherit; background: none; border: 0; color: inherit; curs
    ARCHITECTURAL SECTION HEADERS & BANDS
    ========================================================================== */
 .section-band {
+  padding: clamp(68px, 8vw, 112px) 0;
+  position: relative;
+  background-image:
+    linear-gradient(rgba(23, 20, 34, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 20, 34, 0.032) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.alt-surface {
+  background-color: var(--stone);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.sec-idx {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--ink);
+  color: #fff;
+  flex: none;
+}
+.sec-idx.teal { background: var(--teal); }
+.sec-idx.iris { background: var(--iris); }
+.sec-idx.saffron { background: var(--saffron); color: var(--ink); }
+.sec-idx.vermilion-bg { background: var(--vermilion); }
+.sec-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--ink-mute);
+  white-space: nowrap;
+}
+.dark-head .sec-label, .dark-head .sec-meta { color: rgba(255, 255, 255, 0.56); }
+.sec-rule { flex: 1; height: 1px; background: var(--hairline-strong); }
+.dark-rule { background: rgba(255, 255, 255, 0.16); }
+.sec-meta { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; color: var(--ink-mute); white-space: nowrap; }
+@media (max-width: 560px) { .sec-meta { display: none; } }
+
+.sec-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(32px, 4.4vw, 58px);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  max-width: 18em;
+  margin-bottom: clamp(32px, 4vw, 48px);
+  color: var(--ink);
+}
+.sec-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--vermilion);
+  letter-spacing: -0.01em;
+}
+
+/* Gallery Card Base */
+.gallery-card {
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.3s;
+}
+.gallery-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--hairline-strong);
+}
+
+/* ==========================================================================
+   SECTION 01: ABOUT & NEURAL CORE
+   ========================================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  margin-bottom: 28px;
+}
+@media (min-width: 960px) { .about-grid { grid-template-columns: 1.25fr 0.75fr; } }
+
+.about-prose { padding: clamp(26px, 3vw, 40px); }
+.prose-lead {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(24px, 2.5vw, 32px);
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 16px 0 18px;
+}
