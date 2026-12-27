@@ -2893,3 +2893,63 @@ button {
   padding-right: 0;
 }
 
+.ft-bar {
+  border-top: 1px solid rgba(255, 255, 235, 0.14);
+  padding-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+}
+.star-hud { color: var(--orange); font-weight: 700; }
+.ft-top { color: var(--cream); font-weight: 700; }
+.ft-top:hover { color: var(--lav); }
+
+/* ==========================================================================
+   FLOATING PLOPPY AI CHATBOT PILL & DRAWER (EMOJIS PRESERVED!)
+   ========================================================================== */
+.assistant-trigger {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--night);
+  color: var(--cream);
+  border: 2px solid var(--cream);
+  border-radius: 999px;
+  padding: 8px 18px 8px 10px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--lav), 0 14px 32px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.assistant-trigger:hover {
+  transform: translate(-2px, -3px);
+  box-shadow: 6px 6px 0 var(--lav), 0 18px 36px rgba(0, 0, 0, 0.42);
+}
+.assistant-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 10px var(--mint);
+  animation: pulseDot 1.6s infinite;
+}
+.assistant-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--lav);
+  border: 1.5px solid var(--ink);
+  font-size: 18px;
+  line-height: 1;
+}
