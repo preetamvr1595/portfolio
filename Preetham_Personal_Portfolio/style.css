@@ -2353,3 +2353,63 @@ button {
 .fq-emoji { font-size: 32px; line-height: 1; }
 .fq-ask h4 {
   font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.fq-ask p {
+  font-size: 13.5px;
+  color: var(--ink2);
+  margin-bottom: 10px;
+}
+.fq-mail {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+  margin-top: 6px;
+}
+.fq-mail:hover { text-decoration: underline; }
+
+.fq { border-top: 2px solid var(--ink); }
+.fq-i { border-bottom: 1.5px solid var(--line); }
+.fq-q {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 40px 1fr 34px;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 0;
+  text-align: left;
+}
+.fq-n {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--mute);
+}
+.fq-t {
+  font-family: var(--serif);
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  transition: color 0.2s;
+}
+.fq-q:hover .fq-t { color: var(--blue); }
+.fq-ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  position: relative;
+  transition: background 0.25s;
+}
+.fq-ic::before,
+.fq-ic::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 2px;
+  background: currentColor;
+  margin: -1px 0 0 -6px;
