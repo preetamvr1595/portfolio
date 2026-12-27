@@ -354,3 +354,91 @@ document.addEventListener('DOMContentLoaded', () => {
     let { w: rW, h: rH, ctx: rCtx } = fitCanvas(rayCanvas);
     let rAngle = 0;
     window.addEventListener('resize', () => {
+      const res = fitCanvas(rayCanvas);
+      rW = res.w; rH = res.h; rCtx = res.ctx;
+    });
+
+    function renderRays() {
+      if (!rCtx) return;
+      rCtx.clearRect(0, 0, rW, rH);
+      const cx = rW / 2, cy = rH / 2;
+      rAngle += 0.003;
+      const numRays = 160;
+      for (let i = 0; i < numRays; i++) {
+        const theta = (i / numRays) * Math.PI * 2 + rAngle;
+        const len = Math.max(rW, rH) * 0.65 + Math.sin(theta * 8 + rAngle * 5) * 18;
+        const alpha = 0.1 + Math.abs(Math.sin(theta * 4)) * 0.55;
+        rCtx.strokeStyle = i % 5 === 0
+          ? `rgba(52, 211, 153, ${alpha * 0.9})`
+          : `rgba(240, 215, 255, ${alpha * 0.85})`;
+        rCtx.lineWidth = 1.05;
+        rCtx.beginPath();
+        rCtx.moveTo(cx + Math.cos(theta) * 26, cy + Math.sin(theta) * 26);
+        rCtx.lineTo(cx + Math.cos(theta) * len, cy + Math.sin(theta) * len);
+        rCtx.stroke();
+      }
+      rCtx.strokeStyle = '#ffa946';
+      rCtx.shadowColor = '#ffa946';
+      rCtx.shadowBlur = 12;
+      rCtx.lineWidth = 2.6;
+      rCtx.beginPath();
+      rCtx.arc(cx, cy, 24, 0, Math.PI * 2);
+      rCtx.stroke();
+      rCtx.shadowBlur = 0;
+      requestAnimationFrame(renderRays);
+    }
+    requestAnimationFrame(renderRays);
+  }
+
+  const waveCanvas = document.getElementById('topoWaveCanvas');
+  if (waveCanvas) {
+    let { w: wW, h: wH, ctx: wCtx } = fitCanvas(waveCanvas);
+    let wTime = 0;
+    window.addEventListener('resize', () => {
+      const res = fitCanvas(waveCanvas);
+      wW = res.w; wH = res.h; wCtx = res.ctx;
+    });
+
+    function renderWave() {
+      if (!wCtx) return;
+      wCtx.clearRect(0, 0, wW, wH);
+      wTime += 0.022;
+      const lines = 18;
+      const stepY = (wH - 60) / lines;
+      wCtx.lineWidth = 1.35;
+      for (let j = 0; j < lines; j++) {
+        const baseY = 44 + j * stepY;
+        wCtx.beginPath();
+        const alpha = 0.28 + (j / lines) * 0.72;
+        wCtx.strokeStyle = j % 3 === 0
+          ? `rgba(255, 188, 242, ${alpha})`
+          : `rgba(240, 215, 255, ${alpha * 0.9})`;
+        for (let x = 0; x <= wW; x += 10) {
+          const normX = (x - wW / 2) / (wW * 0.34);
+          const bell = Math.exp(-normX * normX * 2);
+          const y = baseY - Math.sin(normX * 6 + wTime + j * 0.4) * 26 * bell;
+          if (x === 0) wCtx.moveTo(x, y);
+          else wCtx.lineTo(x, y);
+        }
+        wCtx.stroke();
+      }
+      requestAnimationFrame(renderWave);
+    }
+    requestAnimationFrame(renderWave);
+  }
+
+  const mapCanvas = document.getElementById('matrixMapCanvas');
+  if (mapCanvas) {
+    let { w: sW, h: sH, ctx: sCtx } = fitCanvas(mapCanvas);
+    let sMouseX = -1000, sMouseY = -1000;
+    window.addEventListener('resize', () => {
+      const res = fitCanvas(mapCanvas);
+      sW = res.w; sH = res.h; sCtx = res.ctx;
+    });
+    mapCanvas.addEventListener('mousemove', (e) => {
+      const rect = mapCanvas.getBoundingClientRect();
+      sMouseX = e.clientX - rect.left;
+      sMouseY = e.clientY - rect.top;
+    });
+    mapCanvas.addEventListener('mouseleave', () => {
+      sMouseX = -1000; sMouseY = -1000;
