@@ -1033,3 +1033,63 @@ button {
 }
 .live-dot-mint {
   display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+}
+.live-dot-mint i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  border: 1px solid var(--ink);
+}
+.side-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1.5px solid var(--line);
+  font-size: 13px;
+}
+.side-meta-row span:first-child {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.side-meta-row span:last-child {
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+}
+.txt-green { color: var(--green) !important; }
+.side-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* Deep Neural Core Flagship Split Card */
+.neural-showcase-card {
+  border-radius: 26px;
+  border: 2px solid var(--ink);
+  background:
+    radial-gradient(50% 60% at 85% 50%, #034f4680, transparent 70%),
+    var(--night);
+  color: var(--cream);
+  box-shadow: 7px 7px 0 var(--ink);
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+}
+@media (min-width: 960px) {
+  .neural-showcase-card { grid-template-columns: 1.02fr 1.12fr; }
+}
+.neural-left {
+  padding: clamp(28px, 3.2vw, 44px);
+  display: flex;
