@@ -2473,3 +2473,63 @@ button {
   letter-spacing: -0.045em;
   margin: 12px 0 16px;
 }
+.ps-h em {
+  font-family: var(--it);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--lav);
+}
+.pq-sub {
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 235, 0.72);
+  max-width: 34em;
+}
+
+.pq-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 28px;
+  max-width: 580px;
+}
+@media (min-width: 560px) {
+  .pq-form { grid-template-columns: 1fr 1fr; }
+  .pq-full { grid-column: 1 / -1; }
+}
+.pq-f { display: grid; gap: 7px; }
+.pq-f > span:first-child {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 235, 0.56);
+}
+.pq-in {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.34);
+  border-radius: 12px;
+  padding: 0 14px;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  transition: border-color 0.25s, background 0.25s;
+}
+.pq-in:focus-within {
+  border-color: var(--lav);
+  background: rgba(255, 255, 255, 0.1);
+}
+.pq-in-area { padding: 12px 14px; align-items: flex-start; }
+.pq-in input,
+.pq-in textarea {
+  width: 100%;
+  background: none;
+  border: 0;
+  outline: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  resize: vertical;
+}
+.pq-in input::placeholder,
+.pq-in textarea::placeholder { color: rgba(255, 255, 255, 0.36); }
