@@ -791,3 +791,64 @@ button {
 }
 .wf-disc-grid {
   list-style: none;
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+@media (min-width: 640px) {
+  .wf-disc-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 980px) {
+  .wf-disc-grid { grid-template-columns: repeat(6, 1fr); }
+}
+.wf-disc-grid li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 14px 10px;
+  border-radius: 18px;
+  background: rgba(255, 255, 235, 0.05);
+  border: 1px solid rgba(255, 255, 235, 0.1);
+  transition: transform 0.3s var(--ease), background 0.3s;
+}
+.wf-disc-grid li:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 235, 0.1);
+}
+.disc-ic {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ring);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 14px;
+  border: 2px solid var(--ink);
+  margin-bottom: 4px;
+}
+.wf-disc-grid b {
+  font-size: 13.5px;
+  color: var(--cream);
+}
+.wf-disc-grid small {
+  font-size: 11px;
+  color: rgba(255, 255, 235, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Star Collectible Buttons */
+.star-btn {
+  color: inherit;
+  font-size: 16px;
+  padding: 2px 6px;
+  transition: transform 0.2s, color 0.2s;
+}
+.star-btn:hover { transform: scale(1.25); color: var(--orange); }
+.star-btn.starred { color: var(--orange); }
