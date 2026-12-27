@@ -970,3 +970,91 @@ document.addEventListener('DOMContentLoaded', () => {
       features: [
         'Automated type inference, missing-value imputation, and correlation heatmaps.',
         'Statistical distribution analysis flagging skewness and multicollinearity.',
+        'Executive summary dashboard translating features into clean visuals.',
+        'Zero-configuration exportable analytical reports.'
+      ],
+      stack: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Power BI']
+    },
+    {
+      id: '07',
+      title: 'Bengaluru Real Estate — Valuation & Outlier Engineering ML',
+      category: 'MACHINE LEARNING & PIPELINES',
+      year: '2026',
+      github: 'https://github.com/preetamvr1595/bengaluru-real-estate-analytics-ml',
+      overview: 'Statistical valuation pipeline on 13,000+ property records with unit normalization, location-based outlier removal, and one-hot encoding across 200+ areas.',
+      features: [
+        'Custom cleaning pipeline normalizing mixed area units and BHK configurations.',
+        'Location-grouped std-dev outlier removal for price-per-sqft anomalies.',
+        'Dimensionality reduction and encoding across 200+ micro-locations.',
+        'Linear regression & ensemble benchmarking with validated RMSE and R2.'
+      ],
+      stack: ['Scikit-learn', 'Feature Engineering', 'Outlier Filtering', 'Python', 'FastAPI']
+    },
+    {
+      id: '08',
+      title: 'Luxury E-Commerce Jewellery Platform',
+      category: 'FULL-STACK E-COMMERCE & WEB APPLICATION',
+      year: '2026',
+      github: 'https://github.com/preetamvr1595/jewellers',
+      live: 'https://jewellers-q3kn.onrender.com',
+      overview: 'Responsive luxury jewellery showcase deployed live on Render with filterable gold & diamond catalogs and dynamic metal weight calculations.',
+      features: [
+        'Live cloud deployment on Render with fast load times.',
+        'Catalog filtering across Gold, Diamond, and Platinum collections.',
+        'Dynamic metal rate and craftsmanship calculation.',
+        'Mobile-first editorial showcase design.'
+      ],
+      stack: ['JavaScript', 'HTML5', 'CSS3', 'Responsive UI', 'Render']
+    },
+    {
+      id: '09',
+      title: 'WhatsApp CRM & Omnichannel Broadcast Engine',
+      category: 'SAAS PLATFORM & API AUTOMATION',
+      year: '2026',
+      github: 'https://github.com/preetamvr1595/whatsapp-crm',
+      overview: 'Self-hostable WhatsApp CRM built with Next.js 16, Supabase, and Meta Cloud API featuring a shared team inbox, CDP, pipelines, and automated chat flows.',
+      features: [
+        'Direct Meta Cloud API webhook integration for two-way messaging.',
+        'Shared collaborative inbox with agent assignment and tagging.',
+        'Customer data platform (CDP) tracking orders and pipeline stages.',
+        'Opt-in compliant broadcast messaging scheduler.'
+      ],
+      stack: ['Next.js 16', 'TypeScript', 'Supabase', 'Meta Cloud API', 'Webhooks']
+    },
+    {
+      id: '10',
+      title: 'SANJEEVANI-X (UB-1104) — AI Emergency Response Grid',
+      category: 'EMERGENCY AI & VISUAL ENHANCEMENT',
+      year: '2026',
+      github: 'https://github.com/preetamvr1595/UB-1104',
+      overview: 'AI emergency grid for situational awareness, low-light/fog visual restoration, and rapid geo-spatial emergency dispatch triage.',
+      features: [
+        'Real-time contrast and luminance enhancement for degraded camera feeds.',
+        'Spatial clustering of incident pings for prioritized dispatch.',
+        'Interactive HUD situational awareness grid.',
+        'Edge-ready modular architecture for emergency vehicles.'
+      ],
+      stack: ['Computer Vision', 'Deep Learning', 'Emergency AI', 'JavaScript']
+    }
+  ];
+
+  const projectModal = document.getElementById('projectModal');
+  const modalClose = document.getElementById('modalClose');
+  const modalTag = document.getElementById('modalTag');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalContent = document.getElementById('modalContent');
+  const modalGithub = document.getElementById('modalGithub');
+
+  function openProjectModal(index) {
+    const p = projectsData[index];
+    if (!p || !projectModal) return;
+    modalTag.textContent = `${p.id} / 10 · ${p.category} · ${p.year}`;
+    modalTitle.textContent = p.title;
+    modalContent.innerHTML = `
+      <p style="margin-bottom:14px;color:var(--ink);font-weight:500;">${p.overview}</p>
+      <h4>Key Technical Highlights</h4>
+      <ul>${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
+      <h4>Technologies</h4>
+      <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;">
+        ${p.stack.map(s => `<span class="chip-pill lav">${s}</span>`).join('')}
+      </div>
